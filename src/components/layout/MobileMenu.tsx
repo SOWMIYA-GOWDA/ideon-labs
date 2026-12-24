@@ -1,0 +1,184 @@
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, type RefObject } from "react";
+import { Button } from "../ui/Button";
+import { Container } from "../ui/Container";
+
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export interface MobileMenuProps {
+  isOpen: boolean;
+  items: NavItem[];
+  activeHref: string;
+  returnFocusRef: RefObject<HTMLButtonElement | null>;
+  onNavigate: (href: string) => void;
+  onClose: () => void;
+}
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Responsive mobile navigation drawer with focus management, focus trap, Escape dismissal, and scroll locking.
+ */
+export function MobileMenu({
+  isOpen,
+  items,
+  activeHref,
+  returnFocusRef,
+  onNavigate,
+  onClose,
+}: MobileMenuProps) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    if (!isOpen) {
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+        returnFocusRef.current?.focus();
+      }
+      return;
+    }
+
+    wasOpenRef.current = true;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    // Move focus into the mobile navigation drawer once mounted.
+    const rafId = window.requestAnimationFrame(() => {
+      const focusables =
+        panelRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
+      if (focusables && focusables.length > 0) {
+        focusables[0].focus();
+      } else {
+        panelRef.current?.focus();
+      }
+    });
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (event.key === "Tab" && panelRef.current) {
+        const focusables = Array.from(
+          panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        );
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+
+        if (event.shiftKey) {
+          if (active === first || !panelRef.current.contains(active)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (active === last || !panelRef.current.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen, onClose, returnFocusRef]);
+
+  const handleLinkClick = (href: string) => {
+    onNavigate(href);
+    onClose();
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <>
+          {/* Backdrop */}
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={onClose}
+            className="fixed inset-x-0 top-20 bottom-0 z-40 bg-dark/30 lg:hidden"
+          />
+
+          {/* Slide-down Menu Panel */}
+          <motion.div
+            ref={panelRef}
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            tabIndex={-1}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-x-0 top-20 z-50 max-h-[calc(100dvh-5rem)] overflow-y-auto border-b border-text/12 bg-light focus:outline-none lg:hidden"
+          >
+            <Container className="py-6">
+              <nav aria-label="Mobile primary navigation">
+                <ul className="flex flex-col divide-y divide-text/8">
+                  {items.map((item) => {
+                    const isActive = activeHref === item.href;
+                    return (
+                      <li key={item.href}>
+                        <a
+                          href={item.href}
+                          onClick={() => handleLinkClick(item.href)}
+                          aria-current={isActive ? "page" : undefined}
+                          className={`flex min-h-[44px] items-center justify-between rounded-[4px] py-3 font-body text-base font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                            isActive
+                              ? "text-primary"
+                              : "text-text hover:text-primary"
+                          }`}
+                        >
+                          <span>{item.label}</span>
+                          {isActive && (
+                            <span
+                              aria-hidden="true"
+                              className="h-1.5 w-1.5 rounded-full bg-primary"
+                            />
+                          )}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+
+              <div className="mt-6 border-t border-text/10 pt-6">
+                <Button
+                  href="#contact"
+                  variant="primary"
+                  size="lg"
+                  fullWidth
+                  rightIcon={<ArrowUpRight size={17} />}
+                  onClick={() => handleLinkClick("#contact")}
+                  className="font-heading font-semibold hover:border-accent hover:bg-accent hover:text-text focus-visible:outline-primary"
+                >
+                  Start Your Project
+                </Button>
+              </div>
+            </Container>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
+  );
+}
