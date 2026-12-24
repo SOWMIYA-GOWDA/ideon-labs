@@ -84,19 +84,18 @@ export const HEADER_THEMES: Record<HeaderThemeId, HeaderThemePalette> = {
     ctaHoverText: { r: 9, g: 6, b: 5 }, // #090605
     polarity: "dark",
   },
-  // Reserved section theme slots for upcoming stages (Stage 7+).
   services: {
     id: "services",
-    bg: { r: 247, g: 241, b: 234 },
-    text: { r: 9, g: 6, b: 5 },
-    accent: { r: 158, g: 74, b: 36 },
-    border: { r: 9, g: 6, b: 5, a: 0.1 },
-    logoPrimary: { r: 9, g: 6, b: 5 },
-    logoSecondary: { r: 9, g: 6, b: 5, a: 0.8 },
-    ctaBg: { r: 158, g: 74, b: 36 },
+    bg: { r: 232, g: 206, b: 181 },
+    text: { r: 23, g: 16, b: 13 },
+    accent: { r: 117, g: 52, b: 23 },
+    border: { r: 185, g: 154, b: 124 },
+    logoPrimary: { r: 23, g: 16, b: 13 },
+    logoSecondary: { r: 96, g: 66, b: 47 },
+    ctaBg: { r: 117, g: 52, b: 23 },
     ctaText: { r: 247, g: 241, b: 234 },
-    ctaHoverBg: { r: 212, g: 158, b: 82 },
-    ctaHoverText: { r: 9, g: 6, b: 5 },
+    ctaHoverBg: { r: 23, g: 16, b: 13 },
+    ctaHoverText: { r: 247, g: 241, b: 234 },
     polarity: "light",
   },
   projects: {
@@ -241,6 +240,29 @@ export function interpolateHeaderTheme(
   progress: number
 ): ResolvedHeaderThemeVars {
   const t = clamp01(progress);
+
+  if (from.id === "about" && to.id === "services") {
+    const bg = mixRgba(from.bg, to.bg, t);
+    const luminance = relativeLuminance(bg);
+    // White and black both clear 4.5:1 between L=.175 and L=.183.
+    // Keep each CTA foreground/background pair together across the switch.
+    const lightInk = luminance < .179;
+    const theme = lightInk ? from : to;
+    const ink = lightInk ? { r: 255, g: 255, b: 255 } : { r: 0, g: 0, b: 0 };
+    const reinforce = lightInk
+      ? smoothstep(.008, .123, luminance)
+      : 1 - smoothstep(.22, .56, luminance);
+    const foreground = (color: RgbaColor) => formatRgba(mixRgba(color, ink, reinforce));
+    return {
+      ...resolveStaticHeaderTheme(theme.id),
+      bg: formatRgba(bg),
+      border: formatRgba(mixRgba(from.border, to.border, t)),
+      text: foreground(theme.text),
+      accent: foreground(theme.accent),
+      logoPrimary: foreground(theme.logoPrimary),
+      logoSecondary: foreground(theme.logoSecondary),
+    };
+  }
 
   if (from.polarity === to.polarity) {
     const bg = mixRgba(from.bg, to.bg, t);

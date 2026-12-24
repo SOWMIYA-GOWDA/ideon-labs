@@ -37,7 +37,9 @@
   color: var(--color-light);
   font: 700 .875rem var(--font-heading);
   min-height: 44px;
-  opacity: .93;
+  opacity: .78;
+  border-style: dashed;
+  border-color: var(--services-ink);
   cursor: not-allowed;
   pointer-events: auto;
 }

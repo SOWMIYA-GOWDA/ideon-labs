@@ -30,7 +30,7 @@ function solid(outline: Point[], depth: number) {
       shade: (v - y) / (x - u) > 0,
     }];
   });
-  return { top: points(top), sides };
+  return { top: points(top), sides, corners: top, depth };
 }
 
 export const foundation = solid(perimeter, 22);

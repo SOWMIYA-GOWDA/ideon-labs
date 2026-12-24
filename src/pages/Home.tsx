@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { InnovationFold } from "../components/ui/InnovationFold";
+import { phase } from "../components/ui/architecturalUnfold";
+import { createUnfold } from "../components/ui/unfoldScene";
 import { About } from "../sections/About";
 import { Hero } from "../sections/Hero";
 import { Services } from "../sections/Services";
@@ -13,6 +15,7 @@ import {
   resolveStaticHeaderTheme,
 } from "../styles/headerThemes";
 import "../styles/hero-transition.css";
+import "../styles/unfold.css";
 
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const smooth = (n: number) => {
@@ -25,6 +28,8 @@ const smooth = (n: number) => {
  *  1) Hero -> WhatWeDo Circular Portal Reveal  [heroStart .. heroStart + heroDistance]
  *  2) Settled WhatWeDo dwell
  *  3) WhatWeDo -> About Innovation Fold       [foldStart .. foldStart + foldDistance]
+ *  4) Natural About overflow and settled reading interval
+ *  5) About -> Services Architectural Unfold [unfoldStart .. servicesY]
  * Non-overlapping ranges, 0 React state updates per scroll frame, full reverse support.
  */
 export function Home() {
@@ -32,6 +37,7 @@ export function Home() {
   const stageRef = useRef<HTMLDivElement>(null);
   const portalSlotRef = useRef<HTMLDivElement>(null);
   const foldSlotRef = useRef<HTMLDivElement>(null);
+  const servicesSlotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const foldOverlayRef = useRef<HTMLDivElement>(null);
 
@@ -44,6 +50,10 @@ export function Home() {
     const foldOverlay = foldOverlayRef.current!;
     const whatWeDo = portalSlot.querySelector<HTMLElement>("#what-we-do")!;
     const about = foldSlot.querySelector<HTMLElement>("#about")!;
+    const services = servicesSlotRef.current!.querySelector<HTMLElement>("#services")!;
+    const unfold = createUnfold(about, services);
+    let unfoldStart = 0;
+    let servicesY = 1;
     const aboutDna = about.querySelector<HTMLElement>(".innovation-dna")!;
     const scene = stage.querySelector<HTMLElement>(".hero-visual-transform")!;
     const copy = stage.querySelector<HTMLElement>(".hero-copy")!;
@@ -101,12 +111,15 @@ export function Home() {
       const triggerY = headerHeight + 24;
       const aboutRect = about.getBoundingClientRect();
       const whatWeDoRect = whatWeDo.getBoundingClientRect();
-      if (aboutRect.top <= triggerY) {
+      if (services.getBoundingClientRect().top <= triggerY) {
+        applyHeaderThemeVars(document.documentElement, resolveStaticHeaderTheme("services"));
+        emitSection("#services");
+      } else if (aboutRect.top <= triggerY) {
         applyHeaderThemeVars(
           document.documentElement,
           resolveStaticHeaderTheme("about")
         );
-        emitSection(aboutRect.bottom <= triggerY ? "#services" : "#about");
+        emitSection("#about");
       } else if (whatWeDoRect.top <= triggerY) {
         applyHeaderThemeVars(
           document.documentElement,
@@ -179,6 +192,12 @@ export function Home() {
       const portalActive = heroActive && p > 0.20;
       const foldActive = heroReleased && scroll > foldStart && scroll < foldReleaseY - 0.5;
       const foldP = clamp((scroll - foldStart) / foldDistance);
+      const unfoldActive = scroll > unfoldStart && scroll < servicesY - .5;
+      const unfolded = scroll >= servicesY - .5;
+      const unfoldP = clamp((scroll - unfoldStart) / (servicesY - unfoldStart));
+
+      // Release the outgoing About before Fold can claim it on a large reverse jump.
+      if (!unfoldActive) unfold.clear();
 
       // Synchronize sticky header palette with the current scroll transition progress
       if (!heroReleased) {
@@ -214,11 +233,14 @@ export function Home() {
         applyHeaderThemeVars(document.documentElement, headerVars);
         emitSection(foldP >= 0.52 ? "#about" : "#home");
       } else {
-        applyHeaderThemeVars(
-          document.documentElement,
-          resolveStaticHeaderTheme("about")
-        );
-        emitSection(scroll >= foldReleaseY + aboutHeight - 24 ? "#services" : "#about");
+        const environment = phase(unfoldP, .32, .55);
+        const palette = unfolded || environment === 1
+          ? resolveStaticHeaderTheme("services")
+          : environment === 0
+            ? resolveStaticHeaderTheme("about")
+            : interpolateHeaderTheme(HEADER_THEMES.about, HEADER_THEMES.services, environment);
+        applyHeaderThemeVars(document.documentElement, palette);
+        emitSection(unfoldP >= .5 ? "#services" : "#about");
       }
 
       // -----------------------------------------------------------------------
@@ -283,7 +305,7 @@ export function Home() {
 
         // Hold document scroll height steady while pinning outgoing WhatWeDo & incoming About
         if (whatWeDoHeight > 0) portalSlot.style.height = `${whatWeDoHeight}px`;
-        if (aboutHeight > 0) foldSlot.style.height = `${foldSpacer + aboutHeight}px`;
+        if (aboutHeight > 0) foldSlot.style.height = `calc(${foldSpacer + aboutHeight}px + var(--about-rest))`;
 
         // Phase 01 (0–12%): Subtle dimensional tension at lower edge before fold lifts
         const prepT = smooth(foldP / 0.12);
@@ -394,6 +416,9 @@ export function Home() {
       } else {
         clearFold(portalActive);
       }
+
+      // Range 3 owns About and Services only after both earlier owners release.
+      if (unfoldActive) unfold.draw(unfoldP);
     };
 
     const schedule = () => {
@@ -410,6 +435,8 @@ export function Home() {
       const wasFoldOut = whatWeDo.classList.contains("is-fold-outgoing");
       const wasFoldIn = about.classList.contains("is-fold-incoming");
       const wasPortal = whatWeDo.classList.contains("is-portal-pinned");
+      const wasUnfold = foldSlot.classList.contains("is-unfolding");
+      if (wasUnfold) unfold.clear();
       if (wasFoldOut || wasFoldIn) clearFold();
       // Leaving the scale on an unpinned section widens the mobile document
       // and inflates window.innerHeight while computing both scroll ranges.
@@ -459,9 +486,14 @@ export function Home() {
 
       foldSlot.style.setProperty("--fold-spacer", `${foldSpacer}px`);
 
+      const overflow = Math.max(0, aboutHeight - contentViewport);
+      const { rest, distance } = unfold.measure(contentViewport, overflow, width <= 900);
+      unfoldStart = foldStart + foldDistance + overflow + rest;
+      servicesY = unfoldStart + distance;
+
       // ResizeObserver can run after the frame callback. Restore the measured
       // transition before paint so its temporary in-flow layout never appears.
-      if (wasPortal || wasFoldOut || wasFoldIn) {
+      if (wasPortal || wasFoldOut || wasFoldIn || wasUnfold) {
         window.cancelAnimationFrame(frame);
         render();
       } else {
@@ -484,7 +516,7 @@ export function Home() {
       } else if (hash === "#about") {
         window.scrollTo({ top: foldStart + foldDistance, behavior: "smooth" });
       } else if (hash === "#services") {
-        window.scrollTo({ top: foldStart + foldDistance + aboutHeight, behavior: "smooth" });
+        window.scrollTo({ top: servicesY, behavior: "smooth" });
       }
     };
 
@@ -516,12 +548,13 @@ export function Home() {
         foldSlot.style.removeProperty("--fold-spacer");
         clearPortal();
         clearFold();
-        if (window.location.hash === "#services") scrollToTarget("#services");
+        unfold.reset();
+        scrollToTarget(window.location.hash);
         syncReducedMotionHeader();
       } else {
         measure();
         if (window.location.hash === "#services") {
-          window.scrollTo({ top: foldStart + foldDistance + aboutHeight, behavior: "instant" });
+          window.scrollTo({ top: servicesY, behavior: "instant" });
           render();
         } else if (window.location.hash === "#about" || window.location.hash === "#what-we-do") {
           const targetY = window.location.hash === "#about" ? foldStart + foldDistance : heroStart + heroDistance;
@@ -535,6 +568,7 @@ export function Home() {
     observer.observe(stage);
     observer.observe(whatWeDo);
     observer.observe(about);
+    observer.observe(services);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", measure);
     window.addEventListener("hashchange", handleHashChange);
@@ -561,6 +595,7 @@ export function Home() {
       foldSlot.style.removeProperty("--fold-spacer");
       clearPortal();
       clearFold();
+      unfold.reset();
       clearHeaderThemeVars(document.documentElement);
     };
   }, []);
@@ -579,7 +614,9 @@ export function Home() {
       <div className="about-fold-slot" ref={foldSlotRef}>
         <About />
       </div>
-      <Services />
+      <div className="services-slot" ref={servicesSlotRef}>
+        <Services />
+      </div>
       <InnovationFold ref={foldOverlayRef} />
     </main>
   );

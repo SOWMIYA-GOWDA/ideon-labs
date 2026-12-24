@@ -43,7 +43,7 @@ function Materials() {
 function Base() {
   return (
     <g>
-      <ellipse cx="519" cy="437" rx="498" ry="246" fill="url(#sa-ground)" />
+      <ellipse className="service-ground" cx="519" cy="437" rx="498" ry="246" fill="url(#sa-ground)" />
       <g transform="translate(0 47)">
         {foundation.sides.map(({ face }, i) => <polygon key={i} points={face} fill="url(#sa-ink)" />)}
         <polygon points={foundation.top} fill={ink} stroke="url(#sa-brass)" strokeWidth="5" />
@@ -52,7 +52,7 @@ function Base() {
       <polygon points={well} fill="url(#sa-ink)" />
       <ellipse cx="500" cy="353" rx="132" ry="58" fill="#090605" stroke="url(#sa-brass)" strokeWidth="3" />
       <ellipse cx="500" cy="353" rx="122" ry="50" fill="url(#sa-ink)" stroke={gold} strokeOpacity=".6" />
-      <text x="500" y="357" fontFamily="var(--font-heading)" fontSize="39" fontWeight="800" letterSpacing="-2" fill={cream} textAnchor="middle">ideon<tspan fill={gold}>.</tspan></text>
+      <text className="service-wordmark" x="500" y="357" fontFamily="var(--font-heading)" fontSize="39" fontWeight="800" letterSpacing="-2" fill={cream} textAnchor="middle">ideon<tspan fill={gold}>.</tspan></text>
     </g>
   );
 }
@@ -230,8 +230,8 @@ export function ServiceArchitecture({ active }: { active: ServiceId }) {
               </g>
             ))}
             <polygon points={bay.top} fill={surface} stroke={paper} strokeOpacity=".62" strokeWidth="2" />
-            <polygon className="service-highlight" points={bay.top} fill={paper} fillOpacity=".16" stroke={paper} strokeWidth="5" />
-            <g transform={`translate(${bay.label.join(" ")})`}>
+            <polygon className="service-highlight" points={bay.top} fill={paper} fillOpacity=".13" stroke="url(#sa-brass)" strokeWidth="3" />
+            <g className="service-marker" transform={`translate(${bay.label.join(" ")})`}>
               <circle className="service-highlight" r="25" fill={ink} stroke="url(#sa-brass)" strokeWidth="3" />
               <text className="service-number" textAnchor="middle" y="8" fontSize="23" fontWeight="800"
                 fill={active === id || bay.material === "clay" ? paper : ink}>{number}</text>

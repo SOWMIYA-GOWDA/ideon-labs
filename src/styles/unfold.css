@@ -1,0 +1,117 @@
+/* The last line of About reaches the viewport before the short reading
+   interval. The spacer accounts for the viewport already in normal flow. */
+.about-fold-slot::after {
+  content: "";
+  display: block;
+  height: var(--about-rest, 0px);
+}
+.about-sculpture-col.measure-sculpture {
+  transform: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .about-fold-slot > #about:not(.is-fold-incoming) {
+    position: sticky;
+    top: calc(var(--header-height) - var(--about-overflow, 0px));
+  }
+}
+.services-slot {
+  padding-top: var(--unfold-spacer, 0px);
+  background: var(--color-dark);
+}
+.about-fold-slot.is-unfolding {
+  height: calc(var(--fold-spacer) + var(--about-size) + var(--about-rest));
+}
+.services-slot.is-unfolding {
+  height: calc(var(--unfold-spacer) + var(--services-size));
+}
+
+.about-fold-slot.is-unfolding > #about:not(.is-fold-incoming),
+.is-unfolding > #services {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: clip;
+}
+.is-unfolding > #about { background: var(--header-bg); }
+.is-unfolding > #services {
+  top: var(--header-height);
+  z-index: 31;
+  background: transparent;
+}
+.is-unfolding [data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.is-unfolding .about-topbar,
+.is-unfolding .about-editorial,
+.is-unfolding .about-mv-grid,
+.is-unfolding .about-signature,
+.is-unfolding .services-meta,
+.is-unfolding .services-copy { opacity: var(--copy); }
+
+.is-unfolding .innovation-dna {
+  opacity: var(--sculpture);
+  filter: brightness(var(--light));
+}
+.is-unfolding .dna-svg > ellipse,
+.is-unfolding .dna-legend,
+.is-unfolding .dna-svg g[clip-path],
+.is-unfolding .dna-svg > g:last-child { opacity: var(--locks); }
+.is-unfolding .dna-sheen-rim { animation-play-state: paused; }
+
+.is-unfolding .service-index { opacity: var(--index); }
+.is-unfolding .services-signature,
+.is-unfolding #service-detail { opacity: var(--detail); }
+.is-unfolding .service-architecture {
+  transform: translateY(var(--rise));
+  pointer-events: none;
+}
+.is-unfolding .service-architecture > g:first-of-type {
+  opacity: var(--base);
+  transform-origin: 500px 344px;
+  transform: scale(calc(.34 + .66 * var(--seat)));
+}
+.is-unfolding .service-ground { opacity: var(--seat); }
+.is-unfolding .service-volume {
+  opacity: var(--plates);
+  transition: none;
+}
+.is-unfolding .service-volume[data-active="true"] {
+  transform: translateY(calc(-18px * var(--selected)));
+}
+.is-unfolding .service-artifact,
+.is-unfolding .service-marker,
+.is-unfolding .service-wordmark {
+  opacity: var(--artifacts);
+  transition: none;
+}
+.is-unfolding .service-artifact {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transform: translateY(calc(18px * (1 - var(--artifacts)) - var(--elevation, 0px))) scaleY(calc(.74 + .26 * var(--artifacts)));
+}
+.is-unfolding .service-volume[data-active="true"] .service-artifact {
+  --elevation: calc(7px * var(--selected));
+}
+.is-unfolding .service-volume[data-active="true"] .service-highlight {
+  opacity: var(--selected);
+  transition: none;
+}
+
+@media (max-width: 900px) {
+  .is-unfolding .service-index button { opacity: clamp(0, var(--rows) * 4 - var(--delay, 0), 1); }
+  .is-unfolding .service-index button:nth-child(n+3) { --delay: 1; }
+  .is-unfolding .service-index button:nth-child(n+5) { --delay: 3; }
+}
+@media (max-width: 700px) {
+  .is-unfolding .service-index button:nth-child(4) { --delay: 1.8; }
+  .is-unfolding .service-index button:nth-child(5) { --delay: 2.6; }
+  /* Keep the final label clear of the raised booking screen on narrow phones. */
+  .is-unfolding .service-index button:last-child {
+    opacity: clamp(0, (var(--rows) - .975) * 40, 1);
+  }
+}
