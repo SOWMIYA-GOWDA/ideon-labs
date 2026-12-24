@@ -124,6 +124,7 @@ export function Home() {
 
     const clearPortal = (preserveShared = false) => {
       whatWeDo.classList.remove("is-portal-pinned");
+      whatWeDo.style.removeProperty("--portal-top");
       whatWeDo.style.transform = "";
       whatWeDo.style.opacity = "";
       if (!preserveShared) {
@@ -131,8 +132,8 @@ export function Home() {
         whatWeDo.inert = false;
         portalSlot.style.height = "";
       }
-      ring.style.display = "none";
-      ring.style.opacity = "0";
+      // The decorative layers are hidden by CSS outside their active ranges.
+      if (ring.hasAttribute("style")) ring.removeAttribute("style");
     };
 
     const clearFold = (preserveShared = false) => {
@@ -140,6 +141,7 @@ export function Home() {
       whatWeDo.style.filter = "";
       whatWeDo.style.removeProperty("--fold-outgoing-top");
       about.classList.remove("is-fold-incoming");
+      about.style.removeProperty("--fold-top");
       about.style.opacity = "";
       about.style.removeProperty("--about-fold-reveal");
       about.style.removeProperty("--about-fold-shift");
@@ -151,8 +153,12 @@ export function Home() {
         portalSlot.style.height = "";
       }
       foldSlot.style.height = "";
-      foldOverlay.style.display = "none";
-      foldOverlay.style.opacity = "0";
+      if (foldOverlay.style.display === "block") {
+        foldOverlay.removeAttribute("style");
+        for (const layer of [foldIdeonSvg, foldDnaStage, foldKnowledge, foldTech, foldIdeas, foldPlinth, ...foldLockPatches]) {
+          layer.removeAttribute("style");
+        }
+      }
     };
 
     const render = () => {
@@ -405,10 +411,9 @@ export function Home() {
       const wasFoldIn = about.classList.contains("is-fold-incoming");
       const wasPortal = whatWeDo.classList.contains("is-portal-pinned");
       if (wasFoldOut || wasFoldIn) clearFold();
-      if (wasPortal) {
-        whatWeDo.classList.remove("is-portal-pinned");
-        portalSlot.style.height = "";
-      }
+      // Leaving the scale on an unpinned section widens the mobile document
+      // and inflates window.innerHeight while computing both scroll ranges.
+      if (wasPortal) clearPortal();
 
       scene.style.transform = "none";
       const sceneRect = scene.getBoundingClientRect();
@@ -454,7 +459,14 @@ export function Home() {
 
       foldSlot.style.setProperty("--fold-spacer", `${foldSpacer}px`);
 
-      schedule();
+      // ResizeObserver can run after the frame callback. Restore the measured
+      // transition before paint so its temporary in-flow layout never appears.
+      if (wasPortal || wasFoldOut || wasFoldIn) {
+        window.cancelAnimationFrame(frame);
+        render();
+      } else {
+        schedule();
+      }
     };
 
     const scrollToTarget = (hash: string) => {
@@ -483,6 +495,9 @@ export function Home() {
         if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         if (window.location.hash !== href) window.history.pushState(null, "", href);
+        // Closing the drawer restores the scrollbar before ResizeObserver
+        // refreshes the section heights used by the anchor destinations.
+        if (anchor?.closest("#mobile-navigation") && !media.matches) measure();
         scrollToTarget(href);
       }
     };
