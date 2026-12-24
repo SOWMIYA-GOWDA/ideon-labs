@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import { InnovationFold } from "../components/ui/InnovationFold";
 import { About } from "../sections/About";
 import { Hero } from "../sections/Hero";
+import { Services } from "../sections/Services";
 import { WhatWeDo } from "../sections/WhatWeDo";
 import "../styles/about-transition.css";
 import {
@@ -84,9 +85,10 @@ export function Home() {
     let dnaTopRel = 0;
     let dnaWidth = 540;
     let dnaHeight = 410;
-    let lastSectionHref: "" | "#home" | "#about" = "";
+    type SectionHref = "#home" | "#about" | "#services";
+    let lastSectionHref: "" | SectionHref = "";
 
-    const emitSection = (href: "#home" | "#about") => {
+    const emitSection = (href: SectionHref) => {
       if (href === lastSectionHref) return;
       lastSectionHref = href;
       window.dispatchEvent(new CustomEvent("ideon:section-change", { detail: href }));
@@ -104,7 +106,7 @@ export function Home() {
           document.documentElement,
           resolveStaticHeaderTheme("about")
         );
-        emitSection("#about");
+        emitSection(aboutRect.bottom <= triggerY ? "#services" : "#about");
       } else if (whatWeDoRect.top <= triggerY) {
         applyHeaderThemeVars(
           document.documentElement,
@@ -210,7 +212,7 @@ export function Home() {
           document.documentElement,
           resolveStaticHeaderTheme("about")
         );
-        emitSection("#about");
+        emitSection(scroll >= foldReleaseY + aboutHeight - 24 ? "#services" : "#about");
       }
 
       // -----------------------------------------------------------------------
@@ -456,22 +458,31 @@ export function Home() {
     };
 
     const scrollToTarget = (hash: string) => {
-      if (media.matches) return;
+      if (media.matches) {
+        if (hash === "#home") window.scrollTo({ top: 0, behavior: "instant" });
+        else if (hash === "#about" || hash === "#what-we-do" || hash === "#services") {
+          document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+        }
+        return;
+      }
       if (hash === "#home") {
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (hash === "#what-we-do") {
         window.scrollTo({ top: heroStart + heroDistance, behavior: "smooth" });
       } else if (hash === "#about") {
         window.scrollTo({ top: foldStart + foldDistance, behavior: "smooth" });
+      } else if (hash === "#services") {
+        window.scrollTo({ top: foldStart + foldDistance + aboutHeight, behavior: "smooth" });
       }
     };
 
     const handleHashClick = (event: MouseEvent) => {
       const anchor = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
       const href = anchor?.getAttribute("href");
-      if (href === "#home" || href === "#what-we-do" || href === "#about") {
+      if (href === "#home" || href === "#what-we-do" || href === "#about" || href === "#services") {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        window.history.replaceState(null, "", href);
+        if (window.location.hash !== href) window.history.pushState(null, "", href);
         scrollToTarget(href);
       }
     };
@@ -490,10 +501,14 @@ export function Home() {
         foldSlot.style.removeProperty("--fold-spacer");
         clearPortal();
         clearFold();
+        if (window.location.hash === "#services") scrollToTarget("#services");
         syncReducedMotionHeader();
       } else {
         measure();
-        if (window.location.hash === "#about" || window.location.hash === "#what-we-do") {
+        if (window.location.hash === "#services") {
+          window.scrollTo({ top: foldStart + foldDistance + aboutHeight, behavior: "instant" });
+          render();
+        } else if (window.location.hash === "#about" || window.location.hash === "#what-we-do") {
           const targetY = window.location.hash === "#about" ? foldStart + foldDistance : heroStart + heroDistance;
           window.scrollTo({ top: targetY, behavior: "instant" });
           render();
@@ -504,6 +519,7 @@ export function Home() {
     const observer = new ResizeObserver(measure);
     observer.observe(stage);
     observer.observe(whatWeDo);
+    observer.observe(about);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", measure);
     window.addEventListener("hashchange", handleHashChange);
@@ -548,6 +564,7 @@ export function Home() {
       <div className="about-fold-slot" ref={foldSlotRef}>
         <About />
       </div>
+      <Services />
       <InnovationFold ref={foldOverlayRef} />
     </main>
   );
