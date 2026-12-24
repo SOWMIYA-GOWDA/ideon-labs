@@ -75,16 +75,29 @@ function Assignment() {
 
 export function AssignmentScene({ compact }: { compact: boolean }) {
   return (
-    <Studio compact={compact} label="Field notes assignment. Open today's task, check the PDF and consent attachment, then receive a submission receipt.">
-      <g transform={compact ? "translate(8 328) scale(.9)" : "translate(33 101) skewY(6)"}>
-        <Discovery short={compact} />
-      </g>
-      <g transform={compact ? "translate(208 328) scale(.9)" : "translate(562 119) skewY(-6)"}>
-        <Submission short={compact} />
-      </g>
-      <g transform={compact ? "translate(103 9) scale(.72)" : "translate(260 34) skewY(-2) scale(1.02)"}>
-        <g className="studio-slide"><Assignment /></g>
-      </g>
-    </Studio>
+    <div className="assignment-depth-layers" role="img"
+      aria-label="Field notes assignment. Open today's task, check the PDF and consent attachment, then receive a submission receipt.">
+      <div className="assignment-plane plane-discovery">
+        <Studio compact={compact} label="" decorative>
+          <g transform={compact ? "translate(8 328) scale(.9)" : "translate(33 101) skewY(6)"}>
+            <g data-motion-part="discovery"><Discovery short={compact} /></g>
+          </g>
+        </Studio>
+      </div>
+      <div className="assignment-plane plane-submission">
+        <Studio compact={compact} label="" decorative definitions={false}>
+          <g transform={compact ? "translate(208 328) scale(.9)" : "translate(562 119) skewY(-6)"}>
+            <g data-motion-part="submission"><Submission short={compact} /></g>
+          </g>
+        </Studio>
+      </div>
+      <div className="assignment-plane plane-assignment">
+        <Studio compact={compact} label="" decorative definitions={false}>
+          <g transform={compact ? "translate(103 9) scale(.72)" : "translate(260 34) skewY(-2) scale(1.02)"}>
+            <g data-motion-part="assignment"><Assignment /></g>
+          </g>
+        </Studio>
+      </div>
+    </div>
   );
 }

@@ -1,0 +1,158 @@
+{
+  "data": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": {
+        "scroll": 0,
+        "track": [
+          0,
+          64,
+          1425,
+          1215
+        ],
+        "stage": [
+          0,
+          64,
+          1425,
+          836
+        ],
+        "next": [
+          0,
+          1279,
+          1425,
+          836
+        ],
+        "visual": [
+          607.421875,
+          202.9375,
+          759.984375,
+          558.109375
+        ],
+        "core": [
+          969.60205078125,
+          434.4935302734375,
+          40.3739013671875,
+          40.373870849609375
+        ],
+        "nextClass": "blank-destination what-we-do",
+        "overflow": -15
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "state": {
+        "scroll": 0,
+        "track": [
+          0,
+          60,
+          390,
+          717
+        ],
+        "stage": [
+          0,
+          60,
+          390,
+          832.03125
+        ],
+        "next": [
+          0,
+          777,
+          390,
+          1197.796875
+        ],
+        "visual": [
+          20,
+          587,
+          350,
+          257.03125
+        ],
+        "core": [
+          186.796875,
+          693.640625,
+          18.59375,
+          18.59375
+        ],
+        "nextClass": "blank-destination what-we-do",
+        "overflow": 0
+      }
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "state": {
+        "scroll": 0,
+        "track": [
+          0,
+          60,
+          360,
+          680
+        ],
+        "stage": [
+          0,
+          60,
+          360,
+          808.453125
+        ],
+        "next": [
+          0,
+          740,
+          360,
+          1180.046875
+        ],
+        "visual": [
+          20,
+          585.453125,
+          320,
+          235
+        ],
+        "core": [
+          172.5,
+          682.953125,
+          17,
+          17
+        ],
+        "nextClass": "blank-destination what-we-do",
+        "overflow": 0
+      }
+    }
+  ],
+  "perf": [
+    {
+      "label": "working-tree",
+      "timing": {
+        "frames": 180,
+        "median": 16.699999999999818,
+        "p95": 16.700000000000273
+      },
+      "delta": {
+        "ScriptDuration": 0.005476000000000002,
+        "TaskDuration": 0.29207900000000003,
+        "LayoutDuration": 0.009419,
+        "RecalcStyleDuration": 0.03297
+      }
+    },
+    {
+      "label": "committed-HEAD",
+      "timing": {
+        "frames": 180,
+        "median": 16.699999999999818,
+        "p95": 16.799999999999727
+      },
+      "delta": {
+        "ScriptDuration": 0.004843,
+        "TaskDuration": 0.30841599999999997,
+        "LayoutDuration": 0.009434999999999999,
+        "RecalcStyleDuration": 0.03640500000000001
+      }
+    }
+  ],
+  "errors": []
+}

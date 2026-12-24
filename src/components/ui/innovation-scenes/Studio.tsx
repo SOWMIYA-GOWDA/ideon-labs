@@ -7,12 +7,19 @@ export const cream = "var(--color-secondary)";
 export const gold = "var(--color-accent)";
 export const ivory = "var(--color-light)";
 
-type SceneProps = { compact: boolean; label: string; children: ReactNode };
+type SceneProps = {
+  compact: boolean;
+  label: string;
+  children: ReactNode;
+  definitions?: boolean;
+  decorative?: boolean;
+};
 
-export function Studio({ compact, label, children }: SceneProps) {
+export function Studio({ compact, label, children, definitions = true, decorative = false }: SceneProps) {
   return (
-    <svg viewBox={compact ? "0 0 400 460" : "0 0 800 490"} role="img" aria-label={label} className="studio">
-      <defs>
+    <svg viewBox={compact ? "0 0 400 460" : "0 0 800 490"} role={decorative ? undefined : "img"}
+      aria-label={decorative ? undefined : label} aria-hidden={decorative || undefined} className="studio">
+      {definitions && <defs>
         <linearGradient id="studio-paper" x2=".85" y2="1">
           <stop stopColor={ivory} />
           <stop offset=".62" stopColor={ivory} />
@@ -41,7 +48,7 @@ export function Studio({ compact, label, children }: SceneProps) {
         <filter id="studio-shadow" x="-15%" y="-18%" width="136%" height="180%" colorInterpolationFilters="sRGB">
           <feDropShadow dx="5" dy="11" stdDeviation="7" floodColor={dark} floodOpacity=".28" />
         </filter>
-      </defs>
+      </defs>}
       {children}
     </svg>
   );
@@ -52,16 +59,18 @@ type PanelProps = {
   h: number;
   tone?: "paper" | "ink" | "clay";
   r?: number;
+  drawEdge?: boolean;
   children: ReactNode;
 };
 
-export function Panel({ w, h, tone = "paper", r = 13, children }: PanelProps) {
+export function Panel({ w, h, tone = "paper", r = 13, drawEdge = false, children }: PanelProps) {
   const paper = tone === "paper";
   return (
     <g fill={paper ? dark : ivory}>
       <rect x="2" y="5" width={w} height={h} rx={r} fill={paper ? "#ab7955" : ink} filter="url(#studio-shadow)" />
       <rect width={w} height={h} rx={r} fill={"url(#studio-" + tone + ")"} stroke={paper ? ivory : cream} strokeOpacity=".55" />
-      <path d={`M1 ${h - r}V${r}Q1 1 ${r} 1H${w - r}`} stroke={ivory} opacity={paper ? .9 : .35} fill="none" />
+      <path d={`M1 ${h - r}V${r}Q1 1 ${r} 1H${w - r}`} data-motion-draw={drawEdge ? "" : undefined}
+        pathLength={drawEdge ? 1 : undefined} stroke={ivory} opacity={paper ? .9 : .35} fill="none" />
       {children}
     </g>
   );

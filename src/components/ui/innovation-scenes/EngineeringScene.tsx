@@ -1,4 +1,5 @@
-﻿import { Studio, Panel, Chrome, Check, Signal, cream, gold, ink, ivory, clay } from "./Studio";
+﻿import { DepthScene, DepthPlane } from "./DepthScene";
+import { Panel, Chrome, Check, Signal, cream, gold, ink, ivory, clay } from "./Studio";
 
 function Editor({ compact }: { compact: boolean }) {
   return (
@@ -57,12 +58,20 @@ function Result({ compact }: { compact: boolean }) {
 
 export function EngineeringScene({ compact }: { compact: boolean }) {
   return (
-    <Studio compact={compact} label="A TypeScript service queries available rooms. The rooms API returns Studio 02 in a campus booking app.">
+    <DepthScene compact={compact} label="A TypeScript service queries available rooms. The rooms API returns Studio 02 in a campus booking app.">
+      <DepthPlane depth={-32}>
       <g transform={compact ? "translate(13 23) skewY(-2) scale(.87)" : "translate(24 66) skewY(-5)"}>
+        <g data-motion-part="editor">
         <Editor compact={compact} />
       </g>
-      <Signal d={compact ? "M60 186v36h240v65" : "M162 309v63h210l135-25"} />
+      </g>
+      </DepthPlane>
+      <DepthPlane depth={-15}>
+      <g data-motion-part="signal"><Signal d={compact ? "M60 186v36h240v65" : "M162 309v63h210l135-25"} /></g>
+      </DepthPlane>
+      <DepthPlane depth={0}>
       <g transform={compact ? "translate(22 196) scale(.86)" : "translate(55 366) skewY(-5)"}>
+        <g data-motion-part="service">
         <Panel tone="clay" w={397} h={compact ? 56 : 81}>
           <text x="19" y={compact ? 34 : 30} fontWeight="700">GET /rooms</text>
           <text x="145" y={compact ? 34 : 30}>→ listRooms → SQL</text>
@@ -70,9 +79,15 @@ export function EngineeringScene({ compact }: { compact: boolean }) {
           {!compact && <text x="18" y="61" fill={ivory}>200 OK　 /　 3 rows returned</text>}
         </Panel>
       </g>
+      </g>
+      </DepthPlane>
+      <DepthPlane depth={36}>
       <g transform={compact ? "translate(63 251) scale(.86)" : "translate(461 94) skewY(-4)"}>
+        <g data-motion-part="output">
         <g className="studio-slide"><Result compact={compact} /></g>
       </g>
-    </Studio>
+      </g>
+      </DepthPlane>
+    </DepthScene>
   );
 }

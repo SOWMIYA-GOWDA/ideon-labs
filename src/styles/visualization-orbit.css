@@ -1,0 +1,110 @@
+/* The three authored screens occupy independent planes in a shared perspective. */
+.orbit-stage,
+.orbit-viewport,
+.orbit-root,
+.assignment-depth-layers {
+  width: 100%;
+  height: 100%;
+}
+
+.orbit-stage { position: relative; }
+.orbit-viewport {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+  overflow: clip;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+.orbit-viewport.is-dragging { cursor: grabbing; }
+.orbit-root,
+.assignment-depth-layers,
+.assignment-plane {
+  transform-style: preserve-3d;
+}
+.orbit-root {
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+.assignment-depth-layers { position: relative; }
+.assignment-plane {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateZ(var(--plane-depth)) scale(var(--plane-scale));
+  transform-origin: 50% 50%;
+}
+/* Compensate for perspective at rest, preserving the approved SVG framing. */
+.plane-discovery { --plane-depth: -32px; --plane-scale: 1.022857; }
+.plane-submission { --plane-depth: -16px; --plane-scale: 1.011429; }
+.plane-assignment { --plane-depth: 32px; --plane-scale: .977143; }
+.orbit-pause {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.orbit-pause:focus-visible {
+  z-index: 3;
+  inset: auto 8px 8px auto;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  padding: 6px 10px;
+  background: var(--color-dark);
+  color: var(--color-light);
+  border-radius: 4px;
+  font-size: .75rem;
+}
+.orbit-viewport:focus-visible {
+  outline: 2px solid var(--color-dark);
+  outline-offset: -3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-pause { display: none; }
+}
+
+/* Each surface retains the original SVG coordinate system. */
+.depth-scene, .depth-plane {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.depth-plane { transform-origin: 50% 50%; }
+.depth-link {
+  position: absolute;
+  transform-origin: 0 0;
+  background: var(--color-text);
+  opacity: .48;
+  border-radius: 3px;
+  pointer-events: none;
+}
+.depth-link.is-signal {
+  height: 2px !important;
+  background: var(--color-primary);
+  opacity: .85;
+}
+.depth-link.is-signal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 65%, var(--color-light) 85%, transparent);
+  background-size: 180% 100%;
+  animation: depth-signal 2.4s linear infinite;
+}
+@keyframes depth-signal {
+  from { background-position: 180% 0; }
+  to { background-position: -180% 0; }
+}
+[data-offscreen] .depth-link::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .depth-link::after { animation: none !important; }
+}
+
+/* Preserve the shared 3D space across the domain transition wrapper. */
+.showcase-scene { transform-style: preserve-3d; }

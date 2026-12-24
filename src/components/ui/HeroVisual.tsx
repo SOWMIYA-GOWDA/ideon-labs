@@ -1,5 +1,6 @@
 import { useReducedMotion } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { OrbitStage } from "./OrbitStage";
 
 const PALETTE = {
   terracotta: "#9E4A24",
@@ -39,6 +40,8 @@ function IsoPlatform({ x, y, width, depth, thickness = 14, accent = false }: Pla
   return (
     <g transform={`translate(${x} ${y})`}>
       <path d={shadowPath} fill={PALETTE.espresso} opacity="0.16" />
+      <path d={leftFace} transform="translate(0 3)" fill={PALETTE.deepBrown} />
+      <path d={rightFace} transform="translate(0 3)" fill={PALETTE.espresso} />
       <path d={leftFace} fill={PALETTE.terracotta} />
       <path d={rightFace} fill={PALETTE.deepBrown} opacity="0.9" />
       <path
@@ -331,14 +334,26 @@ function InsightsCard() {
   );
 }
 
+function SculpturePlane({ depth, children }: { depth: number; children: ReactNode }) {
+  return (
+    <div className="sculpture-plane" style={{ transform: `translateZ(${depth}px) scale(${1 - depth / 1400})` }}>
+      <svg viewBox="0 0 640 470" fill="none" aria-hidden="true" focusable="false">
+        {children}
+      </svg>
+    </div>
+  );
+}
+
 export function HeroVisual() {
   const reduced = useReducedMotion();
+  const [visible, setVisible] = useState(false);
   const visualRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const visual = visualRef.current;
     if (!visual) return;
     const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.isIntersecting);
       visual.classList.toggle("atelier-offscreen", !entry.isIntersecting);
     });
     observer.observe(visual);
@@ -349,16 +364,11 @@ export function HeroVisual() {
     <div
       ref={visualRef}
       className={`atelier-visual ${reduced ? "atelier-reduced" : ""}`}
-      role="img"
+      role="group"
       aria-label="Digital Innovation Atelier. Three connected architectural platforms show ideation blueprints, software development and a deployed application. A golden Innovation Core connects the stages."
     >
-      <svg
-        viewBox="0 0 640 470"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        focusable="false"
-      >
+      <OrbitStage hero compact={false} visible={visible} transitionKey={0}>
+        <SculpturePlane depth={-28}>
         <defs>
           <radialGradient id="atelier-gold" cx="32%" cy="26%" r="75%">
             <stop offset="0" stopColor={PALETTE.ivory} />
@@ -400,10 +410,18 @@ export function HeroVisual() {
         </g>
 
         {/* Three interconnected platforms */}
+        </SculpturePlane>
+        <SculpturePlane depth={14}>
         <IdeationStage x={115} y={280} />
+        </SculpturePlane>
+        <SculpturePlane depth={-4}>
         <DevelopmentStage x={314} y={170} />
+        </SculpturePlane>
+        <SculpturePlane depth={-16}>
         <ImplementationStage x={510} y={90} />
 
+        </SculpturePlane>
+        <SculpturePlane depth={0}>
         {/* Innovation Core: golden spherical computational junction */}
         <g className="atelier-core">
           <path d="M184 283 Q252 254 322 212 Q396 198 463 155" fill="none"
@@ -413,6 +431,7 @@ export function HeroVisual() {
             <ellipse cx="322" cy="212" rx="40" ry="15" transform="rotate(-25 322 212)" />
             <ellipse cx="322" cy="212" rx="34" ry="13" transform="rotate(35 322 212)" />
           </g>
+          <ellipse cx="322" cy="212" rx="24" ry="11" transform="rotate(-25 322 212)" fill="none" stroke={PALETTE.terracotta} strokeWidth="1.8" />
           <circle
             data-innovation-core
             cx="322"
@@ -433,6 +452,8 @@ export function HeroVisual() {
           />
         </g>
 
+        </SculpturePlane>
+        <SculpturePlane depth={24}>
         <g className="atelier-stage-labels">
           <SceneLabel x={42} y={414} width={122}>01 — IDEATION</SceneLabel>
           <SceneLabel x={236} y={346} width={151} dark>02 — DEVELOPMENT</SceneLabel>
@@ -446,7 +467,8 @@ export function HeroVisual() {
           <SceneLabel x={260} y={285} width={130} dark>Innovation Core</SceneLabel>
           <StatusCard x={487} y={304} />
         </g>
-      </svg>
+        </SculpturePlane>
+      </OrbitStage>
 
       {/* Mobile-friendly stage labels */}
       <div className="atelier-mobile-labels" aria-hidden="true">

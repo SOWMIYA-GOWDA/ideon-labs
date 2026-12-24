@@ -1,4 +1,5 @@
-﻿import { Studio, Panel, Check, clay, cream, gold, ivory } from "./Studio";
+﻿import { DepthScene, DepthPlane } from "./DepthScene";
+import { Panel, Check, clay, cream, gold, ivory } from "./Studio";
 
 const raw = [24, 32, 28, 28, 40, 46];
 const hours = [9, 10, 11, 11, 12, 13];
@@ -70,18 +71,32 @@ function Forecast() {
 
 export function AnalysisScene({ compact }: { compact: boolean }) {
   return (
-    <Studio compact={compact} label="Illustrative library visits. Remove the duplicate 11:00 record. The last three counts of 28, 40 and 46 predict 38 visits at 14:00.">
+    <DepthScene compact={compact} label="Illustrative library visits. Remove the duplicate 11:00 record. The last three counts of 28, 40 and 46 predict 38 visits at 14:00.">
+      <DepthPlane depth={-30}>
       <g transform={compact ? "translate(13 12)" : "translate(22 65) skewY(-5)"}>
+        <g data-motion-part="raw">
         <Records compact={compact} />
       </g>
+      </g>
+      </DepthPlane>
+      <DepthPlane depth={-10}>
       <g transform={compact ? "translate(22 152) scale(.97)" : "translate(286 52) skewY(-4)"}>
+        <g data-motion-part="cleaning">
         <Check x={13} y={0} size={.8} />
         <text x="31" y="6" fontWeight="700">1 duplicate removed · 5 hours retained</text>
       </g>
+      </g>
+      </DepthPlane>
+      <DepthPlane depth={24}>
       <g transform={compact ? "translate(11 174) scale(.75)" : "translate(267 111) skewY(-5)"}>
+        <g data-motion-part="dashboard">
         <Forecast />
       </g>
+      </g>
+      </DepthPlane>
+      <DepthPlane depth={38}>
       <g transform={compact ? "translate(30 373) scale(.88)" : "translate(355 376) skewY(-5)"}>
+        <g data-motion-part="insight">
         <g className="studio-slide">
           <Panel tone="clay" w={387} h={78}>
             <text x="18" y="31" fontSize="21" className="studio-title">14:00 · {forecast} expected visits</text>
@@ -89,6 +104,8 @@ export function AnalysisScene({ compact }: { compact: boolean }) {
           </Panel>
         </g>
       </g>
-    </Studio>
+      </g>
+      </DepthPlane>
+    </DepthScene>
   );
 }

@@ -1,4 +1,5 @@
-﻿import { Studio, Panel, Chrome, clay, gold, ink, cream, ivory } from "./Studio";
+﻿import { DepthScene, DepthPlane } from "./DepthScene";
+import { Panel, Chrome, clay, gold, ink, cream, ivory } from "./Studio";
 
 function CampusMap() {
   return (
@@ -40,11 +41,17 @@ function Blueprint({ compact }: { compact: boolean }) {
 
 export function ProjectScene({ compact }: { compact: boolean }) {
   return (
-    <Studio compact={compact} label="Campus Wayfinding project. The route planner removes stairs from a graph, then displays a step-free route from the library to the studio. A report and viva prompt support the demonstration.">
+    <DepthScene compact={compact} label="Campus Wayfinding project. The route planner removes stairs from a graph, then displays a step-free route from the library to the studio. A report and viva prompt support the demonstration.">
+      <DepthPlane depth={-30}>
       <g transform={compact ? "translate(16 16) skewY(-2) scale(.82)" : "translate(15 74) skewY(-5)"}>
+        <g data-motion-part="brief">
         <Blueprint compact={compact} />
       </g>
+      </g>
+      </DepthPlane>
+      <DepthPlane depth={-12}>
       <g transform={compact ? "translate(36 364) skewY(-3) scale(.91)" : "translate(48 274) skewY(5)"}>
+        <g data-motion-part="documentation">
         <Panel w={compact ? 367 : 294} h={compact ? 93 : 159} tone="clay">
           <text x="17" y="28" className="studio-caption">02 / REPORT · ROUTING</text>
           <text x="17" y="54" fontWeight="700">Dijkstra on eligible paths</text>
@@ -55,7 +62,11 @@ export function ProjectScene({ compact }: { compact: boolean }) {
           </>}
         </Panel>
       </g>
+      </g>
+      </DepthPlane>
+      <DepthPlane depth={35}>
       <g transform={compact ? "translate(14 123) skewY(-2) scale(.81 .75)" : "translate(323 78) skewY(-4)"}>
+        <g data-motion-part="prototype">
         <Panel w={454} h={compact ? 318 : 380}>
           <Chrome width={454} title="03 / Campus Wayfinding · Demo" />
           <text x="19" y="79" fontSize="32" className="studio-title">Library → Studio</text>
@@ -67,6 +78,8 @@ export function ProjectScene({ compact }: { compact: boolean }) {
           </>}
         </Panel>
       </g>
-    </Studio>
+      </g>
+      </DepthPlane>
+    </DepthScene>
   );
 }

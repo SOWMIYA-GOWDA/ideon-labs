@@ -1,4 +1,5 @@
-﻿import { Studio, Panel, Chrome, ink, clay, gold, cream, ivory } from "./Studio";
+﻿import { DepthScene, DepthPlane } from "./DepthScene";
+import { Panel, Chrome, ink, clay, gold, cream, ivory } from "./Studio";
 
 function Week({ small = false }: { small?: boolean }) {
   return (
@@ -25,10 +26,14 @@ function Week({ small = false }: { small?: boolean }) {
 
 export function PlannerScene({ compact }: { compact: boolean }) {
   return (
-    <Studio compact={compact} label="Folio student planner. A weekly calendar and design review adapt across desktop, tablet and mobile layouts.">
+    <DepthScene compact={compact} label="Folio student planner. A weekly calendar and design review adapt across desktop, tablet and mobile layouts.">
+      <DepthPlane depth={-20}>
       <g transform={compact ? "translate(12 32) skewY(-3)" : "translate(66 53) skewY(-3)"}>
-        <Panel w={compact ? 367 : 635} h={compact ? 252 : 333}>
-          <Chrome width={compact ? 367 : 635} title="folio / student planner" />
+        <g data-motion-part="browser">
+        <Panel w={compact ? 367 : 635} h={compact ? 252 : 333} drawEdge>
+          <g data-motion-detail="navigation">
+            <Chrome width={compact ? 367 : 635} title="folio / student planner" />
+          </g>
           <text x="20" y="70" fontSize="27" className="studio-title">folio<tspan fill={clay}>.</tspan></text>
           <text x="113" y="68" fontSize="14" fontWeight="600">Planner　 Notes</text>
           <g transform={compact ? "translate(267 46)" : "translate(516 46)"}>
@@ -44,12 +49,20 @@ export function PlannerScene({ compact }: { compact: boolean }) {
             <rect y={compact ? 78 : 136} width="147" height="36" rx="18" fill={clay} />
             <text x="15" y={compact ? 101 : 159} fill={ivory} fontSize="15" fontWeight="700">Plan my week ↗</text>
           </g>
-          <g transform={compact ? "translate(211 101) scale(.6)" : "translate(354 105) skewY(-4) scale(1.08)"}>
+        </Panel>
+        </g>
+      </g>
+      </DepthPlane>
+      <DepthPlane depth={-8}>
+      <g transform={compact ? "translate(12 32) skewY(-3)" : "translate(66 53) skewY(-3)"}>
+          <g data-motion-detail="content" transform={compact ? "translate(211 101) scale(.6)" : "translate(354 105) skewY(-4) scale(1.08)"}>
             <Week small={compact} />
           </g>
-        </Panel>
       </g>
+      </DepthPlane>
+      <DepthPlane depth={20}>
       <g transform={compact ? "translate(21 273) skewY(4) scale(.83)" : "translate(276 300) skewY(4)"}>
+        <g data-motion-part="tablet">
         <Panel tone="clay" w={286} h={147}>
           <text x="15" y="30" className="studio-title" fontSize="22">folio.</text>
           <text x="15" y="70" fontSize="14">Wednesday</text>
@@ -57,8 +70,12 @@ export function PlannerScene({ compact }: { compact: boolean }) {
           <text x="15" y="116" fontSize="14">2:30 pm</text>
           <g transform="translate(143 21) scale(.57)"><Week small /></g>
         </Panel>
+        </g>
       </g>
+      </DepthPlane>
+      <DepthPlane depth={36}>
       <g transform={compact ? "translate(276 231) skewY(-4) scale(.86)" : "translate(632 211) skewY(-4)"}>
+        <g data-motion-part="mobile">
         <Panel tone="ink" w={140} h={235} r={17}>
           <text x="14" y="33" className="studio-title" fontSize="22">folio<tspan fill={gold}>.</tspan></text>
           <text x="14" y="64" fill={cream} fontSize="14">Wed, May 14</text>
@@ -68,7 +85,9 @@ export function PlannerScene({ compact }: { compact: boolean }) {
           <text x="20" y="151" fill={ink} fontSize="14">2:30 pm</text>
           <text x="15" y="206" fontWeight="700">+ Add task</text>
         </Panel>
+        </g>
       </g>
-    </Studio>
+      </DepthPlane>
+    </DepthScene>
   );
 }

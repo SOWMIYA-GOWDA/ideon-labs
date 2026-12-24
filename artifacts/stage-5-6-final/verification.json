@@ -1,0 +1,692 @@
+{
+  "results": [
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "domains": [
+        {
+          "planes": 8,
+          "frame": [
+            1062,
+            651
+          ],
+          "top": 198,
+          "bottom": 849,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            1062,
+            651
+          ],
+          "top": 198,
+          "bottom": 849,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 3,
+          "frame": [
+            1062,
+            651
+          ],
+          "top": 198,
+          "bottom": 849,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            1062,
+            651
+          ],
+          "top": 198,
+          "bottom": 849,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            1062,
+            651
+          ],
+          "top": 198,
+          "bottom": 849,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 3,
+          "frame": [
+            1062,
+            651
+          ],
+          "top": 198,
+          "bottom": 849,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        }
+      ],
+      "rotated": "rotateX(4.78991deg) rotateY(20.8599deg) scale(0.940581)"
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "domains": [
+        {
+          "planes": 8,
+          "frame": [
+            792,
+            485
+          ],
+          "top": 194,
+          "bottom": 679,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            792,
+            485
+          ],
+          "top": 194,
+          "bottom": 679,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 3,
+          "frame": [
+            792,
+            485
+          ],
+          "top": 194,
+          "bottom": 679,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            792,
+            485
+          ],
+          "top": 194,
+          "bottom": 679,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            792,
+            485
+          ],
+          "top": 194,
+          "bottom": 679,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 3,
+          "frame": [
+            792,
+            485
+          ],
+          "top": 194,
+          "bottom": 679,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        }
+      ],
+      "rotated": "rotateX(4.88717deg) rotateY(20.3922deg) scale(0.941355)"
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "domains": [
+        {
+          "planes": 8,
+          "frame": [
+            751,
+            460
+          ],
+          "top": 142,
+          "bottom": 602,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            751,
+            460
+          ],
+          "top": 142,
+          "bottom": 602,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 3,
+          "frame": [
+            751,
+            460
+          ],
+          "top": 142,
+          "bottom": 602,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            751,
+            460
+          ],
+          "top": 142,
+          "bottom": 602,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            751,
+            460
+          ],
+          "top": 142,
+          "bottom": 602,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 3,
+          "frame": [
+            751,
+            460
+          ],
+          "top": 142,
+          "bottom": 602,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        }
+      ],
+      "rotated": "rotateX(4.816deg) rotateY(20.7797deg) scale(0.940688)"
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "domains": [
+        {
+          "planes": 8,
+          "frame": [
+            703,
+            431
+          ],
+          "top": 125,
+          "bottom": 556,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            703,
+            431
+          ],
+          "top": 125,
+          "bottom": 556,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 3,
+          "frame": [
+            703,
+            431
+          ],
+          "top": 125,
+          "bottom": 556,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            703,
+            431
+          ],
+          "top": 125,
+          "bottom": 556,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            703,
+            431
+          ],
+          "top": 125,
+          "bottom": 556,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 3,
+          "frame": [
+            703,
+            431
+          ],
+          "top": 125,
+          "bottom": 556,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        }
+      ],
+      "rotated": "rotateX(4.86882deg) rotateY(20.4564deg) scale(0.941263)"
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "domains": [
+        {
+          "planes": 8,
+          "frame": [
+            561,
+            344
+          ],
+          "top": 167,
+          "bottom": 511,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            561,
+            344
+          ],
+          "top": 167,
+          "bottom": 511,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 3,
+          "frame": [
+            561,
+            344
+          ],
+          "top": 167,
+          "bottom": 511,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            561,
+            344
+          ],
+          "top": 167,
+          "bottom": 511,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            561,
+            344
+          ],
+          "top": 167,
+          "bottom": 511,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 3,
+          "frame": [
+            561,
+            344
+          ],
+          "top": 167,
+          "bottom": 511,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        }
+      ],
+      "rotated": "rotateX(2.48272deg) rotateY(5.27089deg) scale(0.981516)"
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "domains": [
+        {
+          "planes": 8,
+          "frame": [
+            710,
+            435
+          ],
+          "top": 590,
+          "bottom": 1025,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            710,
+            435
+          ],
+          "top": 590,
+          "bottom": 1025,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 3,
+          "frame": [
+            710,
+            435
+          ],
+          "top": 590,
+          "bottom": 1025,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            710,
+            435
+          ],
+          "top": 590,
+          "bottom": 1025,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            710,
+            435
+          ],
+          "top": 590,
+          "bottom": 1025,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 3,
+          "frame": [
+            710,
+            435
+          ],
+          "top": 590,
+          "bottom": 1025,
+          "overflow": -15,
+          "orbit": true,
+          "offscreen": false
+        }
+      ],
+      "rotated": "rotateX(2.4353deg) rotateY(5.15928deg) scale(0.981893)"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "domains": [
+        {
+          "planes": 8,
+          "frame": [
+            354,
+            407
+          ],
+          "top": 550,
+          "bottom": 957,
+          "overflow": 0,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            354,
+            407
+          ],
+          "top": 550,
+          "bottom": 957,
+          "overflow": 0,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 3,
+          "frame": [
+            354,
+            407
+          ],
+          "top": 550,
+          "bottom": 957,
+          "overflow": 0,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            354,
+            407
+          ],
+          "top": 550,
+          "bottom": 957,
+          "overflow": 0,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            354,
+            407
+          ],
+          "top": 550,
+          "bottom": 957,
+          "overflow": 0,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 3,
+          "frame": [
+            354,
+            407
+          ],
+          "top": 550,
+          "bottom": 957,
+          "overflow": 0,
+          "orbit": true,
+          "offscreen": false
+        }
+      ],
+      "rotated": "rotateX(1.20506deg) rotateY(2.55048deg) scale(0.991046)"
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "domains": [
+        {
+          "planes": 8,
+          "frame": [
+            321,
+            369
+          ],
+          "top": 585,
+          "bottom": 954,
+          "overflow": 0,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            321,
+            369
+          ],
+          "top": 585,
+          "bottom": 954,
+          "overflow": 0,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 3,
+          "frame": [
+            321,
+            369
+          ],
+          "top": 585,
+          "bottom": 954,
+          "overflow": 0,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            321,
+            369
+          ],
+          "top": 585,
+          "bottom": 954,
+          "overflow": 0,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 4,
+          "frame": [
+            321,
+            369
+          ],
+          "top": 585,
+          "bottom": 954,
+          "overflow": 0,
+          "orbit": true,
+          "offscreen": false
+        },
+        {
+          "planes": 3,
+          "frame": [
+            321,
+            369
+          ],
+          "top": 585,
+          "bottom": 954,
+          "overflow": 0,
+          "orbit": true,
+          "offscreen": false
+        }
+      ],
+      "rotated": "rotateX(1.20358deg) rotateY(2.54717deg) scale(0.991057)"
+    }
+  ],
+  "reduced": {
+    "matches": true,
+    "transform": "rotateX(0deg) rotateY(0deg) scale(1)",
+    "animations": 0
+  },
+  "perf": [
+    {
+      "label": "after-stage-5.6",
+      "timing": {
+        "frames": 142,
+        "median": 16.699999999999818,
+        "p95": 33.40000000000009,
+        "max": 50.099999999999454
+      },
+      "delta": {
+        "ScriptDuration": 0.023311,
+        "TaskDuration": 0.74658,
+        "LayoutDuration": 0.011111999999999997,
+        "RecalcStyleDuration": 0.073185,
+        "JSHeapUsedSize": 156944
+      }
+    },
+    {
+      "label": "committed-HEAD-before-orbit",
+      "timing": {
+        "frames": 180,
+        "median": 16.699999999999818,
+        "p95": 16.700000000000728,
+        "max": 16.800000000000182
+      },
+      "delta": {
+        "ScriptDuration": 0.007416000000000006,
+        "TaskDuration": 0.5037960000000001,
+        "LayoutDuration": 0.01117399999999999,
+        "RecalcStyleDuration": 0.04485800000000001,
+        "JSHeapUsedSize": -3458236
+      }
+    }
+  ],
+  "errors": []
+}
