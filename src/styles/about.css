@@ -1,0 +1,329 @@
+/* IDEON LABS — Stage 6 Phase C.1: Compact Editorial About & Architectural Sculpture */
+
+.about-section {
+  --about-bg: #17100d;
+  --about-cream: #e8ceb5;
+  --about-gold: #d49e52;
+  --about-clay: #9e4a24;
+  --about-ivory: #f7f1ea;
+  --about-rule: rgba(232, 206, 181, 0.16);
+  --about-pad-x: clamp(20px, 3.6vw, 68px);
+  --about-pad-y: clamp(14px, 2dvh, 24px);
+
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: clamp(12px, 1.9dvh, 22px);
+  min-height: calc(100svh - var(--header-height, 64px));
+  min-height: calc(100dvh - var(--header-height, 64px));
+  padding: var(--about-pad-y) var(--about-pad-x);
+  background: var(--about-bg);
+  color: var(--about-cream);
+  scroll-margin-top: var(--header-height, 64px);
+  overflow-x: clip;
+}
+
+.about-gold-inline {
+  color: var(--about-gold);
+  font-weight: 600;
+}
+
+/* Top Section Metadata */
+.about-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--about-rule);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(232, 206, 181, 0.8);
+}
+
+/* Main Asymmetric Composition (~40% Typography / ~60% Visual Sculpture) */
+.about-main {
+  display: grid;
+  grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 56px);
+  min-height: 0;
+}
+
+.about-editorial {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.about-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--about-gold);
+  margin-bottom: clamp(10px, 1.4dvh, 16px);
+}
+
+.about-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, min(4.95vw, 8.2dvh), 5.2rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: var(--about-cream);
+}
+
+.about-line {
+  display: block;
+}
+
+.about-line-gold {
+  color: var(--about-gold);
+}
+
+.about-description {
+  max-width: 40ch;
+  margin-top: clamp(14px, 2.2dvh, 24px);
+  padding-top: clamp(12px, 1.8dvh, 18px);
+  border-top: 1px solid var(--about-rule);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.15vw, 1.1875rem);
+  line-height: 1.56;
+  color: rgba(232, 206, 181, 0.9);
+}
+
+/* Dominant Sculpture Column */
+.about-sculpture-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.innovation-dna {
+  position: relative;
+  width: min(100%, 620px, calc((100dvh - var(--header-height, 64px) - 245px) * 1.319));
+  min-width: min(100%, 280px);
+  aspect-ratio: 620 / 470;
+}
+
+.dna-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dna-sheen-rim {
+  stroke-dasharray: 110 420;
+  animation: dna-sheen 7.5s ease-in-out infinite;
+}
+
+.innovation-dna:not([data-inview]) .dna-sheen-rim {
+  animation-play-state: paused;
+}
+
+@keyframes dna-sheen {
+  0%, 100% { stroke-dashoffset: 0; opacity: 0.55; }
+  50% { stroke-dashoffset: -170; opacity: 0.95; }
+}
+
+.dna-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.dna-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(232, 206, 181, 0.86);
+}
+
+.dna-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.tone-gold .dna-swatch { background: var(--about-gold); }
+.tone-terracotta .dna-swatch { background: var(--about-clay); }
+.tone-cream .dna-swatch { background: var(--about-cream); }
+
+.dna-strand-index {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--about-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Integrated Mission & Vision Band */
+.about-mv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: clamp(18px, 3vw, 48px);
+  padding-top: clamp(12px, 1.8dvh, 20px);
+  border-top: 1px solid var(--about-rule);
+}
+
+.about-mv-divider {
+  background: var(--about-rule);
+  height: 100%;
+}
+
+.about-mv-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-mv-label {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--about-gold);
+}
+
+.about-mv-block h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.125rem, 1.45vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--about-cream);
+}
+
+.about-mv-block p {
+  max-width: 48ch;
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 0.96vw, 0.97rem);
+  line-height: 1.48;
+  color: rgba(232, 206, 181, 0.82);
+}
+
+/* Bottom Brand Signature & Core Philosophy */
+.about-signature {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--about-rule);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(232, 206, 181, 0.78);
+}
+
+.about-signature-pillars {
+  color: var(--about-gold);
+}
+
+/* Subtle Restrained Entrance Reveals */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal="sculpture"] {
+  transform: translateY(10px) scale(0.988);
+}
+
+[data-reveal][data-revealed="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Compact Laptop Tuning */
+@media (min-width: 901px) and (max-width: 1280px) {
+  .about-headline {
+    font-size: clamp(2.35rem, 4.2vw, 3.6rem);
+  }
+  .innovation-dna {
+    width: min(100%, calc((100dvh - var(--header-height, 64px) - 235px) * 1.319));
+  }
+}
+
+/* Tablet Recomposition */
+@media (max-width: 900px) {
+  .about-section {
+    min-height: auto;
+    padding-block: 26px 32px;
+    gap: 22px;
+  }
+  .about-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .about-description {
+    max-width: 52ch;
+  }
+  .innovation-dna {
+    width: min(100%, 540px);
+  }
+}
+
+/* Mobile Editorial Order:
+   1. Metadata -> 2. Headline -> 3. Description -> 4. Sculpture -> 5. Mission -> 6. Vision -> 7. Signature */
+@media (max-width: 640px) {
+  .about-topbar,
+  .about-signature {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+  }
+  .about-headline {
+    font-size: clamp(2.2rem, 10vw, 3.1rem);
+    line-height: 1;
+  }
+  .innovation-dna {
+    width: 100%;
+  }
+  .about-mv-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding-top: 16px;
+  }
+  .about-mv-divider {
+    width: 100%;
+    height: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-section *,
+  .about-section *::before,
+  .about-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -114,7 +114,7 @@ export function MobileMenu({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
             onClick={onClose}
-            className="fixed inset-x-0 top-20 bottom-0 z-40 bg-dark/30 lg:hidden"
+            className="fixed inset-x-0 top-[60px] bottom-0 z-40 bg-dark/30 lg:hidden"
           />
 
           {/* Slide-down Menu Panel */}
@@ -129,11 +129,11 @@ export function MobileMenu({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 top-20 z-50 max-h-[calc(100dvh-5rem)] overflow-y-auto border-b border-text/12 bg-light focus:outline-none lg:hidden"
+            className="fixed inset-x-0 top-[60px] z-50 max-h-[calc(100dvh-60px)] overflow-y-auto border-b border-[var(--header-border)] bg-[var(--header-bg)] text-[var(--header-text)] focus:outline-none lg:hidden"
           >
             <Container className="py-6">
               <nav aria-label="Mobile primary navigation">
-                <ul className="flex flex-col divide-y divide-text/8">
+                <ul className="flex flex-col divide-y divide-[var(--header-border)]">
                   {items.map((item) => {
                     const isActive = activeHref === item.href;
                     return (
@@ -142,17 +142,17 @@ export function MobileMenu({
                           href={item.href}
                           onClick={() => handleLinkClick(item.href)}
                           aria-current={isActive ? "page" : undefined}
-                          className={`flex min-h-[44px] items-center justify-between rounded-[4px] py-3 font-body text-base font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                          className={`flex min-h-[44px] items-center justify-between rounded-[4px] py-3 font-body text-base font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--header-accent)] ${
                             isActive
-                              ? "text-primary"
-                              : "text-text hover:text-primary"
+                              ? "text-[var(--header-accent)]"
+                              : "text-[var(--header-text)] hover:text-[var(--header-accent)]"
                           }`}
                         >
                           <span>{item.label}</span>
                           {isActive && (
                             <span
                               aria-hidden="true"
-                              className="h-1.5 w-1.5 rounded-full bg-primary"
+                              className="h-1.5 w-1.5 rounded-full bg-[var(--header-accent)]"
                             />
                           )}
                         </a>
@@ -162,7 +162,7 @@ export function MobileMenu({
                 </ul>
               </nav>
 
-              <div className="mt-6 border-t border-text/10 pt-6">
+              <div className="mt-6 border-t border-[var(--header-border)] pt-6">
                 <Button
                   href="#contact"
                   variant="primary"
@@ -170,7 +170,7 @@ export function MobileMenu({
                   fullWidth
                   rightIcon={<ArrowUpRight size={17} />}
                   onClick={() => handleLinkClick("#contact")}
-                  className="font-heading font-semibold hover:border-accent hover:bg-accent hover:text-text focus-visible:outline-primary"
+                  className="header-cta-btn font-heading font-semibold"
                 >
                   Start Your Project
                 </Button>

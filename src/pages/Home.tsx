@@ -1,5 +1,16 @@
-﻿import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
+import { InnovationFold } from "../components/ui/InnovationFold";
+import { About } from "../sections/About";
 import { Hero } from "../sections/Hero";
+import { WhatWeDo } from "../sections/WhatWeDo";
+import "../styles/about-transition.css";
+import {
+  applyHeaderThemeVars,
+  clearHeaderThemeVars,
+  HEADER_THEMES,
+  interpolateHeaderTheme,
+  resolveStaticHeaderTheme,
+} from "../styles/headerThemes";
 import "../styles/hero-transition.css";
 
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
@@ -8,85 +19,465 @@ const smooth = (n: number) => {
   return t * t * (3 - 2 * t);
 };
 
-/** A single scroll clock drives the pinned scene and its aligned gold surface. */
+/**
+ * Single unified scroll-progress coordinator driving:
+ *  1) Hero -> WhatWeDo Circular Portal Reveal  [heroStart .. heroStart + heroDistance]
+ *  2) Settled WhatWeDo dwell
+ *  3) WhatWeDo -> About Innovation Fold       [foldStart .. foldStart + foldDistance]
+ * Non-overlapping ranges, 0 React state updates per scroll frame, full reverse support.
+ */
 export function Home() {
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
+  const portalSlotRef = useRef<HTMLDivElement>(null);
+  const foldSlotRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const foldOverlayRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const track = trackRef.current!;
     const stage = stageRef.current!;
-    const overlay = overlayRef.current!;
+    const portalSlot = portalSlotRef.current!;
+    const foldSlot = foldSlotRef.current!;
+    const ring = ringRef.current!;
+    const foldOverlay = foldOverlayRef.current!;
+    const whatWeDo = portalSlot.querySelector<HTMLElement>("#what-we-do")!;
+    const about = foldSlot.querySelector<HTMLElement>("#about")!;
+    const aboutDna = about.querySelector<HTMLElement>(".innovation-dna")!;
     const scene = stage.querySelector<HTMLElement>(".hero-visual-transform")!;
     const copy = stage.querySelector<HTMLElement>(".hero-copy")!;
     const core = stage.querySelector<SVGCircleElement>("[data-innovation-core]")!;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    // Fold SVG elements cached once (zero per-frame querySelector)
+    const foldShadowBand = foldOverlay.querySelector<SVGPathElement>(".fold-shadow-band")!;
+    const foldFlapShape = foldOverlay.querySelector<SVGPathElement>(".fold-flap-shape")!;
+    const foldCreaseRim = foldOverlay.querySelector<SVGPathElement>(".fold-crease-rim")!;
+    const foldIdeonSvg = foldOverlay.querySelector<SVGSVGElement>(".fold-ideon-svg")!;
+    const foldDnaStage = foldOverlay.querySelector<HTMLElement>(".fold-dna-stage")!;
+    const foldPlinth = foldOverlay.querySelector<SVGEllipseElement>(".fold-dna-plinth")!;
+    const foldKnowledge = foldOverlay.querySelector<SVGGElement>(".fold-strand-knowledge")!;
+    const foldTech = foldOverlay.querySelector<SVGGElement>(".fold-strand-technology")!;
+    const foldIdeas = foldOverlay.querySelector<SVGGElement>(".fold-strand-ideas")!;
+    const foldLockPatches = Array.from(foldOverlay.querySelectorAll<SVGGElement>(".fold-lock-patches"));
+
     let frame = 0;
-    let start = 0;
-    let distance = 1;
-    let coreX = 0;
-    let coreY = 0;
-    let radius = 1;
     let width = 0;
     let height = 0;
+    let portalTop = 64;
+
+    // Range 1: Hero Circular Portal
+    let heroStart = 0;
+    let heroDistance = 1;
+    let coreX = 0;
+    let coreY = 0;
+    let radius = 16;
+    let whatWeDoHeight = 0;
+
+    // Range 2: Innovation Fold
+    let foldStart = 1;
+    let foldDistance = 1;
+    let foldOutgoingTop = 64;
+    let foldSpacer = 0;
+    let aboutHeight = 0;
+    let dnaLeft = 0;
+    let dnaTopRel = 0;
+    let dnaWidth = 540;
+    let dnaHeight = 410;
+    let lastSectionHref: "" | "#home" | "#about" = "";
+
+    const emitSection = (href: "#home" | "#about") => {
+      if (href === lastSectionHref) return;
+      lastSectionHref = href;
+      window.dispatchEvent(new CustomEvent("ideon:section-change", { detail: href }));
+    };
+
+    const syncReducedMotionHeader = () => {
+      const headerHeight = Math.round(
+        document.querySelector("header")?.getBoundingClientRect().height ?? 64
+      );
+      const triggerY = headerHeight + 24;
+      const aboutRect = about.getBoundingClientRect();
+      const whatWeDoRect = whatWeDo.getBoundingClientRect();
+      if (aboutRect.top <= triggerY) {
+        applyHeaderThemeVars(
+          document.documentElement,
+          resolveStaticHeaderTheme("about")
+        );
+        emitSection("#about");
+      } else if (whatWeDoRect.top <= triggerY) {
+        applyHeaderThemeVars(
+          document.documentElement,
+          resolveStaticHeaderTheme("whatWeDo")
+        );
+        emitSection("#home");
+      } else {
+        applyHeaderThemeVars(
+          document.documentElement,
+          resolveStaticHeaderTheme("hero")
+        );
+        emitSection("#home");
+      }
+    };
+
+    const clearPortal = (preserveShared = false) => {
+      whatWeDo.classList.remove("is-portal-pinned");
+      whatWeDo.style.transform = "";
+      whatWeDo.style.opacity = "";
+      if (!preserveShared) {
+        whatWeDo.style.clipPath = "";
+        whatWeDo.inert = false;
+        portalSlot.style.height = "";
+      }
+      ring.style.display = "none";
+      ring.style.opacity = "0";
+    };
+
+    const clearFold = (preserveShared = false) => {
+      whatWeDo.classList.remove("is-fold-outgoing");
+      whatWeDo.style.filter = "";
+      whatWeDo.style.removeProperty("--fold-outgoing-top");
+      about.classList.remove("is-fold-incoming");
+      about.style.opacity = "";
+      about.style.removeProperty("--about-fold-reveal");
+      about.style.removeProperty("--about-fold-shift");
+      about.style.removeProperty("--about-dna-settled");
+      about.inert = false;
+      if (!preserveShared) {
+        whatWeDo.style.clipPath = "";
+        whatWeDo.inert = false;
+        portalSlot.style.height = "";
+      }
+      foldSlot.style.height = "";
+      foldOverlay.style.display = "none";
+      foldOverlay.style.opacity = "0";
+    };
 
     const render = () => {
       frame = 0;
-      if (media.matches) return;
+      if (media.matches) {
+        syncReducedMotionHeader();
+        return;
+      }
+
       const scroll = window.scrollY;
-      const p = clamp((scroll - start) / distance);
-      stage.classList.toggle("is-pinned", scroll > start && scroll < start + distance);
-      stage.classList.toggle("is-released", scroll >= start + distance);
-      const focus = smooth((p - .15) / .20);
-      const zoom = smooth((p - .35) / .40);
+      const heroReleaseY = heroStart + heroDistance;
+      const foldReleaseY = foldStart + foldDistance;
+
+      // Compute mutually exclusive active states before mutating or cleaning up shared properties
+      const p = clamp((scroll - heroStart) / heroDistance);
+      const heroReleased = scroll >= heroReleaseY - 0.5;
+      const heroActive = scroll > heroStart && !heroReleased;
+      const portalActive = heroActive && p > 0.20;
+      const foldActive = heroReleased && scroll > foldStart && scroll < foldReleaseY - 0.5;
+      const foldP = clamp((scroll - foldStart) / foldDistance);
+
+      // Synchronize sticky header palette with the current scroll transition progress
+      if (!heroReleased) {
+        const headerT = smooth((p - 0.20) / 0.72);
+        const headerVars =
+          headerT <= 0
+            ? resolveStaticHeaderTheme("hero")
+            : interpolateHeaderTheme(
+                HEADER_THEMES.hero,
+                HEADER_THEMES.whatWeDo,
+                headerT
+              );
+        applyHeaderThemeVars(document.documentElement, headerVars);
+        emitSection("#home");
+      } else if (scroll <= foldStart) {
+        applyHeaderThemeVars(
+          document.documentElement,
+          resolveStaticHeaderTheme("whatWeDo")
+        );
+        emitSection("#home");
+      } else if (scroll < foldReleaseY - 0.5) {
+        const headerT = smooth((foldP - 0.12) / 0.70);
+        const headerVars =
+          headerT <= 0
+            ? resolveStaticHeaderTheme("whatWeDo")
+            : headerT >= 1
+              ? resolveStaticHeaderTheme("about")
+              : interpolateHeaderTheme(
+                  HEADER_THEMES.whatWeDo,
+                  HEADER_THEMES.about,
+                  headerT
+                );
+        applyHeaderThemeVars(document.documentElement, headerVars);
+        emitSection(foldP >= 0.52 ? "#about" : "#home");
+      } else {
+        applyHeaderThemeVars(
+          document.documentElement,
+          resolveStaticHeaderTheme("about")
+        );
+        emitSection("#about");
+      }
+
+      // -----------------------------------------------------------------------
+      // RANGE 1: HERO CIRCULAR PORTAL [heroStart .. heroReleaseY]
+      // -----------------------------------------------------------------------
+      stage.classList.toggle("is-pinned", heroActive);
+      stage.classList.toggle("is-released", heroReleased);
+
+      const focus = smooth(p / 0.22);
+      const zoom = smooth((p - 0.16) / 0.56);
       const tx = (width / 2 - coreX) * focus;
       const ty = (height / 2 - coreY) * focus;
-      const scale = Math.pow(8, zoom);
-      scene.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-      scene.style.opacity = String(1 - smooth((p - .82) / .10));
-      scene.style.setProperty("--label-opacity", String(1 - smooth((p - .30) / .16)));
-      copy.style.opacity = String(1 - focus);
-      copy.inert = p >= .35;
-      stage.style.setProperty("--stage-gold", String(smooth((p - .94) / .03)));
+      const scale = Math.pow(4.6, zoom);
 
-      const cx = coreX + tx;
-      const cy = coreY + ty;
-      const cover = Math.hypot(Math.max(cx, width - cx), Math.max(cy, height - cy)) + 4;
-      const expansion = smooth((p - .72) / .22);
-      const r = radius * scale * Math.pow(Math.max(1, cover / (radius * 8)), expansion);
-      overlay.style.display = p > .72 && p < 1 ? "block" : "none";
-      overlay.style.opacity = String(smooth((p - .72) / .04));
-      overlay.style.transform = `translate(${cx - r}px, ${cy - r}px) scale(${r / 50})`;
+      scene.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+      scene.style.opacity = String(1 - smooth((p - 0.58) / 0.24));
+      scene.style.setProperty("--label-opacity", String(1 - smooth((p - 0.12) / 0.16)));
+      copy.style.opacity = String(1 - smooth(p / 0.20));
+      copy.inert = p >= 0.22;
+
+      if (portalActive) {
+        const cx = coreX + tx;
+        const cy = coreY + ty;
+        const cyRel = cy - portalTop;
+        const viewportH = Math.max(1, height - portalTop);
+        const cover = Math.hypot(Math.max(cx, width - cx), Math.max(cyRel, viewportH - cyRel)) + 12;
+
+        const openT = smooth((p - 0.20) / 0.72);
+        const baseR = Math.max(radius * 1.35, radius * scale * 0.65);
+        const portalR = Math.min(cover, baseR + (cover - baseR) * Math.pow(openT, 1.35));
+
+        if (!portalSlot.style.height && whatWeDoHeight > 0) {
+          portalSlot.style.height = `${whatWeDoHeight}px`;
+        }
+        whatWeDo.classList.add("is-portal-pinned");
+        whatWeDo.style.setProperty("--portal-top", `${portalTop}px`);
+        whatWeDo.style.clipPath = openT >= 0.995 ? "none" : `circle(${portalR}px at ${cx}px ${cyRel}px)`;
+        const innerScale = 1.07 - 0.07 * smooth((p - 0.22) / 0.68);
+        whatWeDo.style.transform = innerScale > 1.001 ? `scale(${innerScale})` : "";
+        whatWeDo.style.opacity = String(smooth((p - 0.19) / 0.09));
+        whatWeDo.setAttribute("data-visible", "");
+        whatWeDo.inert = p < 0.92;
+
+        const ringFade = smooth((p - 0.20) / 0.08) * (1 - smooth((p - 0.80) / 0.14));
+        if (ringFade > 0.01 && portalR < cover) {
+          ring.style.display = "block";
+          ring.style.opacity = String(ringFade);
+          ring.style.width = `${portalR * 2}px`;
+          ring.style.height = `${portalR * 2}px`;
+          ring.style.transform = `translate(${cx - portalR}px, ${cy - portalR}px)`;
+        } else {
+          ring.style.display = "none";
+        }
+      } else {
+        clearPortal(foldActive);
+      }
+
+      // -----------------------------------------------------------------------
+      // RANGE 2: THE INNOVATION FOLD [foldStart .. foldReleaseY]
+      // -----------------------------------------------------------------------
+      if (foldActive) {
+
+        // Hold document scroll height steady while pinning outgoing WhatWeDo & incoming About
+        if (whatWeDoHeight > 0) portalSlot.style.height = `${whatWeDoHeight}px`;
+        if (aboutHeight > 0) foldSlot.style.height = `${foldSpacer + aboutHeight}px`;
+
+        // Phase 01 (0–12%): Subtle dimensional tension at lower edge before fold lifts
+        const prepT = smooth(foldP / 0.12);
+        // Phase 02–03 (12–74%): Golden surface folds upward along curved horizon
+        const foldT = smooth((foldP - 0.12) / 0.62);
+        const curveFactor = Math.sin(Math.PI * clamp((foldP - 0.05) / 0.72));
+
+        // Normalized 1000x600 SVG fold coordinates across the content viewport
+        const creaseY = 600 * (1 - foldT) - 18 * prepT * (1 - foldT);
+        const archLift = 86 * curveFactor + 18 * prepT * (1 - foldT);
+        const flapHeight = (128 * smooth((foldP - 0.06) / 0.24)) * (1 - smooth((foldP - 0.68) / 0.18)) + 26 * curveFactor;
+        const flapTopY = creaseY - flapHeight;
+
+        // Map viewport fold crease into WhatWeDo's own box coordinates (handles taller WhatWeDo on mobile)
+        const contentH = Math.max(1, height - portalTop);
+        const wwdH = Math.max(contentH, whatWeDoHeight);
+        const viewportCreasePx = (creaseY / 600) * contentH;
+        const wwdOffsetPx = portalTop - foldOutgoingTop;
+        const pts: string[] = ["0% 0%", "100% 0%"];
+        const edgePct = (((wwdOffsetPx + viewportCreasePx) / wwdH) * 100).toFixed(2);
+        pts.push(`100% ${edgePct}%`);
+        for (let i = 8; i >= 0; i--) {
+          const u = i / 8;
+          const px = (u * 100).toFixed(2);
+          const archPx = ((archLift * 4 * u * (1 - u)) / 600) * contentH;
+          const pyPct = (((wwdOffsetPx + viewportCreasePx - archPx) / wwdH) * 100).toFixed(2);
+          pts.push(`${px}% ${pyPct}%`);
+        }
+
+        whatWeDo.classList.add("is-fold-outgoing");
+        whatWeDo.style.setProperty("--fold-outgoing-top", `${foldOutgoingTop}px`);
+        whatWeDo.style.clipPath = foldT >= 0.995 ? "inset(0 0 100% 0)" : `polygon(${pts.join(", ")})`;
+        whatWeDo.style.filter = foldP > 0.04 ? `brightness(${1 - 0.08 * foldT})` : "";
+        whatWeDo.inert = foldP > 0.08;
+
+        // Incoming real About section revealed directly beneath the fold
+        const aboutReveal = smooth((foldP - 0.22) / 0.44);
+        const aboutShift = (1 - smooth((foldP - 0.22) / 0.50)) * 22;
+        about.classList.add("is-fold-incoming");
+        about.style.setProperty("--fold-top", `${portalTop}px`);
+        about.style.setProperty("--about-fold-reveal", String(aboutReveal));
+        about.style.setProperty("--about-fold-shift", `${aboutShift}px`);
+        about.style.setProperty("--about-dna-settled", foldP >= 0.93 ? "1" : "0");
+        about.inert = foldP < 0.90;
+
+        // Update curved SVG golden fold sheet + engraved IDEON wordmark
+        foldOverlay.style.display = "block";
+        foldOverlay.style.setProperty("--fold-top", `${portalTop}px`);
+        foldOverlay.style.setProperty("--fold-dna-left", `${dnaLeft}px`);
+        foldOverlay.style.setProperty("--fold-dna-top", `${dnaTopRel}px`);
+        foldOverlay.style.setProperty("--fold-dna-width", `${dnaWidth}px`);
+        foldOverlay.style.setProperty("--fold-dna-height", `${dnaHeight}px`);
+        foldOverlay.style.opacity = String(smooth(foldP / 0.06));
+
+        const midY = creaseY - archLift;
+        const flapMidY = flapTopY - archLift * 0.65;
+        const shadowDepth = 64 * (1 - foldT * 0.6) + 18;
+
+        foldCreaseRim.setAttribute("d", `M 0 ${creaseY} Q 500 ${midY} 1000 ${creaseY}`);
+        foldFlapShape.setAttribute(
+          "d",
+          `M 0 ${creaseY} Q 500 ${midY} 1000 ${creaseY} L 1000 ${flapTopY} Q 500 ${flapMidY} 0 ${flapTopY} Z`,
+        );
+        foldShadowBand.setAttribute(
+          "d",
+          `M 0 ${creaseY} Q 500 ${midY} 1000 ${creaseY} L 1000 ${creaseY + shadowDepth} Q 500 ${midY + shadowDepth} 0 ${creaseY + shadowDepth} Z`,
+        );
+
+        // Engraved IDEON sits inside the curved golden fold with clean aspect-locked typography
+        const ideonCenterY = (creaseY + flapTopY) * 0.5 - archLift * 0.42;
+        const ideonTopPx = (ideonCenterY / 600) * contentH;
+        const ideonScaleY = clamp(flapHeight / 108) * (1 - smooth((foldP - 0.56) / 0.16));
+        const ideonOpacity = smooth((foldP - 0.10) / 0.14) * (1 - smooth((foldP - 0.52) / 0.18));
+        foldIdeonSvg.style.opacity = String(Math.max(0, ideonOpacity));
+        foldIdeonSvg.style.transform = `translate3d(0, ${ideonTopPx.toFixed(1)}px, 0) translateY(-50%) scaleY(${Math.max(0.18, ideonScaleY).toFixed(3)})`;
+
+        // Phase 03–04 (32–95%): Three material ribbons emerge from the fold and construct the IDEON monogram
+        const reconT = smooth((foldP - 0.32) / 0.60);
+        const strandFade = smooth((foldP - 0.30) / 0.14);
+        const stageVisible = foldP >= 0.30 && foldP < 0.95;
+
+        foldDnaStage.style.opacity = stageVisible ? String(strandFade) : "0";
+
+        if (stageVisible) {
+          const inv = 1 - reconT;
+          // Fold lip vertical offset relative to the settled monogram box
+          const foldScreenY = (creaseY / 600) * contentH;
+          const originPullY = Math.min(-40, foldScreenY - dnaTopRel - 120);
+
+          // 03 Knowledge (Warm Cream D-bow + O-ring) unfolds from the cream highlight crease
+          foldKnowledge.style.opacity = String(smooth((reconT - 0.0) / 0.32));
+          foldKnowledge.style.transform = `translate(${(-42 * inv).toFixed(1)}px, ${(originPullY * 0.48 * inv).toFixed(1)}px) scale(${(0.76 + 0.24 * reconT).toFixed(3)})`;
+
+          // 02 Technology (Terracotta E-ribbon) unfolds horizontally from the shaded terracotta fold underside
+          foldTech.style.opacity = String(smooth((reconT - 0.08) / 0.34));
+          foldTech.style.transform = `translate(${(-78 * inv).toFixed(1)}px, ${(originPullY * 0.35 * inv).toFixed(1)}px) scale(${(0.72 + 0.28 * reconT).toFixed(3)}, ${(0.84 + 0.16 * reconT).toFixed(3)})`;
+
+          // 01 Ideas (Golden Ochre I-pillar + N-vault) reconstructs directly from the golden IDEON fold crest
+          foldIdeas.style.opacity = String(smooth((reconT - 0.04) / 0.30));
+          foldIdeas.style.transform = `translate(${(26 * inv).toFixed(1)}px, ${(originPullY * 0.65 * inv).toFixed(1)}px) scale(${(0.80 + 0.20 * reconT).toFixed(3)})`;
+
+          const lockOpacity = String(smooth((reconT - 0.72) / 0.26));
+          for (const patch of foldLockPatches) {
+            patch.style.opacity = lockOpacity;
+          }
+          foldPlinth.style.opacity = String(smooth((reconT - 0.68) / 0.30));
+        }
+      } else {
+        clearFold(portalActive);
+      }
     };
 
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(render);
     };
+
     const measure = () => {
-      if (media.matches) return;
-      // Measure the untransformed scene, even when resizing mid-transition.
+      if (media.matches) {
+        syncReducedMotionHeader();
+        return;
+      }
+
+      // Temporarily reset pinned classes only if needed to get true untransformed layout metrics
+      const wasFoldOut = whatWeDo.classList.contains("is-fold-outgoing");
+      const wasFoldIn = about.classList.contains("is-fold-incoming");
+      const wasPortal = whatWeDo.classList.contains("is-portal-pinned");
+      if (wasFoldOut || wasFoldIn) clearFold();
+      if (wasPortal) {
+        whatWeDo.classList.remove("is-portal-pinned");
+        portalSlot.style.height = "";
+      }
+
       scene.style.transform = "none";
       const sceneRect = scene.getBoundingClientRect();
       const coreRect = core.getBoundingClientRect();
       const stageRect = stage.getBoundingClientRect();
       const trackRect = track.getBoundingClientRect();
-      const headerHeight = document.querySelector("header")?.offsetHeight ?? 80;
+      const headerHeight = Math.round(document.querySelector("header")?.getBoundingClientRect().height ?? 64);
+
       width = window.innerWidth;
       height = window.innerHeight;
-      const pinTop = Math.min(headerHeight, height - stage.offsetHeight);
-      distance = Math.max(1, height * (width < 768 ? .70 : 1.8));
-      start = trackRect.top + window.scrollY - pinTop;
+      portalTop = headerHeight;
+      heroDistance = Math.max(1, Math.round(height * (width < 768 ? 0.85 : 1.35)));
+      heroStart = Math.max(0, Math.round(trackRect.top + window.scrollY - portalTop));
+
       coreX = coreRect.left + coreRect.width / 2;
-      coreY = pinTop + coreRect.top - stageRect.top + coreRect.height / 2;
-      radius = Math.max(1, coreRect.width / 2);
+      coreY = portalTop + coreRect.top - stageRect.top + coreRect.height / 2;
+      radius = Math.max(12, coreRect.width / 2);
+
       scene.style.transformOrigin = `${coreRect.left + coreRect.width / 2 - sceneRect.left}px ${coreRect.top + coreRect.height / 2 - sceneRect.top}px`;
       track.style.setProperty("--stage-height", `${stage.offsetHeight}px`);
-      track.style.setProperty("--scroll-distance", `${distance}px`);
-      track.style.setProperty("--pin-top", `${pinTop}px`);
+      track.style.setProperty("--scroll-distance", `${heroDistance}px`);
+      track.style.setProperty("--pin-top", `${portalTop}px`);
       track.classList.add("is-ready");
+
+      whatWeDoHeight = whatWeDo.offsetHeight;
+      aboutHeight = about.offsetHeight;
+
+      // Measure settled InnovationDNA screen box relative to About top (= portalTop when settled)
+      const aboutRect = about.getBoundingClientRect();
+      const dnaRect = aboutDna.getBoundingClientRect();
+      dnaLeft = Math.round(dnaRect.left);
+      dnaTopRel = Math.round(dnaRect.top - aboutRect.top);
+      dnaWidth = Math.round(dnaRect.width);
+      dnaHeight = Math.round(dnaRect.height);
+
+      // Fold starts once the visitor has scrolled past WhatWeDo's natural bottom edge
+      const contentViewport = Math.max(1, height - portalTop);
+      const wwdOverflow = Math.max(0, whatWeDoHeight - contentViewport);
+      foldOutgoingTop = portalTop - wwdOverflow;
+      foldStart = heroStart + heroDistance + wwdOverflow;
+      foldDistance = Math.max(contentViewport, Math.round(height * (width < 768 ? 0.92 : 1.05)));
+      foldSpacer = Math.max(0, foldDistance - contentViewport);
+
+      foldSlot.style.setProperty("--fold-spacer", `${foldSpacer}px`);
+
       schedule();
     };
+
+    const scrollToTarget = (hash: string) => {
+      if (media.matches) return;
+      if (hash === "#home") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (hash === "#what-we-do") {
+        window.scrollTo({ top: heroStart + heroDistance, behavior: "smooth" });
+      } else if (hash === "#about") {
+        window.scrollTo({ top: foldStart + foldDistance, behavior: "smooth" });
+      }
+    };
+
+    const handleHashClick = (event: MouseEvent) => {
+      const anchor = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+      const href = anchor?.getAttribute("href");
+      if (href === "#home" || href === "#what-we-do" || href === "#about") {
+        event.preventDefault();
+        window.history.replaceState(null, "", href);
+        scrollToTarget(href);
+      }
+    };
+
+    const handleHashChange = () => scrollToTarget(window.location.hash);
+
     const reset = () => {
       if (media.matches) {
         track.classList.remove("is-ready");
@@ -96,23 +487,36 @@ export function Home() {
         scene.style.removeProperty("--label-opacity");
         copy.style.opacity = "";
         copy.inert = false;
-        stage.style.removeProperty("--stage-gold");
-        overlay.style.display = "none";
+        foldSlot.style.removeProperty("--fold-spacer");
+        clearPortal();
+        clearFold();
+        syncReducedMotionHeader();
       } else {
         measure();
+        if (window.location.hash === "#about" || window.location.hash === "#what-we-do") {
+          const targetY = window.location.hash === "#about" ? foldStart + foldDistance : heroStart + heroDistance;
+          window.scrollTo({ top: targetY, behavior: "instant" });
+          render();
+        }
       }
     };
 
     const observer = new ResizeObserver(measure);
     observer.observe(stage);
+    observer.observe(whatWeDo);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", measure);
+    window.addEventListener("hashchange", handleHashChange);
+    document.addEventListener("click", handleHashClick);
     media.addEventListener("change", reset);
     reset();
+
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", measure);
+      window.removeEventListener("hashchange", handleHashChange);
+      document.removeEventListener("click", handleHashClick);
       media.removeEventListener("change", reset);
       window.cancelAnimationFrame(frame);
       track.classList.remove("is-ready");
@@ -123,20 +527,28 @@ export function Home() {
       scene.style.removeProperty("--label-opacity");
       copy.style.opacity = "";
       copy.inert = false;
-      stage.style.removeProperty("--stage-gold");
-      overlay.style.display = "none";
+      foldSlot.style.removeProperty("--fold-spacer");
+      clearPortal();
+      clearFold();
+      clearHeaderThemeVars(document.documentElement);
     };
   }, []);
 
   return (
-    <main className="min-h-[calc(100vh-5rem)] bg-light text-text">
+    <main className="min-h-[calc(100vh-var(--header-height,64px))] bg-light text-text">
       <div className="hero-scroll-track" ref={trackRef}>
         <div className="hero-sticky-stage" ref={stageRef}>
           <Hero />
         </div>
-        <div className="hero-core-transition" ref={overlayRef} aria-hidden="true" />
+        <div className="hero-portal-ring" ref={ringRef} aria-hidden="true" />
       </div>
-      <section className="blank-destination" />
+      <div className="what-we-do-portal-slot" ref={portalSlotRef}>
+        <WhatWeDo />
+      </div>
+      <div className="about-fold-slot" ref={foldSlotRef}>
+        <About />
+      </div>
+      <InnovationFold ref={foldOverlayRef} />
     </main>
   );
 }

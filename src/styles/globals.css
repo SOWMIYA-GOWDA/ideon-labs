@@ -38,10 +38,48 @@
   --space-24: 6rem;    /* 96px */
 
   /* Layout */
+  --header-height: 60px;
   --container-max-width: 80rem; /* 1280px */
   --radius-sm: 0.25rem;         /* 4px */
   --radius-md: 0.375rem;        /* 6px */
   --transition-base: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Adaptive sticky header theme tokens (Hero light default) */
+  --header-bg: #f7f1ea;
+  --header-text: #090605;
+  --header-accent: #9e4a24;
+  --header-border: rgba(9, 6, 5, 0.1);
+  --header-logo-primary: #090605;
+  --header-logo-secondary: rgba(9, 6, 5, 0.8);
+  --header-cta-bg: #9e4a24;
+  --header-cta-text: #f7f1ea;
+  --header-cta-border: #9e4a24;
+  --header-cta-hover-bg: #d49e52;
+  --header-cta-hover-text: #090605;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 64px;
+  }
+}
+
+.header-cta-btn {
+  background-color: var(--header-cta-bg);
+  color: var(--header-cta-text);
+  border-color: var(--header-cta-border);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.header-cta-btn:hover,
+.header-cta-btn:active {
+  background-color: var(--header-cta-hover-bg);
+  color: var(--header-cta-hover-text);
+  border-color: var(--header-cta-hover-bg);
+}
+
+.header-cta-btn:focus-visible {
+  outline-color: var(--header-accent);
 }
 
 @layer base {

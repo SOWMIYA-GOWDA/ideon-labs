@@ -1,0 +1,141 @@
+/* IDEON LABS — Stage 6 Phase D: The Innovation Fold & Engraved IDEON Surface */
+
+.about-fold-slot {
+  position: relative;
+  background: #17100d;
+  padding-top: var(--fold-spacer, 0px);
+}
+
+/* Outgoing What We Do pinned cleanly at its exact scroll-boundary top while folding upward */
+#what-we-do.is-fold-outgoing {
+  position: fixed;
+  top: var(--fold-outgoing-top, var(--header-height, 64px));
+  left: 0;
+  right: 0;
+  z-index: 32;
+  will-change: clip-path, filter;
+}
+
+/* Incoming real About section pinned directly behind the folding golden sheet */
+#about.is-fold-incoming {
+  position: fixed;
+  top: var(--fold-top, var(--header-height, 64px));
+  left: 0;
+  right: 0;
+  z-index: 30;
+  min-height: calc(100dvh - var(--fold-top, var(--header-height, 64px)));
+  will-change: opacity, transform;
+}
+
+/* Keep About editorial content suppressed only during the initial fold preparation, then reveal smoothly */
+#about.is-fold-incoming [data-reveal] {
+  opacity: var(--about-fold-reveal, 1);
+  transform: translateY(var(--about-fold-shift, 0px));
+  transition: none;
+}
+
+/* Hides the settled About sculpture until the animated InnovationFold ribbons lock in (0px handoff jump) */
+#about.is-fold-incoming .innovation-dna {
+  opacity: var(--about-dna-settled, 0);
+}
+
+/* Fixed non-interactive overlay driving the curved fold lip, engraved IDEON, & 3 emerging ribbons */
+.innovation-fold-overlay {
+  display: none;
+  position: fixed;
+  top: var(--fold-top, var(--header-height, 64px));
+  left: 0;
+  right: 0;
+  height: calc(100dvh - var(--fold-top, var(--header-height, 64px)));
+  z-index: 36;
+  pointer-events: none;
+  overflow: hidden;
+  will-change: opacity;
+}
+
+.fold-sheet-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fold-ideon-svg {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: clamp(84px, 16dvh, 148px);
+  top: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+  overflow: visible;
+  will-change: transform, opacity;
+}
+
+.fold-ideon-glyphs {
+  font-family: var(--font-heading);
+  font-size: 98px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+}
+
+@media (max-width: 640px) {
+  .fold-ideon-svg {
+    height: 76px;
+  }
+  .fold-ideon-glyphs {
+    font-size: 132px;
+    letter-spacing: 0.18em;
+  }
+}
+
+.fold-dna-stage {
+  position: absolute;
+  left: var(--fold-dna-left, 50%);
+  top: var(--fold-dna-top, 120px);
+  width: var(--fold-dna-width, 540px);
+  height: var(--fold-dna-height, 410px);
+  transform-origin: center top;
+  will-change: opacity;
+}
+
+.fold-dna-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fold-strand {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 640px) {
+  .fold-ideon-glyphs {
+    font-size: 108px;
+    letter-spacing: 0.16em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-fold-slot {
+    height: auto !important;
+  }
+  .innovation-fold-overlay {
+    display: none !important;
+  }
+  #what-we-do.is-fold-outgoing,
+  #about.is-fold-incoming {
+    position: relative !important;
+    top: auto !important;
+    clip-path: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  #about.is-fold-incoming .innovation-dna {
+    opacity: 1 !important;
+  }
+}
