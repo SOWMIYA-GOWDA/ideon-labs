@@ -114,14 +114,14 @@ export function Header() {
           </nav>
 
           {/* Desktop CTA & Mobile Menu Toggle */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 max-[350px]:gap-2">
             <Button
               href="#contact"
               variant="primary"
               size="sm"
               rightIcon={<ArrowUpRight size={14} />}
               onClick={() => handleNavigate("#contact")}
-              className="header-cta-btn hidden h-[37px] gap-1.5 whitespace-nowrap px-[18px] py-0 font-heading text-[13px] font-semibold lg:inline-flex"
+              className="header-cta-btn hidden h-[37px] gap-1.5 whitespace-nowrap px-[18px] py-0 font-heading text-[13px] font-semibold max-[350px]:px-3 lg:inline-flex"
             >
               Start Your Project
             </Button>

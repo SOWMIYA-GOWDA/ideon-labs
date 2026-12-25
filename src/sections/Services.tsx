@@ -1,17 +1,36 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "../components/ui/Button";
 import { ServiceArchitecture } from "../components/ui/ServiceArchitecture";
 import { services, type ServiceId } from "../content/services";
 import "../styles/services.css";
 
 export function Services() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [selected, setSelected] = useState<ServiceId>("guidance");
   const [preview, setPreview] = useState<ServiceId | null>(null);
   const active = preview ?? selected;
 
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      section.toggleAttribute(
+        "data-visible",
+        entry.isIntersecting && entry.intersectionRect.height > 0
+      );
+    });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  const handleSelect = (id: ServiceId) => {
+    setSelected(id);
+    setPreview(null);
+  };
+
   return (
-    <section id="services" aria-labelledby="services-heading">
+    <section ref={sectionRef} id="services" aria-labelledby="services-heading">
       <div className="services-meta">
         <span>03 / OUR SERVICES</span>
         <span>IDEON LABS — OUR EXPERTISE</span>
@@ -67,7 +86,12 @@ export function Services() {
             </div>
           ))}
         </div>
-        <ServiceArchitecture active={active} />
+        <ServiceArchitecture
+          active={active}
+          isPreview={preview !== null}
+          onPreview={setPreview}
+          onSelect={handleSelect}
+        />
       </div>
 
       <div className="services-signature">

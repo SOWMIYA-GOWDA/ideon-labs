@@ -1,5 +1,24 @@
 /* IDEON LABS — Stage 6 Phase D: The Innovation Fold & Engraved IDEON Surface */
 
+/* Settled dwell space so Wheel/Trackpad visitors land cleanly inside What We Do
+   with live 3D OrbitStage before crossing the Innovation Fold boundary. */
+.what-we-do-portal-slot {
+  background: #d49e52;
+}
+
+.what-we-do-portal-slot::after {
+  content: "";
+  display: block;
+  height: var(--wwd-rest, 0px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .what-we-do-portal-slot > #what-we-do:not(.is-portal-pinned):not(.is-fold-outgoing) {
+    position: sticky;
+    top: calc(var(--header-height, 64px) - var(--wwd-overflow, 0px));
+  }
+}
+
 .about-fold-slot {
   position: relative;
   background: #17100d;

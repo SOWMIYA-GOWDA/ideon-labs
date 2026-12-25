@@ -66,9 +66,19 @@
 .is-unfolding .service-index { opacity: var(--index); }
 .is-unfolding .services-signature,
 .is-unfolding #service-detail { opacity: var(--detail); }
-.is-unfolding .service-architecture {
+.is-unfolding .engine-chassis {
   transform: translateY(var(--rise));
   pointer-events: none;
+}
+.is-unfolding .service-architecture {
+  transform: none;
+  pointer-events: none;
+}
+.is-unfolding .engine-hub-rotor {
+  opacity: var(--selected);
+}
+.is-unfolding .engine-conduit {
+  opacity: var(--seat);
 }
 .is-unfolding .service-architecture > g:first-of-type {
   opacity: var(--base);
@@ -81,7 +91,7 @@
   transition: none;
 }
 .is-unfolding .service-volume[data-active="true"] {
-  transform: translateY(calc(-18px * var(--selected)));
+  transform: translateY(calc(-14px * var(--selected)));
 }
 .is-unfolding .service-artifact,
 .is-unfolding .service-marker,
@@ -94,8 +104,11 @@
   transform-origin: center bottom;
   transform: translateY(calc(18px * (1 - var(--artifacts)) - var(--elevation, 0px))) scaleY(calc(.74 + .26 * var(--artifacts)));
 }
-.is-unfolding .service-volume[data-active="true"] .service-artifact {
-  --elevation: calc(7px * var(--selected));
+.is-unfolding .service-artifact-layer[data-active="true"] {
+  --elevation: calc(16px * var(--selected));
+}
+.is-unfolding .service-foreground-layer[data-active="true"] {
+  --elevation: calc(20px * var(--selected));
 }
 .is-unfolding .service-volume[data-active="true"] .service-highlight {
   opacity: var(--selected);

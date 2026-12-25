@@ -4,6 +4,7 @@ import { phase } from "../components/ui/architecturalUnfold";
 import { createUnfold } from "../components/ui/unfoldScene";
 import { About } from "../sections/About";
 import { Hero } from "../sections/Hero";
+import { Projects } from "../sections/Projects";
 import { Services } from "../sections/Services";
 import { WhatWeDo } from "../sections/WhatWeDo";
 import "../styles/about-transition.css";
@@ -38,6 +39,7 @@ export function Home() {
   const portalSlotRef = useRef<HTMLDivElement>(null);
   const foldSlotRef = useRef<HTMLDivElement>(null);
   const servicesSlotRef = useRef<HTMLDivElement>(null);
+  const projectsRef = useRef<HTMLElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const foldOverlayRef = useRef<HTMLDivElement>(null);
 
@@ -51,9 +53,11 @@ export function Home() {
     const whatWeDo = portalSlot.querySelector<HTMLElement>("#what-we-do")!;
     const about = foldSlot.querySelector<HTMLElement>("#about")!;
     const services = servicesSlotRef.current!.querySelector<HTMLElement>("#services")!;
+    const projects = projectsRef.current!;
     const unfold = createUnfold(about, services);
     let unfoldStart = 0;
     let servicesY = 1;
+    let projectsY = Number.POSITIVE_INFINITY;
     const aboutDna = about.querySelector<HTMLElement>(".innovation-dna")!;
     const scene = stage.querySelector<HTMLElement>(".hero-visual-transform")!;
     const copy = stage.querySelector<HTMLElement>(".hero-copy")!;
@@ -95,7 +99,7 @@ export function Home() {
     let dnaTopRel = 0;
     let dnaWidth = 540;
     let dnaHeight = 410;
-    type SectionHref = "#home" | "#about" | "#services";
+    type SectionHref = "#home" | "#about" | "#services" | "#projects";
     let lastSectionHref: "" | SectionHref = "";
 
     const emitSection = (href: SectionHref) => {
@@ -111,7 +115,10 @@ export function Home() {
       const triggerY = headerHeight + 24;
       const aboutRect = about.getBoundingClientRect();
       const whatWeDoRect = whatWeDo.getBoundingClientRect();
-      if (services.getBoundingClientRect().top <= triggerY) {
+      if (projects.getBoundingClientRect().top <= triggerY) {
+        applyHeaderThemeVars(document.documentElement, resolveStaticHeaderTheme("projects"));
+        emitSection("#projects");
+      } else if (services.getBoundingClientRect().top <= triggerY) {
         applyHeaderThemeVars(document.documentElement, resolveStaticHeaderTheme("services"));
         emitSection("#services");
       } else if (aboutRect.top <= triggerY) {
@@ -232,6 +239,9 @@ export function Home() {
                 );
         applyHeaderThemeVars(document.documentElement, headerVars);
         emitSection(foldP >= 0.52 ? "#about" : "#home");
+      } else if (unfolded && scroll >= projectsY - 1) {
+        applyHeaderThemeVars(document.documentElement, resolveStaticHeaderTheme("projects"));
+        emitSection("#projects");
       } else {
         const environment = phase(unfoldP, .32, .55);
         const palette = unfolded || environment === 1
@@ -273,7 +283,7 @@ export function Home() {
         const portalR = Math.min(cover, baseR + (cover - baseR) * Math.pow(openT, 1.35));
 
         if (!portalSlot.style.height && whatWeDoHeight > 0) {
-          portalSlot.style.height = `${whatWeDoHeight}px`;
+          portalSlot.style.height = `calc(${whatWeDoHeight}px + var(--wwd-rest, 0px))`;
         }
         whatWeDo.classList.add("is-portal-pinned");
         whatWeDo.style.setProperty("--portal-top", `${portalTop}px`);
@@ -304,7 +314,7 @@ export function Home() {
       if (foldActive) {
 
         // Hold document scroll height steady while pinning outgoing WhatWeDo & incoming About
-        if (whatWeDoHeight > 0) portalSlot.style.height = `${whatWeDoHeight}px`;
+        if (whatWeDoHeight > 0) portalSlot.style.height = `calc(${whatWeDoHeight}px + var(--wwd-rest, 0px))`;
         if (aboutHeight > 0) foldSlot.style.height = `calc(${foldSpacer + aboutHeight}px + var(--about-rest))`;
 
         // Phase 01 (0–12%): Subtle dimensional tension at lower edge before fold lifts
@@ -476,11 +486,14 @@ export function Home() {
       dnaWidth = Math.round(dnaRect.width);
       dnaHeight = Math.round(dnaRect.height);
 
-      // Fold starts once the visitor has scrolled past WhatWeDo's natural bottom edge
+      // Fold starts after What We Do's overflow and a settled reading/interaction dwell
       const contentViewport = Math.max(1, height - portalTop);
       const wwdOverflow = Math.max(0, whatWeDoHeight - contentViewport);
+      const wwdRest = Math.round(contentViewport * 0.28);
+      portalSlot.style.setProperty("--wwd-overflow", `${wwdOverflow}px`);
+      portalSlot.style.setProperty("--wwd-rest", `${wwdRest}px`);
       foldOutgoingTop = portalTop - wwdOverflow;
-      foldStart = heroStart + heroDistance + wwdOverflow;
+      foldStart = heroStart + heroDistance + wwdOverflow + wwdRest;
       foldDistance = Math.max(contentViewport, Math.round(height * (width < 768 ? 0.92 : 1.05)));
       foldSpacer = Math.max(0, foldDistance - contentViewport);
 
@@ -490,6 +503,7 @@ export function Home() {
       const { rest, distance } = unfold.measure(contentViewport, overflow, width <= 900);
       unfoldStart = foldStart + foldDistance + overflow + rest;
       servicesY = unfoldStart + distance;
+      projectsY = Math.round(projects.getBoundingClientRect().top + window.scrollY - portalTop);
 
       // ResizeObserver can run after the frame callback. Restore the measured
       // transition before paint so its temporary in-flow layout never appears.
@@ -501,29 +515,31 @@ export function Home() {
       }
     };
 
-    const scrollToTarget = (hash: string) => {
+    const scrollToTarget = (hash: string, behavior: ScrollBehavior = "smooth") => {
       if (media.matches) {
         if (hash === "#home") window.scrollTo({ top: 0, behavior: "instant" });
-        else if (hash === "#about" || hash === "#what-we-do" || hash === "#services") {
+        else if (hash === "#about" || hash === "#what-we-do" || hash === "#services" || hash === "#projects") {
           document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
         }
         return;
       }
       if (hash === "#home") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior });
       } else if (hash === "#what-we-do") {
-        window.scrollTo({ top: heroStart + heroDistance, behavior: "smooth" });
+        window.scrollTo({ top: heroStart + heroDistance, behavior });
       } else if (hash === "#about") {
-        window.scrollTo({ top: foldStart + foldDistance, behavior: "smooth" });
+        window.scrollTo({ top: foldStart + foldDistance, behavior });
       } else if (hash === "#services") {
-        window.scrollTo({ top: servicesY, behavior: "smooth" });
+        window.scrollTo({ top: servicesY, behavior });
+      } else if (hash === "#projects") {
+        window.scrollTo({ top: projectsY, behavior });
       }
     };
 
     const handleHashClick = (event: MouseEvent) => {
       const anchor = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
       const href = anchor?.getAttribute("href");
-      if (href === "#home" || href === "#what-we-do" || href === "#about" || href === "#services") {
+      if (href === "#home" || href === "#what-we-do" || href === "#about" || href === "#services" || href === "#projects") {
         if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         if (window.location.hash !== href) window.history.pushState(null, "", href);
@@ -545,6 +561,8 @@ export function Home() {
         scene.style.removeProperty("--label-opacity");
         copy.style.opacity = "";
         copy.inert = false;
+        portalSlot.style.removeProperty("--wwd-overflow");
+        portalSlot.style.removeProperty("--wwd-rest");
         foldSlot.style.removeProperty("--fold-spacer");
         clearPortal();
         clearFold();
@@ -553,8 +571,8 @@ export function Home() {
         syncReducedMotionHeader();
       } else {
         measure();
-        if (window.location.hash === "#services") {
-          window.scrollTo({ top: servicesY, behavior: "instant" });
+        if (window.location.hash === "#projects" || window.location.hash === "#services") {
+          scrollToTarget(window.location.hash, "instant");
           render();
         } else if (window.location.hash === "#about" || window.location.hash === "#what-we-do") {
           const targetY = window.location.hash === "#about" ? foldStart + foldDistance : heroStart + heroDistance;
@@ -592,6 +610,8 @@ export function Home() {
       scene.style.removeProperty("--label-opacity");
       copy.style.opacity = "";
       copy.inert = false;
+      portalSlot.style.removeProperty("--wwd-overflow");
+      portalSlot.style.removeProperty("--wwd-rest");
       foldSlot.style.removeProperty("--fold-spacer");
       clearPortal();
       clearFold();
@@ -617,6 +637,7 @@ export function Home() {
       <div className="services-slot" ref={servicesSlotRef}>
         <Services />
       </div>
+      <Projects sectionRef={projectsRef} />
       <InnovationFold ref={foldOverlayRef} />
     </main>
   );
