@@ -447,9 +447,9 @@ function PresentationBase() {
       <ellipse cx="106" cy="135" rx="122" ry="20" fill="url(#sa-ground)" />
       <path d="M97 110h27v18l33 7v6H65v-6l32-7Z" fill="url(#sa-brass)" stroke={ink} />
       <g data-anim="demo-screen">
-        <rect x="7" y="8" width="214" height="115" rx="9" fill={deepInk} opacity=".24" />
-        <rect x="3" y="3" width="214" height="115" rx="8" fill={deepInk} />
-        <rect width="214" height="115" rx="8" fill="url(#sa-ink)" stroke={gold} strokeWidth="2" />
+        <rect data-exhibition-bezel x="7" y="8" width="214" height="115" rx="9" fill={deepInk} opacity=".24" />
+        <rect data-exhibition-bezel x="3" y="3" width="214" height="115" rx="8" fill={deepInk} />
+        <rect data-exhibition-face width="214" height="115" rx="8" fill="url(#sa-ink)" stroke={gold} strokeWidth="2" />
         <text x="14" y="23" fontSize="11.5" letterSpacing="2" fontWeight="700" fill={gold}>LIVE DEMO</text>
         <text x="14" y="53" fontSize="22" fontWeight="800" fill={paper} letterSpacing="-1">Book a</text>
         <text x="14" y="77" fontSize="22" fontWeight="800" fill={paper} letterSpacing="-1">space.</text>
@@ -468,6 +468,10 @@ function PresentationBase() {
           <path data-anim="demo-feature" d="M40 12h33v23H40Z" fill={gold} />
           <path data-anim="demo-cue" pathLength={1} d="M10 75H55" stroke={clay} strokeWidth="6" />
         </g>
+        {[[0, 0], [214, 0], [214, 115], [0, 115]].map(([x, y]) => (
+          <rect key={`${x}:${y}`} data-exhibition-corner x={x - .005} y={y - .005}
+            width=".01" height=".01" opacity="0" pointerEvents="none" aria-hidden="true" />
+        ))}
       </g>
     </g>
   );
@@ -658,10 +662,12 @@ export function ServiceArchitecture({
   const wasDraggedRef = useRef(false);
   const visibleRef = useRef(true);
   const unfoldingRef = useRef(false);
+  const exhibitionRef = useRef(false);
   const boundsRef = useRef<DOMRect | null>(null);
   const wakeRef = useRef<() => void>(() => {});
   const lifecycleRef = useRef<LifecycleController | null>(null);
   const hoverTimerRef = useRef<number>(0);
+  const dragTimerRef = useRef<number>(0);
   const stateRef = useRef<{
     runningId: ServiceId | null;
     settledCommittedId: ServiceId | null;
@@ -687,7 +693,7 @@ export function ServiceArchitecture({
       const stage = stageRef.current;
       if (!stage) return;
       const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-      if (media.matches || !visibleRef.current || document.hidden || unfoldingRef.current) {
+      if (media.matches || !visibleRef.current || document.hidden || unfoldingRef.current || exhibitionRef.current) {
         stopLifecycle();
         if (markCommitted) stateRef.current.settledCommittedId = targetId;
         return;
@@ -712,6 +718,7 @@ export function ServiceArchitecture({
   useEffect(() => {
     stateRef.current.active = active;
     stateRef.current.isPreview = isPreview;
+    if (exhibitionRef.current) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     window.clearTimeout(hoverTimerRef.current);
     hoverTimerRef.current = 0;
@@ -785,7 +792,7 @@ export function ServiceArchitecture({
     };
 
     const isBlocked = () =>
-      !visibleRef.current || document.hidden || media.matches || unfoldingRef.current;
+      !visibleRef.current || document.hidden || media.matches || unfoldingRef.current || exhibitionRef.current;
 
     const tick = (now: number) => {
       frame = 0;
@@ -839,6 +846,7 @@ export function ServiceArchitecture({
     const syncMotionState = () => {
       const prevUnfolding = unfoldingRef.current;
       unfoldingRef.current = Boolean(servicesSlot?.classList.contains("is-unfolding"));
+      if (exhibitionRef.current) return;
       if (isBlocked()) {
         resetImmediate();
         stopLifecycle();
@@ -853,6 +861,42 @@ export function ServiceArchitecture({
         }
       }
     };
+
+    let transitions: Animation[] = [];
+    const lockForExhibition = (event: Event) => {
+      const operation = (event as CustomEvent<string>).detail;
+      exhibitionRef.current = operation === "pause";
+      const s = tilt.current;
+      if (exhibitionRef.current) {
+        stop();
+        window.clearTimeout(hoverTimerRef.current);
+        window.clearTimeout(dragTimerRef.current);
+        if (s.drag) {
+          const { id } = s.drag;
+          s.drag = null;
+          if (stage.hasPointerCapture(id)) stage.releasePointerCapture(id);
+          stage.classList.remove("is-dragging");
+        }
+        s.vx = s.vy = 0;
+        transitions = stage.getAnimations({ subtree: true }).filter(animation => "transitionProperty" in animation);
+        transitions.forEach(animation => animation.pause());
+        lifecycleRef.current?.pause();
+      } else {
+        wasDraggedRef.current = false;
+        transitions.forEach(animation => operation === "resume" ? animation.play() : animation.cancel());
+        transitions = [];
+        if (operation === "resume" && !isBlocked()) {
+          lifecycleRef.current?.resume();
+          s.targetX = s.targetY = s.holdUntil = 0;
+          wakeRef.current();
+        } else {
+          resetImmediate();
+          stopLifecycle();
+        }
+        onPreview(null);
+      }
+    };
+    stage.addEventListener("ideon:exhibition-lock", lockForExhibition);
 
     const io = new IntersectionObserver(([entry]) => {
       visibleRef.current = entry.isIntersecting;
@@ -879,6 +923,9 @@ export function ServiceArchitecture({
     return () => {
       stopLifecycle();
       resetImmediate();
+      window.clearTimeout(dragTimerRef.current);
+      transitions.forEach(animation => animation.cancel());
+      stage.removeEventListener("ideon:exhibition-lock", lockForExhibition);
       wakeRef.current = () => {};
       io.disconnect();
       mo.disconnect();
@@ -887,10 +934,10 @@ export function ServiceArchitecture({
       document.removeEventListener("visibilitychange", syncMotionState);
       window.removeEventListener("scroll", invalidateBounds);
     };
-  }, [paintTilt, stopLifecycle, triggerLifecycle]);
+  }, [onPreview, paintTilt, stopLifecycle, triggerLifecycle]);
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (!event.isPrimary || unfoldingRef.current) return;
+    if (!event.isPrimary || unfoldingRef.current || exhibitionRef.current) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
 
     wasDraggedRef.current = false;
@@ -910,7 +957,7 @@ export function ServiceArchitecture({
   };
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (unfoldingRef.current) return;
+    if (unfoldingRef.current || exhibitionRef.current) return;
     const s = tilt.current;
     const drag = s.drag;
 
@@ -975,7 +1022,8 @@ export function ServiceArchitecture({
         s.targetY = 0;
       }
       wakeRef.current();
-      window.setTimeout(() => {
+      window.clearTimeout(dragTimerRef.current);
+      dragTimerRef.current = window.setTimeout(() => {
         wasDraggedRef.current = false;
       }, 160);
     }
@@ -986,6 +1034,7 @@ export function ServiceArchitecture({
   };
 
   const handleStageLeave = () => {
+    if (exhibitionRef.current) return;
     const s = tilt.current;
     s.targetX = 0;
     s.targetY = 0;
@@ -994,7 +1043,7 @@ export function ServiceArchitecture({
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.target !== event.currentTarget || unfoldingRef.current) return;
+    if (event.target !== event.currentTarget || unfoldingRef.current || exhibitionRef.current) return;
     const s = tilt.current;
     const step = event.shiftKey ? 4 : 2.5;
     switch (event.key) {
@@ -1032,13 +1081,13 @@ export function ServiceArchitecture({
   };
 
   const activateBayPreview = (id: ServiceId, pointerType: string) => {
-    if (pointerType === "mouse" && !wasDraggedRef.current && !tilt.current.drag) {
+    if (pointerType === "mouse" && !exhibitionRef.current && !wasDraggedRef.current && !tilt.current.drag) {
       onPreview(id);
     }
   };
 
   const activateBaySelect = (id: ServiceId) => {
-    if (wasDraggedRef.current) return;
+    if (wasDraggedRef.current || exhibitionRef.current) return;
     onSelect(id);
     onPreview(null);
   };

@@ -195,3 +195,46 @@
   .field-journal { justify-self: stretch; width: 100%; min-height: 0; }
   .project-study { align-content: start; gap: 9px; }
 }
+/* Controls follow the natural reading order of each workspace. */
+.project-study select { display: block; margin-top: 3px; width: 100%; }
+.source-library .demo-reset { margin-top: 8px; }
+.source-library .study-current { padding: 4px 6px; }
+.source-answer-text { min-height: 94px; margin-top: 8px; }
+.source-evidence .demo-actions { margin-top: 6px; }
+.field-journal { min-height: 0; }
+.field-journal textarea { display: block; width: 100%; margin-top: 3px; resize: none; }
+.field-entry { display: block; }
+.field-journal .demo-actions { margin-top: 6px; }
+.field-revisions dd { overflow-wrap: anywhere; }
+.chart-points { justify-content: space-between; flex-wrap: nowrap; margin: 3px 0 0 22px; }
+.chart-points .demo-control { padding-inline: 2px; min-width: 44px; }
+.study-chart-key label { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 3px; }
+.study-chart-key input { width: 16px; height: 16px; accent-color: var(--study-accent); margin-right: 4px; }
+.study-chart-key li::before { display: none; }
+.study-chart-key label::after { content: ""; width: 11px; margin-left: 5px; border-top: 2px solid #15372e; }
+.study-chart-key li:nth-child(2) label::after { border-top: 2px dotted #a44725; }
+.study-chart-key li:nth-child(3) label::after { border-top: 2px dashed #216f54; }
+.relay-steps li { padding: 0; }
+.relay-steps button { display: grid; justify-content: start; border: 0; text-align: left; width: 100%; }
+.relay-steps button span { font-size: .76rem; }
+.relay-inspect .demo-actions { margin: 6px 0; }
+.relay-audit { min-height: 1.35em; }
+.recall-question { margin-block: 5px; }
+.recall-options { display: grid; gap: 4px; }
+.recall-options + p { margin-top: 5px; }
+@container (max-width: 600px) {
+  .source-library { gap: 4px 8px; }
+  .source-library .demo-reset { margin: 0; }
+}
+@container (max-width: 420px) {
+  .demand-chart svg { min-height: 100px; }
+  .chart-points { margin-inline-start: 0; gap: 2px; }
+  .project-study { padding: 11px; }
+}
+@media (min-width: 901px) and (max-height: 775px) and (pointer: fine),
+       (min-width: 901px) and (max-width: 1120px) and (pointer: fine) {
+  .project-study { padding-block: 10px; gap: 7px; }
+  .study-chart-key { gap: 1px 4px; }
+  .study-chart-key label { min-height: 30px; }
+  .demand-chart svg { height: 86px; }
+}

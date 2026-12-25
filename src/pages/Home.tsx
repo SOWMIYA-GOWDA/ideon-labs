@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { InnovationFold } from "../components/ui/InnovationFold";
 import { phase } from "../components/ui/architecturalUnfold";
+import { createExhibitionReveal } from "../components/ui/exhibitionReveal";
 import { createUnfold } from "../components/ui/unfoldScene";
 import { About } from "../sections/About";
 import { Hero } from "../sections/Hero";
@@ -8,6 +9,7 @@ import { Projects } from "../sections/Projects";
 import { Services } from "../sections/Services";
 import { WhatWeDo } from "../sections/WhatWeDo";
 import "../styles/about-transition.css";
+import "../styles/exhibition-reveal.css";
 import {
   applyHeaderThemeVars,
   clearHeaderThemeVars,
@@ -31,6 +33,7 @@ const smooth = (n: number) => {
  *  3) WhatWeDo -> About Innovation Fold       [foldStart .. foldStart + foldDistance]
  *  4) Natural About overflow and settled reading interval
  *  5) About -> Services Architectural Unfold [unfoldStart .. servicesY]
+ *  6) Settled Services and optional Exhibition Reveal [exhibitionStart .. projectsY]
  * Non-overlapping ranges, 0 React state updates per scroll frame, full reverse support.
  */
 export function Home() {
@@ -55,14 +58,21 @@ export function Home() {
     const services = servicesSlotRef.current!.querySelector<HTMLElement>("#services")!;
     const projects = projectsRef.current!;
     const unfold = createUnfold(about, services);
+    const exhibition = createExhibitionReveal(services, projects);
     let unfoldStart = 0;
     let servicesY = 1;
     let projectsY = Number.POSITIVE_INFINITY;
+    let exhibitionStart = Number.POSITIVE_INFINITY;
+    let exhibitionDistance = 0;
+    let lastExhibitionProgress = 0;
+    let exhibitionBackground = "";
+    let pendingHistoryAnchor: "#services" | "#projects" | null = null;
     const aboutDna = about.querySelector<HTMLElement>(".innovation-dna")!;
     const scene = stage.querySelector<HTMLElement>(".hero-visual-transform")!;
     const copy = stage.querySelector<HTMLElement>(".hero-copy")!;
     const core = stage.querySelector<SVGCircleElement>("[data-innovation-core]")!;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const header = document.querySelector("header");
 
     // Fold SVG elements cached once (zero per-frame querySelector)
     const foldShadowBand = foldOverlay.querySelector<SVGPathElement>(".fold-shadow-band")!;
@@ -109,9 +119,7 @@ export function Home() {
     };
 
     const syncReducedMotionHeader = () => {
-      const headerHeight = Math.round(
-        document.querySelector("header")?.getBoundingClientRect().height ?? 64
-      );
+      const headerHeight = Math.round(header?.getBoundingClientRect().height ?? 64);
       const triggerY = headerHeight + 24;
       const aboutRect = about.getBoundingClientRect();
       const whatWeDoRect = whatWeDo.getBoundingClientRect();
@@ -183,6 +191,13 @@ export function Home() {
 
     const render = () => {
       frame = 0;
+      if (pendingHistoryAnchor) {
+        const target = pendingHistoryAnchor;
+        pendingHistoryAnchor = null;
+        if (!media.matches && window.location.hash === target) {
+          window.scrollTo({ top: target === "#services" ? servicesY : projectsY, behavior: "instant" });
+        }
+      }
       if (media.matches) {
         syncReducedMotionHeader();
         return;
@@ -202,6 +217,16 @@ export function Home() {
       const unfoldActive = scroll > unfoldStart && scroll < servicesY - .5;
       const unfolded = scroll >= servicesY - .5;
       const unfoldP = clamp((scroll - unfoldStart) / (servicesY - unfoldStart));
+      const exhibitionActive = unfolded && exhibitionDistance > 0 && scroll > exhibitionStart && scroll < projectsY - .5;
+      const exhibitionP = exhibitionActive ? clamp((scroll - exhibitionStart) / exhibitionDistance) : 0;
+
+      // Exhibition shares Services with Unfold. Release it before Unfold paints.
+      if (!exhibitionActive) {
+        const settled = unfolded ? (scroll >= projectsY - .5 ? projects : services) : undefined;
+        exhibition.clear(settled);
+        if (exhibitionBackground && header) header.style.backgroundColor = "";
+        exhibitionBackground = "";
+      }
 
       // Release the outgoing About before Fold can claim it on a large reverse jump.
       if (!unfoldActive) unfold.clear();
@@ -239,6 +264,14 @@ export function Home() {
                 );
         applyHeaderThemeVars(document.documentElement, headerVars);
         emitSection(foldP >= 0.52 ? "#about" : "#home");
+      } else if (exhibitionActive) {
+        const palette = interpolateHeaderTheme(HEADER_THEMES.services, HEADER_THEMES.projects, phase(exhibitionP, .30, .82));
+        // These two themes share their ink and accents. Scope changing paper
+        // color to the header and scene instead of invalidating the entire tree.
+        if (!exhibitionBackground) applyHeaderThemeVars(document.documentElement, resolveStaticHeaderTheme("services"));
+        exhibitionBackground = palette.bg;
+        if (header) header.style.backgroundColor = exhibitionBackground;
+        emitSection(exhibitionP >= .76 ? "#projects" : "#services");
       } else if (unfolded && scroll >= projectsY - 1) {
         applyHeaderThemeVars(document.documentElement, resolveStaticHeaderTheme("projects"));
         emitSection("#projects");
@@ -429,6 +462,17 @@ export function Home() {
 
       // Range 3 owns About and Services only after both earlier owners release.
       if (unfoldActive) unfold.draw(unfoldP);
+      if (exhibitionActive) {
+        lastExhibitionProgress = exhibitionP;
+        if (!exhibition.draw(exhibitionP, exhibitionBackground)) {
+          exhibition.reset();
+          exhibitionDistance = 0;
+          exhibitionStart = Number.POSITIVE_INFINITY;
+          exhibitionBackground = "";
+          if (header) header.style.backgroundColor = "";
+          emitSection("#services");
+        }
+      }
     };
 
     const schedule = () => {
@@ -442,6 +486,9 @@ export function Home() {
       }
 
       // Temporarily reset pinned classes only if needed to get true untransformed layout metrics
+      const previousStart = exhibitionStart;
+      const previousEnd = projectsY;
+      const previousProgress = exhibition.active ? lastExhibitionProgress : null;
       const wasFoldOut = whatWeDo.classList.contains("is-fold-outgoing");
       const wasFoldIn = about.classList.contains("is-fold-incoming");
       const wasPortal = whatWeDo.classList.contains("is-portal-pinned");
@@ -457,7 +504,7 @@ export function Home() {
       const coreRect = core.getBoundingClientRect();
       const stageRect = stage.getBoundingClientRect();
       const trackRect = track.getBoundingClientRect();
-      const headerHeight = Math.round(document.querySelector("header")?.getBoundingClientRect().height ?? 64);
+      const headerHeight = Math.round(header?.getBoundingClientRect().height ?? 64);
 
       width = window.innerWidth;
       height = window.innerHeight;
@@ -503,11 +550,20 @@ export function Home() {
       const { rest, distance } = unfold.measure(contentViewport, overflow, width <= 900);
       unfoldStart = foldStart + foldDistance + overflow + rest;
       servicesY = unfoldStart + distance;
+      const eligibleForReveal = exhibition.measure(portalTop, contentViewport);
       projectsY = Math.round(projects.getBoundingClientRect().top + window.scrollY - portalTop);
+      // Consume the existing in-flow Services span. The reveal adds no scroll spacer.
+      exhibitionStart = eligibleForReveal ? servicesY : Number.POSITIVE_INFINITY;
+      exhibitionDistance = eligibleForReveal ? Math.max(0, projectsY - servicesY) : 0;
+      if (previousProgress !== null && (previousStart !== exhibitionStart || previousEnd !== projectsY)) {
+        const next = exhibitionDistance > 0 ? exhibitionStart + previousProgress * exhibitionDistance
+          : previousProgress < .5 ? servicesY : projectsY;
+        window.scrollTo({ top: next, behavior: "instant" });
+      }
 
       // ResizeObserver can run after the frame callback. Restore the measured
       // transition before paint so its temporary in-flow layout never appears.
-      if (wasPortal || wasFoldOut || wasFoldIn || wasUnfold) {
+      if (wasPortal || wasFoldOut || wasFoldIn || wasUnfold || previousProgress !== null) {
         window.cancelAnimationFrame(frame);
         render();
       } else {
@@ -523,16 +579,20 @@ export function Home() {
         }
         return;
       }
-      if (hash === "#home") {
-        window.scrollTo({ top: 0, behavior });
-      } else if (hash === "#what-we-do") {
-        window.scrollTo({ top: heroStart + heroDistance, behavior });
-      } else if (hash === "#about") {
-        window.scrollTo({ top: foldStart + foldDistance, behavior });
-      } else if (hash === "#services") {
-        window.scrollTo({ top: servicesY, behavior });
-      } else if (hash === "#projects") {
-        window.scrollTo({ top: projectsY, behavior });
+      const target = hash === "#home" ? 0
+        : hash === "#what-we-do" ? heroStart + heroDistance
+        : hash === "#about" ? foldStart + foldDistance
+        : hash === "#services" ? servicesY
+        : hash === "#projects" ? projectsY : undefined;
+      if (target === undefined) return;
+      const from = window.scrollY;
+      const crossesReveal = exhibitionDistance > 0 && Math.min(from, target) < projectsY
+        && Math.max(from, target) > exhibitionStart;
+      const nextBehavior = crossesReveal ? "instant" : behavior;
+      window.scrollTo({ top: target, behavior: nextBehavior });
+      if (nextBehavior === "instant") {
+        window.cancelAnimationFrame(frame);
+        render();
       }
     };
 
@@ -550,10 +610,28 @@ export function Home() {
       }
     };
 
-    const handleHashChange = () => scrollToTarget(window.location.hash);
+    const handleHashChange = () => {
+      const hash = window.location.hash;
+      if (exhibitionDistance > 0 && (hash === "#services" || hash === "#projects")) {
+        // Chrome can still apply fragment scrolling after hashchange. Use the
+        // next coordinator frame, after native scroll restoration has run.
+        pendingHistoryAnchor = hash;
+        schedule();
+      } else {
+        scrollToTarget(hash);
+      }
+    };
 
     const reset = () => {
       if (media.matches) {
+        const revealDestination = exhibition.active
+          ? (lastExhibitionProgress < .5 ? "#services" : "#projects")
+          : window.location.hash;
+        exhibition.reset();
+        if (header) header.style.backgroundColor = "";
+        exhibitionBackground = "";
+        exhibitionDistance = 0;
+        exhibitionStart = Number.POSITIVE_INFINITY;
         track.classList.remove("is-ready");
         stage.classList.remove("is-pinned", "is-released");
         scene.style.transform = "";
@@ -567,13 +645,12 @@ export function Home() {
         clearPortal();
         clearFold();
         unfold.reset();
-        scrollToTarget(window.location.hash);
+        scrollToTarget(revealDestination);
         syncReducedMotionHeader();
       } else {
         measure();
         if (window.location.hash === "#projects" || window.location.hash === "#services") {
           scrollToTarget(window.location.hash, "instant");
-          render();
         } else if (window.location.hash === "#about" || window.location.hash === "#what-we-do") {
           const targetY = window.location.hash === "#about" ? foldStart + foldDistance : heroStart + heroDistance;
           window.scrollTo({ top: targetY, behavior: "instant" });
@@ -587,11 +664,15 @@ export function Home() {
     observer.observe(whatWeDo);
     observer.observe(about);
     observer.observe(services);
+    observer.observe(projects);
+    observer.observe(exhibition.aperture);
+    if (header) observer.observe(header);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", measure);
     window.addEventListener("hashchange", handleHashChange);
     document.addEventListener("click", handleHashClick);
     media.addEventListener("change", reset);
+    exhibition.desktop.addEventListener("change", measure);
     reset();
 
     return () => {
@@ -601,6 +682,7 @@ export function Home() {
       window.removeEventListener("hashchange", handleHashChange);
       document.removeEventListener("click", handleHashClick);
       media.removeEventListener("change", reset);
+      exhibition.desktop.removeEventListener("change", measure);
       window.cancelAnimationFrame(frame);
       track.classList.remove("is-ready");
       stage.classList.remove("is-pinned", "is-released");
@@ -616,6 +698,8 @@ export function Home() {
       clearPortal();
       clearFold();
       unfold.reset();
+      exhibition.reset();
+      if (header) header.style.backgroundColor = "";
       clearHeaderThemeVars(document.documentElement);
     };
   }, []);

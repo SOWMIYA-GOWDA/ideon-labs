@@ -48,9 +48,11 @@ export function Services() {
           className="service-index"
           role="group"
           aria-label="Our services"
-          onPointerLeave={() => setPreview(null)}
+          onPointerLeave={() => {
+            if (!sectionRef.current?.hasAttribute("data-exhibiting")) setPreview(null);
+          }}
           onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) setPreview(null);
+            if (!sectionRef.current?.hasAttribute("data-exhibiting") && !event.currentTarget.contains(event.relatedTarget)) setPreview(null);
           }}
         >
           {services.map(({ id, number, title }) => (

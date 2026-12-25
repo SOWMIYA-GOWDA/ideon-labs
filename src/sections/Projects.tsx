@@ -1,5 +1,6 @@
 import { ArrowDownRight } from "lucide-react";
-import { useState, type KeyboardEvent, type RefObject } from "react";
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type RefObject } from "react";
+import { ProjectCaseNotes } from "../components/ui/ProjectCaseNotes";
 import { ProjectPreview } from "../components/ui/ProjectPreview";
 import { projects, projectStatusLabels } from "../content/projects";
 import "../styles/projects.css";
@@ -7,7 +8,18 @@ import "../styles/projects.css";
 export function Projects({ sectionRef }: { sectionRef: RefObject<HTMLElement | null> }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [focusIndex, setFocusIndex] = useState(0);
+  const [notesOpen, setNotesOpen] = useState(false);
+  const notesTrigger = useRef<HTMLButtonElement>(null);
   const project = projects[selectedIndex];
+
+  useLayoutEffect(() => {
+    if (notesOpen) document.getElementById("case-note-title")?.focus();
+  }, [notesOpen]);
+
+  function closeNotes() {
+    setNotesOpen(false);
+    notesTrigger.current?.focus();
+  }
 
   function moveTab(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const last = projects.length - 1;
@@ -87,19 +99,22 @@ export function Projects({ sectionRef }: { sectionRef: RefObject<HTMLElement | n
                   </div>
                 ))}
               </div>
-              <button
-                className="projects-action"
-                type="button"
-                onClick={() => document.getElementById("project-preview")?.focus()}
-              >
-                View concept <ArrowDownRight size={16} aria-hidden="true" />
-              </button>
+              <div className="projects-actions">
+                <button className="projects-action" type="button"
+                  onClick={() => document.getElementById("project-preview")?.focus()}>
+                  View concept <ArrowDownRight size={16} aria-hidden="true" />
+                </button>
+                <button ref={notesTrigger} className="projects-notes-trigger demo-control" type="button"
+                  aria-expanded={notesOpen} aria-controls={notesOpen ? "project-case-notes" : undefined}
+                  onClick={() => setNotesOpen(open => !open)}>Technical notes</button>
+              </div>
             </div>
             <ProjectPreview project={project} />
           </div>
         </div>
         <div className="projects-signature">From Ideas to Implementation.</div>
       </div>
+      {notesOpen && <ProjectCaseNotes project={project} onClose={closeNotes} />}
     </section>
   );
 }

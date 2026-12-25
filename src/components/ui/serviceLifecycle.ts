@@ -12,6 +12,8 @@ const qOne = (root: Element, selector: string) =>
 
 export type LifecycleController = {
   cancel: () => void;
+  pause: () => void;
+  resume: () => void;
 };
 
 /**
@@ -506,7 +508,10 @@ export function startServiceLifecycle(
     );
   }
 
-  const timer = window.setTimeout(() => {
+  let remaining = totalDuration;
+  let started = performance.now();
+  let suspended: Animation[] = [];
+  const finish = () => {
     if (cancelled) return;
     animations.forEach((a) => {
       try {
@@ -516,9 +521,22 @@ export function startServiceLifecycle(
       }
     });
     onComplete?.();
-  }, totalDuration);
+  };
+  let timer = window.setTimeout(finish, remaining);
 
   return {
+    pause: () => {
+      window.clearTimeout(timer);
+      remaining = Math.max(0, remaining - (performance.now() - started));
+      suspended = animations.filter(animation => animation.playState === "running" || animation.pending);
+      suspended.forEach(animation => animation.pause());
+    },
+    resume: () => {
+      suspended.forEach(animation => animation.play());
+      suspended = [];
+      started = performance.now();
+      timer = window.setTimeout(finish, remaining);
+    },
     cancel: () => {
       if (cancelled) return;
       cancelled = true;
