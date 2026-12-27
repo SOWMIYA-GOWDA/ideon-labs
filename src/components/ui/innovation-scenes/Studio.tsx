@@ -11,15 +11,14 @@ type SceneProps = {
   compact: boolean;
   label: string;
   children: ReactNode;
-  definitions?: boolean;
   decorative?: boolean;
 };
 
-export function Studio({ compact, label, children, definitions = true, decorative = false }: SceneProps) {
+// Keep fragment IDs unique while incoming and outgoing scenes coexist.
+export function StudioDefinitions() {
   return (
-    <svg viewBox={compact ? "0 0 400 460" : "0 0 800 490"} role={decorative ? undefined : "img"}
-      aria-label={decorative ? undefined : label} aria-hidden={decorative || undefined} className="studio">
-      {definitions && <defs>
+    <svg aria-hidden="true" focusable="false" width="0" height="0" className="studio-definitions">
+      <defs>
         <linearGradient id="studio-paper" x2=".85" y2="1">
           <stop stopColor={ivory} />
           <stop offset=".62" stopColor={ivory} />
@@ -48,7 +47,15 @@ export function Studio({ compact, label, children, definitions = true, decorativ
         <filter id="studio-shadow" x="-15%" y="-18%" width="136%" height="180%" colorInterpolationFilters="sRGB">
           <feDropShadow dx="5" dy="11" stdDeviation="7" floodColor={dark} floodOpacity=".28" />
         </filter>
-      </defs>}
+      </defs>
+    </svg>
+  );
+}
+
+export function Studio({ compact, label, children, decorative = false }: SceneProps) {
+  return (
+    <svg viewBox={compact ? "0 0 400 460" : "0 0 800 490"} role={decorative ? undefined : "img"}
+      aria-label={decorative ? undefined : label} aria-hidden={decorative || undefined} className="studio">
       {children}
     </svg>
   );

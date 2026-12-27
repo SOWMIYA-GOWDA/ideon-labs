@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "../components/ui/Button";
 import { HeroVisual } from "../components/ui/HeroVisual";
@@ -33,14 +33,14 @@ export function Hero() {
         <div className="hero-grid">
           {/* Left Column: Editorial Content */}
           <div className="hero-copy flex flex-col items-start">
-            <motion.span
+            <m.span
               {...fadeUp(0, 8)}
               className="caption text-primary"
             >
               IDEAS INTO REALITY
-            </motion.span>
+            </m.span>
 
-            <motion.h1
+            <m.h1
               id="hero-heading"
               {...fadeUp(0.08, 16)}
               className="heading-xl mt-4 text-text sm:mt-5"
@@ -50,19 +50,19 @@ export function Hero() {
                 Our <span className="text-primary">Innovation.</span>
               </span>
               <span className="block">Real Projects.</span>
-            </motion.h1>
+            </m.h1>
 
-            <motion.p
+            <m.p
               {...fadeUp(0.16, 12)}
               className="body-lg mt-6 max-w-xl text-text/80 sm:mt-7"
             >
               From choosing your project idea to building, documenting and
               presenting it — we help students turn concepts into working
               solutions.
-            </motion.p>
+            </m.p>
 
             {/* Primary & Secondary CTAs */}
-            <motion.div
+            <m.div
               {...fadeUp(0.24, 10)}
               className="mt-8 flex w-full flex-col gap-3.5 sm:mt-10 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
             >
@@ -84,7 +84,7 @@ export function Hero() {
               >
                 Explore Our Services
               </Button>
-            </motion.div>
+            </m.div>
           </div>
 
           {/* Right Column: Abstract Creative Visual */}

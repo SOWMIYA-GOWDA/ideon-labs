@@ -353,9 +353,13 @@ export function interpolateHeaderTheme(
   };
 }
 
+const staticThemes = new Map<HeaderThemeId, ResolvedHeaderThemeVars>();
+
 export function resolveStaticHeaderTheme(id: HeaderThemeId): ResolvedHeaderThemeVars {
+  const cached = staticThemes.get(id);
+  if (cached) return cached;
   const theme = HEADER_THEMES[id];
-  return {
+  const resolved = {
     bg: formatRgba(theme.bg),
     text: formatRgba(theme.text),
     accent: formatRgba(theme.accent),
@@ -368,35 +372,37 @@ export function resolveStaticHeaderTheme(id: HeaderThemeId): ResolvedHeaderTheme
     ctaHoverBg: formatRgba(theme.ctaHoverBg),
     ctaHoverText: formatRgba(theme.ctaHoverText),
   };
+  staticThemes.set(id, resolved);
+  return resolved;
 }
 
-export function applyHeaderThemeVars(
-  root: HTMLElement,
-  vars: ResolvedHeaderThemeVars
-): void {
-  root.style.setProperty("--header-bg", vars.bg);
-  root.style.setProperty("--header-text", vars.text);
-  root.style.setProperty("--header-accent", vars.accent);
-  root.style.setProperty("--header-border", vars.border);
-  root.style.setProperty("--header-logo-primary", vars.logoPrimary);
-  root.style.setProperty("--header-logo-secondary", vars.logoSecondary);
-  root.style.setProperty("--header-cta-bg", vars.ctaBg);
-  root.style.setProperty("--header-cta-text", vars.ctaText);
-  root.style.setProperty("--header-cta-border", vars.ctaBorder);
-  root.style.setProperty("--header-cta-hover-bg", vars.ctaHoverBg);
-  root.style.setProperty("--header-cta-hover-text", vars.ctaHoverText);
+const headerProperties = {
+  bg: "--header-bg",
+  text: "--header-text",
+  accent: "--header-accent",
+  border: "--header-border",
+  logoPrimary: "--header-logo-primary",
+  logoSecondary: "--header-logo-secondary",
+  ctaBg: "--header-cta-bg",
+  ctaText: "--header-cta-text",
+  ctaBorder: "--header-cta-border",
+  ctaHoverBg: "--header-cta-hover-bg",
+  ctaHoverText: "--header-cta-hover-text",
+} satisfies Record<keyof ResolvedHeaderThemeVars, string>;
+
+const headerKeys = Object.keys(headerProperties) as (keyof ResolvedHeaderThemeVars)[];
+const appliedThemes = new WeakMap<HTMLElement, ResolvedHeaderThemeVars>();
+
+export function applyHeaderThemeVars(root: HTMLElement, vars: ResolvedHeaderThemeVars): void {
+  const previous = appliedThemes.get(root);
+  if (previous === vars) return;
+  for (const key of headerKeys) {
+    if (previous?.[key] !== vars[key]) root.style.setProperty(headerProperties[key], vars[key]);
+  }
+  appliedThemes.set(root, vars);
 }
 
 export function clearHeaderThemeVars(root: HTMLElement): void {
-  root.style.removeProperty("--header-bg");
-  root.style.removeProperty("--header-text");
-  root.style.removeProperty("--header-accent");
-  root.style.removeProperty("--header-border");
-  root.style.removeProperty("--header-logo-primary");
-  root.style.removeProperty("--header-logo-secondary");
-  root.style.removeProperty("--header-cta-bg");
-  root.style.removeProperty("--header-cta-text");
-  root.style.removeProperty("--header-cta-border");
-  root.style.removeProperty("--header-cta-hover-bg");
-  root.style.removeProperty("--header-cta-hover-text");
+  appliedThemes.delete(root);
+  for (const key of headerKeys) root.style.removeProperty(headerProperties[key]);
 }

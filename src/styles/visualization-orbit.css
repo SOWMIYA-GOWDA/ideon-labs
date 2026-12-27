@@ -108,3 +108,5 @@
 
 /* Preserve the shared 3D space across the domain transition wrapper. */
 .showcase-scene { transform-style: preserve-3d; }
+
+.studio-definitions { position: absolute; pointer-events: none; }

@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, type RefObject } from "react";
 import { Button } from "../ui/Button";
@@ -39,12 +39,26 @@ export function MobileMenu({
     if (!isOpen) {
       if (wasOpenRef.current) {
         wasOpenRef.current = false;
-        returnFocusRef.current?.focus();
+        const toggle = returnFocusRef.current;
+        const target = toggle?.getClientRects().length
+          ? toggle
+          : toggle?.closest("header")?.querySelector("a");
+        target?.focus({ preventScroll: true });
       }
       return;
     }
 
     wasOpenRef.current = true;
+    // Match the desktop breakpoint used to hide the drawer and its toggle.
+    const desktop = matchMedia("(min-width: 64rem)");
+    if (desktop.matches) {
+      onClose();
+      return;
+    }
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) onClose();
+    };
+    desktop.addEventListener("change", closeOnDesktop);
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -94,6 +108,7 @@ export function MobileMenu({
       window.cancelAnimationFrame(rafId);
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      desktop.removeEventListener("change", closeOnDesktop);
     };
   }, [isOpen, onClose, returnFocusRef]);
 
@@ -107,7 +122,7 @@ export function MobileMenu({
       {isOpen && (
         <>
           {/* Backdrop */}
-          <motion.div
+          <m.div
             aria-hidden="true"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -118,7 +133,7 @@ export function MobileMenu({
           />
 
           {/* Slide-down Menu Panel */}
-          <motion.div
+          <m.div
             ref={panelRef}
             id="mobile-navigation"
             role="dialog"
@@ -176,7 +191,7 @@ export function MobileMenu({
                 </Button>
               </div>
             </Container>
-          </motion.div>
+          </m.div>
         </>
       )}
     </AnimatePresence>

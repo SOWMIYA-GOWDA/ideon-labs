@@ -37,12 +37,12 @@ export function DepthScene({ compact, label, children, links = [] }: {
   };
   return (
     <div ref={ref} className="depth-scene" role="img" aria-label={label}>
-      {Children.map(children, (child, index) => {
+      {Children.map(children, child => {
         if (!isValidElement<{ depth: number; children: ReactNode }>(child)) return null;
         const { depth, children: content } = (child as ReactElement<{ depth: number; children: ReactNode }>).props;
         return (
           <div className="depth-plane" style={{ transform: `translateZ(${depth}px) scale(${(1400 - depth) / 1400})` }}>
-            <Studio compact={compact} label="" decorative definitions={index === 0}>{content}</Studio>
+            <Studio compact={compact} label="" decorative>{content}</Studio>
           </div>
         );
       })}

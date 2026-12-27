@@ -66,7 +66,7 @@ export function Home() {
     let exhibitionDistance = 0;
     let lastExhibitionProgress = 0;
     let exhibitionBackground = "";
-    let pendingHistoryAnchor: "#services" | "#projects" | null = null;
+    let pendingHistoryAnchor: string | null = null;
     const aboutDna = about.querySelector<HTMLElement>(".innovation-dna")!;
     const scene = stage.querySelector<HTMLElement>(".hero-visual-transform")!;
     const copy = stage.querySelector<HTMLElement>(".hero-copy")!;
@@ -189,13 +189,20 @@ export function Home() {
       }
     };
 
+    const sectionTarget = (hash: string) => hash === "#home" ? 0
+      : hash === "#what-we-do" ? heroStart + heroDistance
+      : hash === "#about" ? foldStart + foldDistance
+      : hash === "#services" ? servicesY
+      : hash === "#projects" ? projectsY : undefined;
+
     const render = () => {
       frame = 0;
       if (pendingHistoryAnchor) {
         const target = pendingHistoryAnchor;
         pendingHistoryAnchor = null;
-        if (!media.matches && window.location.hash === target) {
-          window.scrollTo({ top: target === "#services" ? servicesY : projectsY, behavior: "instant" });
+        const position = sectionTarget(target);
+        if (!media.matches && window.location.hash === target && position !== undefined) {
+          window.scrollTo({ top: position, behavior: "instant" });
         }
       }
       if (media.matches) {
@@ -571,7 +578,7 @@ export function Home() {
       }
     };
 
-    const scrollToTarget = (hash: string, behavior: ScrollBehavior = "smooth") => {
+    const scrollToTarget = (hash: string) => {
       if (media.matches) {
         if (hash === "#home") window.scrollTo({ top: 0, behavior: "instant" });
         else if (hash === "#about" || hash === "#what-we-do" || hash === "#services" || hash === "#projects") {
@@ -579,21 +586,13 @@ export function Home() {
         }
         return;
       }
-      const target = hash === "#home" ? 0
-        : hash === "#what-we-do" ? heroStart + heroDistance
-        : hash === "#about" ? foldStart + foldDistance
-        : hash === "#services" ? servicesY
-        : hash === "#projects" ? projectsY : undefined;
+      const target = sectionTarget(hash);
       if (target === undefined) return;
-      const from = window.scrollY;
-      const crossesReveal = exhibitionDistance > 0 && Math.min(from, target) < projectsY
-        && Math.max(from, target) > exhibitionStart;
-      const nextBehavior = crossesReveal ? "instant" : behavior;
-      window.scrollTo({ top: target, behavior: nextBehavior });
-      if (nextBehavior === "instant") {
-        window.cancelAnimationFrame(frame);
-        render();
-      }
+      // Section links go straight to the settled composition. Wheel and
+      // touch scrolling continue to own the cinematic progression.
+      window.scrollTo({ top: target, behavior: "instant" });
+      window.cancelAnimationFrame(frame);
+      render();
     };
 
     const handleHashClick = (event: MouseEvent) => {
@@ -612,7 +611,7 @@ export function Home() {
 
     const handleHashChange = () => {
       const hash = window.location.hash;
-      if (exhibitionDistance > 0 && (hash === "#services" || hash === "#projects")) {
+      if (!media.matches && sectionTarget(hash) !== undefined) {
         // Chrome can still apply fragment scrolling after hashchange. Use the
         // next coordinator frame, after native scroll restoration has run.
         pendingHistoryAnchor = hash;
@@ -650,7 +649,7 @@ export function Home() {
       } else {
         measure();
         if (window.location.hash === "#projects" || window.location.hash === "#services") {
-          scrollToTarget(window.location.hash, "instant");
+          scrollToTarget(window.location.hash);
         } else if (window.location.hash === "#about" || window.location.hash === "#what-we-do") {
           const targetY = window.location.hash === "#about" ? foldStart + foldDistance : heroStart + heroDistance;
           window.scrollTo({ top: targetY, behavior: "instant" });

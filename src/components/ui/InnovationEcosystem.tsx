@@ -7,6 +7,7 @@ import { AnalysisScene } from "./innovation-scenes/AnalysisScene";
 import { EngineeringScene } from "./innovation-scenes/EngineeringScene";
 import { ProjectScene } from "./innovation-scenes/ProjectScene";
 import { runMetamorphosis } from "./digitalMetamorphosis";
+import { StudioDefinitions } from "./innovation-scenes/Studio";
 import { OrbitStage } from "./OrbitStage";
 
 const narrow = window.matchMedia("(max-width: 640px)");
@@ -103,6 +104,7 @@ export function InnovationEcosystem({ activeDomain }: { activeDomain: DomainId }
   const domains = outgoing ? [outgoing, current] : [current];
   return (
     <div className="showcase-frame" ref={frameRef}>
+      <StudioDefinitions />
       <div className="showcase-ambient" aria-hidden="true" />
       <div className="showcase-corner tl" aria-hidden="true" />
       <div className="showcase-corner tr" aria-hidden="true" />
