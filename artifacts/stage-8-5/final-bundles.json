@@ -1,0 +1,26 @@
+[
+  {
+    "file": "index-42p3QO4l.js",
+    "raw": 559182,
+    "gzip": 172175,
+    "brotli": 146209
+  },
+  {
+    "file": "index-BjEk1S1Z.css",
+    "raw": 71528,
+    "gzip": 15222,
+    "brotli": 13336
+  },
+  {
+    "file": "ProjectStudies-CjwbjULW.css",
+    "raw": 8828,
+    "gzip": 2429,
+    "brotli": 2132
+  },
+  {
+    "file": "ProjectStudies-iCbr-dNx.js",
+    "raw": 14977,
+    "gzip": 4356,
+    "brotli": 3756
+  }
+]

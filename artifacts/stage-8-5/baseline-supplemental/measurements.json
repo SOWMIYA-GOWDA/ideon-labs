@@ -1,0 +1,415 @@
+{
+  "environment": {
+    "os": "10.0.26300",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "engine": "chrome"
+  },
+  "matrix": [],
+  "checks": [
+    {
+      "name": "#what-we-do header alignment",
+      "pass": false
+    },
+    {
+      "name": "#about header alignment",
+      "pass": false
+    },
+    {
+      "name": "#services header alignment",
+      "pass": true
+    },
+    {
+      "name": "#projects header alignment",
+      "pass": true
+    },
+    {
+      "name": "portal releases when reduced motion changes",
+      "pass": true
+    },
+    {
+      "name": "portal resize recovers to Projects",
+      "pass": true
+    },
+    {
+      "name": "fold releases when reduced motion changes",
+      "pass": true
+    },
+    {
+      "name": "fold resize recovers to Projects",
+      "pass": true
+    },
+    {
+      "name": "unfold releases when reduced motion changes",
+      "pass": true
+    },
+    {
+      "name": "unfold resize recovers to Projects",
+      "pass": true
+    },
+    {
+      "name": "exhibition releases when reduced motion changes",
+      "pass": true
+    },
+    {
+      "name": "exhibition resize recovers to Projects",
+      "pass": true
+    },
+    {
+      "name": "Project keyboard End moves roving focus only",
+      "pass": true
+    },
+    {
+      "name": "Native Enter activates focused project tab",
+      "pass": true
+    },
+    {
+      "name": "Actual About link settles at header",
+      "pass": true
+    },
+    {
+      "name": "Back returns to Projects",
+      "pass": true
+    },
+    {
+      "name": "Forward returns to About",
+      "pass": true
+    },
+    {
+      "name": "Reload restores About anchor",
+      "pass": true
+    },
+    {
+      "name": "125% root text on tablet leaves no horizontal overflow",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "performance": [],
+  "stability": [],
+  "demoActivation": {
+    "coldMs": 315.09999990463257,
+    "warm": {
+      "n": 10,
+      "p50": 5.700000047683716,
+      "p95": 13.900000095367432,
+      "max": 13.900000095367432
+    }
+  },
+  "anchors": {
+    "#what-we-do": {
+      "url": "#what-we-do",
+      "y": 1206,
+      "rects": {
+        "home": [
+          0,
+          64,
+          1425,
+          836
+        ],
+        "what-we-do": [
+          0,
+          64,
+          1425,
+          836
+        ],
+        "about": [
+          0,
+          1252,
+          1425,
+          836
+        ],
+        "services": [
+          0,
+          2564,
+          1425,
+          836
+        ],
+        "projects": [
+          0,
+          3400,
+          1425,
+          836
+        ]
+      },
+      "max": 4542,
+      "header": [
+        0,
+        0,
+        1425,
+        64
+      ],
+      "theme": "rgb(212, 158, 82)",
+      "active": [
+        "portal"
+      ],
+      "eligible": true,
+      "geometry": {
+        "source": [
+          915.7388305664062,
+          3032.394287109375,
+          144.95989990234375,
+          77.899169921875
+        ],
+        "aperture": [
+          580.59375,
+          3528.53125,
+          773.578125,
+          486
+        ],
+        "index": [
+          51.828125,
+          4128.15625,
+          1321.34375,
+          56
+        ]
+      },
+      "overlay": false,
+      "overflow": false,
+      "inert": [],
+      "duplicate": [],
+      "visible": true,
+      "animations": 19
+    },
+    "#about": {
+      "url": "#about",
+      "y": 2387,
+      "rects": {
+        "home": [
+          0,
+          -2323,
+          1425,
+          836
+        ],
+        "what-we-do": [
+          0,
+          64,
+          1425,
+          836
+        ],
+        "about": [
+          0,
+          64,
+          1425,
+          836
+        ],
+        "services": [
+          0,
+          1383,
+          1425,
+          836
+        ],
+        "projects": [
+          0,
+          2219,
+          1425,
+          836
+        ]
+      },
+      "max": 4542,
+      "header": [
+        0,
+        0,
+        1425,
+        64
+      ],
+      "theme": "rgb(23, 16, 13)",
+      "nav": "#about",
+      "active": [
+        "fold"
+      ],
+      "eligible": true,
+      "geometry": {
+        "source": [
+          915.7388305664062,
+          1851.394287109375,
+          144.95989990234375,
+          77.8990478515625
+        ],
+        "aperture": [
+          580.59375,
+          2347.53125,
+          773.578125,
+          486
+        ],
+        "index": [
+          51.828125,
+          2947.15625,
+          1321.34375,
+          56
+        ]
+      },
+      "overlay": false,
+      "overflow": false,
+      "inert": [
+        "what-we-do"
+      ],
+      "duplicate": [],
+      "visible": true,
+      "animations": 19
+    },
+    "#services": {
+      "url": "#services",
+      "y": 3706,
+      "rects": {
+        "home": [
+          0,
+          -3642,
+          1425,
+          836
+        ],
+        "what-we-do": [
+          0,
+          -2193,
+          1425,
+          836
+        ],
+        "about": [
+          0,
+          -1148,
+          1425,
+          836
+        ],
+        "services": [
+          0,
+          64,
+          1425,
+          836
+        ],
+        "projects": [
+          0,
+          900,
+          1425,
+          836
+        ]
+      },
+      "max": 4542,
+      "header": [
+        0,
+        0,
+        1425,
+        64
+      ],
+      "theme": "rgb(232, 206, 181)",
+      "nav": "#services",
+      "active": [],
+      "eligible": true,
+      "geometry": {
+        "source": [
+          915.7388305664062,
+          532.3943481445312,
+          144.95989990234375,
+          77.89898681640625
+        ],
+        "aperture": [
+          580.59375,
+          1028.53125,
+          773.578125,
+          486
+        ],
+        "index": [
+          51.828125,
+          1628.15625,
+          1321.34375,
+          56
+        ]
+      },
+      "overlay": false,
+      "overflow": false,
+      "inert": [],
+      "duplicate": [],
+      "visible": true,
+      "animations": 28
+    },
+    "#projects": {
+      "url": "#projects",
+      "y": 4542,
+      "rects": {
+        "home": [
+          0,
+          -4478,
+          1425,
+          836
+        ],
+        "what-we-do": [
+          0,
+          -3029,
+          1425,
+          836
+        ],
+        "about": [
+          0,
+          -1984,
+          1425,
+          836
+        ],
+        "services": [
+          0,
+          -772,
+          1425,
+          836
+        ],
+        "projects": [
+          0,
+          64,
+          1425,
+          836
+        ]
+      },
+      "max": 4542,
+      "header": [
+        0,
+        0,
+        1425,
+        64
+      ],
+      "theme": "rgb(247, 241, 234)",
+      "nav": "#projects",
+      "active": [],
+      "eligible": true,
+      "geometry": {
+        "source": [
+          915.7388305664062,
+          -303.60565185546875,
+          144.95989990234375,
+          77.89901733398438
+        ],
+        "aperture": [
+          580.59375,
+          192.53125,
+          773.578125,
+          486
+        ],
+        "index": [
+          51.828125,
+          792.15625,
+          1321.34375,
+          56
+        ]
+      },
+      "overlay": false,
+      "overflow": false,
+      "inert": [],
+      "duplicate": [],
+      "visible": true,
+      "animations": 19
+    }
+  },
+  "phasePositions": [
+    {
+      "type": "portal",
+      "y": 90
+    },
+    {
+      "type": "fold",
+      "y": 1530
+    },
+    {
+      "type": "unfold",
+      "y": 2520
+    },
+    {
+      "type": "exhibition",
+      "y": 3780
+    }
+  ]
+}

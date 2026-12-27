@@ -1,0 +1,1210 @@
+{
+  "chunks": [
+    {
+      "file": "assets/index-42p3QO4l.js",
+      "projectMappedRaw": 30190,
+      "projectMappedGzip": 10710,
+      "modules": [
+        {
+          "id": "node_modules/react-dom/cjs/react-dom-client.production.js",
+          "renderedLength": 529350
+        },
+        {
+          "id": "node_modules/react-router/dist/development/chunk-Z7SQORRT.mjs",
+          "renderedLength": 92451
+        },
+        {
+          "id": "src/components/ui/ServiceArchitecture.tsx",
+          "renderedLength": 53892
+        },
+        {
+          "id": "src/components/ui/HeroVisual.tsx",
+          "renderedLength": 36858
+        },
+        {
+          "id": "src/pages/Home.tsx",
+          "renderedLength": 26640
+        },
+        {
+          "id": "src/components/ui/InnovationFold.tsx",
+          "renderedLength": 21298
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/waapi/transforms/TransformAnimation.mjs",
+          "renderedLength": 20564
+        },
+        {
+          "id": "src/components/ui/InnovationDNA.tsx",
+          "renderedLength": 17291
+        },
+        {
+          "id": "src/components/ui/serviceLifecycle.ts",
+          "renderedLength": 16463
+        },
+        {
+          "id": "node_modules/react/cjs/react.production.js",
+          "renderedLength": 15971
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/MultiValueAnimation.mjs",
+          "renderedLength": 13423
+        },
+        {
+          "id": "src/components/ui/exhibitionReveal.ts",
+          "renderedLength": 11716
+        },
+        {
+          "id": "src/components/ui/OrbitStage.tsx",
+          "renderedLength": 10834
+        },
+        {
+          "id": "src/styles/headerThemes.ts",
+          "renderedLength": 10750
+        },
+        {
+          "id": "src/content/projects.ts",
+          "renderedLength": 9828
+        },
+        {
+          "id": "src/components/ui/innovation-scenes/PlannerScene.tsx",
+          "renderedLength": 9546
+        },
+        {
+          "id": "src/components/ui/innovation-scenes/AssignmentScene.tsx",
+          "renderedLength": 9344
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/generators/spring.mjs",
+          "renderedLength": 9161
+        },
+        {
+          "id": "node_modules/scheduler/cjs/scheduler.production.js",
+          "renderedLength": 9044
+        },
+        {
+          "id": "src/components/ui/innovation-scenes/EngineeringScene.tsx",
+          "renderedLength": 8909
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/VisualElement.mjs",
+          "renderedLength": 8789
+        },
+        {
+          "id": "src/components/ui/innovation-scenes/NeuralScene.tsx",
+          "renderedLength": 8761
+        },
+        {
+          "id": "src/components/ui/innovation-scenes/AnalysisScene.tsx",
+          "renderedLength": 8251
+        },
+        {
+          "id": "src/components/ui/ProjectCaseNotes.tsx",
+          "renderedLength": 8129
+        },
+        {
+          "id": "src/components/ui/architecturalUnfold.ts",
+          "renderedLength": 8067
+        },
+        {
+          "id": "src/components/ui/innovation-scenes/ProjectScene.tsx",
+          "renderedLength": 7788
+        },
+        {
+          "id": "src/components/ui/StudioBooking.tsx",
+          "renderedLength": 7501
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/utils/animation-state.mjs",
+          "renderedLength": 7170
+        },
+        {
+          "id": "src/sections/WhatWeDo.tsx",
+          "renderedLength": 7154
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/animate/multi-value.mjs",
+          "renderedLength": 7117
+        },
+        {
+          "id": "src/sections/Projects.tsx",
+          "renderedLength": 6878
+        },
+        {
+          "id": "node_modules/react-dom/cjs/react-dom.production.js",
+          "renderedLength": 6250
+        },
+        {
+          "id": "src/components/ui/innovation-scenes/Studio.tsx",
+          "renderedLength": 5918
+        },
+        {
+          "id": "src/components/layout/Header.tsx",
+          "renderedLength": 5706
+        },
+        {
+          "id": "src/components/ui/digitalMetamorphosis.ts",
+          "renderedLength": 5508
+        },
+        {
+          "id": "src/components/layout/MobileMenu.tsx",
+          "renderedLength": 5317
+        },
+        {
+          "id": "src/sections/About.tsx",
+          "renderedLength": 5108
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/index.mjs",
+          "renderedLength": 5082
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/gestures/press/index.mjs",
+          "renderedLength": 4899
+        },
+        {
+          "id": "src/sections/Services.tsx",
+          "renderedLength": 4783
+        },
+        {
+          "id": "src/components/ui/InnovationEcosystem.tsx",
+          "renderedLength": 4722
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/components/AnimatePresence/PopChild.mjs",
+          "renderedLength": 4314
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/keyframes/KeyframesResolver.mjs",
+          "renderedLength": 4249
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/node/MotionNode.mjs",
+          "renderedLength": 4032
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/waapi/transforms/groups.mjs",
+          "renderedLength": 3869
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs",
+          "renderedLength": 3667
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/keyframes/DOMKeyframesResolver.mjs",
+          "renderedLength": 3649
+        },
+        {
+          "id": "\u0000vite/preload-helper.js",
+          "renderedLength": 3524
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/motion/index.mjs",
+          "renderedLength": 3508
+        },
+        {
+          "id": "src/components/ui/unfoldScene.ts",
+          "renderedLength": 3489
+        },
+        {
+          "id": "src/components/ui/ProjectPreview.tsx",
+          "renderedLength": 3471
+        },
+        {
+          "id": "src/sections/Hero.tsx",
+          "renderedLength": 3384
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/interfaces/visual-element-target.mjs",
+          "renderedLength": 2998
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs",
+          "renderedLength": 2875
+        },
+        {
+          "id": "src/components/ui/serviceArchitectureGeometry.ts",
+          "renderedLength": 2873
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/complex/index.mjs",
+          "renderedLength": 2796
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/effects/style/index.mjs",
+          "renderedLength": 2788
+        },
+        {
+          "id": "src/content/technologyDomains.ts",
+          "renderedLength": 2755
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+          "renderedLength": 2649
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/track.mjs",
+          "renderedLength": 2522
+        },
+        {
+          "id": "src/components/ui/innovation-scenes/DepthScene.tsx",
+          "renderedLength": 2352
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/dom/parse-transform.mjs",
+          "renderedLength": 2278
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/motion/utils/use-visual-state.mjs",
+          "renderedLength": 2262
+        },
+        {
+          "id": "src/components/ui/Button.tsx",
+          "renderedLength": 2121
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/utils/mix/complex.mjs",
+          "renderedLength": 2113
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/generators/keyframes.mjs",
+          "renderedLength": 2061
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/keyframes/utils/unit-conversion.mjs",
+          "renderedLength": 2034
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/components/AnimatePresence/PresenceChild.mjs",
+          "renderedLength": 2018
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/gestures/hover.mjs",
+          "renderedLength": 1866
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/generators/inertia.mjs",
+          "renderedLength": 1787
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/frameloop/batcher.mjs",
+          "renderedLength": 1774
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/effects/svg/index.mjs",
+          "renderedLength": 1720
+        },
+        {
+          "id": "src/components/ui/innovationDnaGeometry.ts",
+          "renderedLength": 1710
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/motion/features/viewport/index.mjs",
+          "renderedLength": 1690
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/motion/features/viewport/observers.mjs",
+          "renderedLength": 1677
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/interfaces/visual-element-variant.mjs",
+          "renderedLength": 1477
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/utils/interpolate.mjs",
+          "renderedLength": 1417
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/frameloop/render-step.mjs",
+          "renderedLength": 1411
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/Icon.mjs",
+          "renderedLength": 1322
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/waapi/supports/waapi.mjs",
+          "renderedLength": 1309
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/html/utils/build-transform.mjs",
+          "renderedLength": 1307
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/motion/features/animation/exit.mjs",
+          "renderedLength": 1296
+        },
+        {
+          "id": "src/content/services.ts",
+          "renderedLength": 1203
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/maps/number.mjs",
+          "renderedLength": 1194
+        },
+        {
+          "id": "\u0000vite/modulepreload-polyfill.js",
+          "renderedLength": 1185
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/render/html/use-props.mjs",
+          "renderedLength": 1178
+        },
+        {
+          "id": "src/content/about.ts",
+          "renderedLength": 1148
+        },
+        {
+          "id": "\u0000rolldown/runtime.js",
+          "renderedLength": 1139
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/gestures/press/utils/keyboard.mjs",
+          "renderedLength": 1102
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/motion/features/definitions.mjs",
+          "renderedLength": 1091
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/gestures/press.mjs",
+          "renderedLength": 1081
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/dom/DOMVisualElement.mjs",
+          "renderedLength": 1064
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/html/HTMLVisualElement.mjs",
+          "renderedLength": 1063
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/utils/mix/color.mjs",
+          "renderedLength": 1007
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/motion/utils/use-motion-ref.mjs",
+          "renderedLength": 931
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/utils/motion-values.mjs",
+          "renderedLength": 928
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/components/LazyMotion/index.mjs",
+          "renderedLength": 918
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/effects/attr/index.mjs",
+          "renderedLength": 906
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/motion/utils/valid-prop.mjs",
+          "renderedLength": 878
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/color/hsla-to-rgba.mjs",
+          "renderedLength": 858
+        },
+        {
+          "id": "node_modules/react/cjs/react-jsx-runtime.production.js",
+          "renderedLength": 851
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/utils/can-animate.mjs",
+          "renderedLength": 817
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/utils/css-variables-conversion.mjs",
+          "renderedLength": 806
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/svg/SVGVisualElement.mjs",
+          "renderedLength": 801
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/complex/filter.mjs",
+          "renderedLength": 795
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/keyframes/utils/make-none-animatable.mjs",
+          "renderedLength": 795
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/gestures/hover.mjs",
+          "renderedLength": 792
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/utils/build-props.mjs",
+          "renderedLength": 786
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/render/dom/utils/filter-props.mjs",
+          "renderedLength": 782
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/render/dom/use-render.mjs",
+          "renderedLength": 779
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/utils/use-composed-ref.mjs",
+          "renderedLength": 774
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/gestures/focus.mjs",
+          "renderedLength": 743
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/utils/default-transitions.mjs",
+          "renderedLength": 732
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/utils/is-css-variable.mjs",
+          "renderedLength": 719
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/utils/mix/index.mjs",
+          "renderedLength": 718
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/easing/cubic-bezier.mjs",
+          "renderedLength": 715
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/subscription-manager.mjs",
+          "renderedLength": 713
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/motion/features/animation/index.mjs",
+          "renderedLength": 685
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/utils/resolve-variants.mjs",
+          "renderedLength": 679
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/numbers/units.mjs",
+          "renderedLength": 658
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/utils/setters.mjs",
+          "renderedLength": 657
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/components/AnimatePresence/use-presence.mjs",
+          "renderedLength": 646
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/utils/calc-child-stagger.mjs",
+          "renderedLength": 640
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/generators/utils/create-generator-easing.mjs",
+          "renderedLength": 637
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/render/components/create-proxy.mjs",
+          "renderedLength": 631
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/interfaces/visual-element.mjs",
+          "renderedLength": 604
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/utils/resolve-elements.mjs",
+          "renderedLength": 604
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/utils/reduced-motion/index.mjs",
+          "renderedLength": 587
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/keyframes/get-final.mjs",
+          "renderedLength": 574
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/color/hex.mjs",
+          "renderedLength": 571
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/projection/geometry/conversion.mjs",
+          "renderedLength": 570
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/color/utils.mjs",
+          "renderedLength": 564
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/color/rgba.mjs",
+          "renderedLength": 555
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/utils/WithPromise.mjs",
+          "renderedLength": 554
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/utils/notify-inspector.mjs",
+          "renderedLength": 551
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/render/svg/use-props.mjs",
+          "renderedLength": 550
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/waapi/easing/map-easing.mjs",
+          "renderedLength": 545
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/easing/utils/map.mjs",
+          "renderedLength": 537
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/svg/utils/scrape-motion-values.mjs",
+          "renderedLength": 533
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+          "renderedLength": 528
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/maps/transform.mjs",
+          "renderedLength": 527
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/color/index.mjs",
+          "renderedLength": 523
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/html/utils/scrape-motion-values.mjs",
+          "renderedLength": 513
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/waapi/easing/supported.mjs",
+          "renderedLength": 510
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/generators/utils/calc-duration.mjs",
+          "renderedLength": 505
+        },
+        {
+          "id": "src/App.tsx",
+          "renderedLength": 498
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/will-change/add-will-change.mjs",
+          "renderedLength": 464
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/context/MotionContext/create.mjs",
+          "renderedLength": 462
+        },
+        {
+          "id": "node_modules/react-dom/client.js",
+          "renderedLength": 453
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/color/hsla.mjs",
+          "renderedLength": 452
+        },
+        {
+          "id": "node_modules/react-dom/index.js",
+          "renderedLength": 448
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/utils/is-transition-defined.mjs",
+          "renderedLength": 426
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/utils/animatable-none.mjs",
+          "renderedLength": 424
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/utils/is-shallow-equal.mjs",
+          "renderedLength": 424
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs",
+          "renderedLength": 416
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/utils/keys-transform.mjs",
+          "renderedLength": 414
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/effects/style/output.mjs",
+          "renderedLength": 405
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs",
+          "renderedLength": 403
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/utils/resolved-options.mjs",
+          "renderedLength": 396
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/context/MotionContext/utils.mjs",
+          "renderedLength": 396
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/waapi/utils/linear.mjs",
+          "renderedLength": 392
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/utils/is-controlling-variants.mjs",
+          "renderedLength": 390
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/gestures/utils/setup.mjs",
+          "renderedLength": 383
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs",
+          "renderedLength": 370
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/frameloop/sync-time.mjs",
+          "renderedLength": 362
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/drivers/frame.mjs",
+          "renderedLength": 361
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/numbers/index.mjs",
+          "renderedLength": 356
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/render/svg/lowercase-elements.mjs",
+          "renderedLength": 355
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs",
+          "renderedLength": 355
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/utils/is-animatable.mjs",
+          "renderedLength": 348
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/utils/resolve-dynamic-variants.mjs",
+          "renderedLength": 345
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/gestures/press/utils/is-keyboard-accessible.mjs",
+          "renderedLength": 341
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/menu.mjs",
+          "renderedLength": 337
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/frameloop/frame.mjs",
+          "renderedLength": 331
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs",
+          "renderedLength": 330
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/utils/get-value-transition.mjs",
+          "renderedLength": 327
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/complex/mask.mjs",
+          "renderedLength": 326
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/motion/features/load-features.mjs",
+          "renderedLength": 326
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/components/AnimatePresence/utils.mjs",
+          "renderedLength": 325
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/utils/shallow-compare.mjs",
+          "renderedLength": 320
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/utils/replace-transition-type.mjs",
+          "renderedLength": 317
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/arrow-down-right.mjs",
+          "renderedLength": 309
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/render/dom/create-visual-element.mjs",
+          "renderedLength": 308
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+          "renderedLength": 308
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/waapi/utils/is-browser-color.mjs",
+          "renderedLength": 305
+        },
+        {
+          "id": "src/content/studioBooking.ts",
+          "renderedLength": 305
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/render/dom/utils/is-svg-component.mjs",
+          "renderedLength": 304
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/utils/resolve-transition.mjs",
+          "renderedLength": 303
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/arrow-up-right.mjs",
+          "renderedLength": 303
+        },
+        {
+          "id": "src/components/ui/Container.tsx",
+          "renderedLength": 300
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion.mjs",
+          "renderedLength": 296
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/arrow-right.mjs",
+          "renderedLength": 296
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/utils/mix/visibility.mjs",
+          "renderedLength": 290
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/utils/supports/linear-easing.mjs",
+          "renderedLength": 290
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/utils/variant-props.mjs",
+          "renderedLength": 283
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/utils/is-forced-motion-value.mjs",
+          "renderedLength": 280
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/svg/utils/get-render.mjs",
+          "renderedLength": 271
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/events/add-dom-event.mjs",
+          "renderedLength": 268
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/keyframes/utils/is-none.mjs",
+          "renderedLength": 267
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/utils/single-color-regex.mjs",
+          "renderedLength": 264
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/scope/active.mjs",
+          "renderedLength": 261
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/x.mjs",
+          "renderedLength": 260
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/gestures/utils/is-primary-pointer.mjs",
+          "renderedLength": 250
+        },
+        {
+          "id": "src/components/ui/ProjectDemoControls.tsx",
+          "renderedLength": 248
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/keyframes/offsets/default.mjs",
+          "renderedLength": 245
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/array.mjs",
+          "renderedLength": 240
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/gestures/utils/is-node-or-child.mjs",
+          "renderedLength": 240
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/projection/utils/measure-viewport-box.mjs",
+          "renderedLength": 238
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/utils/resolve-start-time.mjs",
+          "renderedLength": 235
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/motion/features/gestures.mjs",
+          "renderedLength": 235
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/waapi/utils/needs-mixer.mjs",
+          "renderedLength": 234
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/motion/features/animation/load-exit.mjs",
+          "renderedLength": 234
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/time-conversion.mjs",
+          "renderedLength": 233
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/utils/keys-position.mjs",
+          "renderedLength": 225
+        },
+        {
+          "id": "src/main.tsx",
+          "renderedLength": 225
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/dimensions.mjs",
+          "renderedLength": 223
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/context/MotionConfigContext.mjs",
+          "renderedLength": 223
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/easing/ease.mjs",
+          "renderedLength": 221
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/easing/back.mjs",
+          "renderedLength": 218
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/svg/utils/build-attrs.mjs",
+          "renderedLength": 215
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/keyframes/utils/fill-wildcards.mjs",
+          "renderedLength": 213
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs",
+          "renderedLength": 212
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/context/LayoutGroupContext.mjs",
+          "renderedLength": 211
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/frameloop/microtask.mjs",
+          "renderedLength": 211
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/easing/circ.mjs",
+          "renderedLength": 208
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/utils/use-constant.mjs",
+          "renderedLength": 207
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/utils/supports/memo.mjs",
+          "renderedLength": 202
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/render/html/use-html-visual-state.mjs",
+          "renderedLength": 199
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/memo.mjs",
+          "renderedLength": 197
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/velocity-per-second.mjs",
+          "renderedLength": 195
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/easing/utils/is-bezier-definition.mjs",
+          "renderedLength": 195
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/easing/utils/is-easing-array.mjs",
+          "renderedLength": 192
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/easing/modifiers/mirror.mjs",
+          "renderedLength": 191
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/render/dom/features-animation.mjs",
+          "renderedLength": 191
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/progress.mjs",
+          "renderedLength": 188
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/optimized-appear/get-appear-id.mjs",
+          "renderedLength": 188
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/utils/is-html-element.mjs",
+          "renderedLength": 188
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/utils/is-animation-controls.mjs",
+          "renderedLength": 188
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/utils/get-as-type.mjs",
+          "renderedLength": 187
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/waapi/utils/accelerated-values.mjs",
+          "renderedLength": 183
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs",
+          "renderedLength": 183
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/frameloop/order.mjs",
+          "renderedLength": 181
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/context.mjs",
+          "renderedLength": 181
+        },
+        {
+          "id": "node_modules/react/jsx-runtime.js",
+          "renderedLength": 180
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/gestures/drag/state/is-active.mjs",
+          "renderedLength": 178
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/projection/geometry/models.mjs",
+          "renderedLength": 177
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/motion/features/animations.mjs",
+          "renderedLength": 175
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/generators/utils/is-generator.mjs",
+          "renderedLength": 174
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs",
+          "renderedLength": 173
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/utils/make-animation-instant.mjs",
+          "renderedLength": 173
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/dom/utils/camel-to-dash.mjs",
+          "renderedLength": 171
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/utils/reduced-motion/state.mjs",
+          "renderedLength": 170
+        },
+        {
+          "id": "node_modules/scheduler/index.js",
+          "renderedLength": 168
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/easing/anticipate.mjs",
+          "renderedLength": 167
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/keyframes/offsets/time.mjs",
+          "renderedLength": 165
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/render/svg/use-svg-visual-state.mjs",
+          "renderedLength": 165
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/utils/resolve-motion-value.mjs",
+          "renderedLength": 163
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/Feature.mjs",
+          "renderedLength": 162
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/waapi/easing/cubic-bezier.mjs",
+          "renderedLength": 159
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/context/SwitchLayoutGroupContext.mjs",
+          "renderedLength": 159
+        },
+        {
+          "id": "node_modules/react/index.js",
+          "renderedLength": 156
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/will-change/is.mjs",
+          "renderedLength": 156
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/events/event-info.mjs",
+          "renderedLength": 154
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/easing/modifiers/reverse.mjs",
+          "renderedLength": 151
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/utils/is-variant-label.mjs",
+          "renderedLength": 151
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/int.mjs",
+          "renderedLength": 150
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/context/LazyContext.mjs",
+          "renderedLength": 148
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/is-numerical-string.mjs",
+          "renderedLength": 147
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/clamp.mjs",
+          "renderedLength": 146
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/context/PresenceContext.mjs",
+          "renderedLength": 143
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/context/MotionContext/index.mjs",
+          "renderedLength": 143
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/motion/utils/symbol.mjs",
+          "renderedLength": 143
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/utils/mix/number.mjs",
+          "renderedLength": 142
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/utils/is-motion-value.mjs",
+          "renderedLength": 135
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/utils/is-keyframes-target.mjs",
+          "renderedLength": 134
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/animation/optimized-appear/data-id.mjs",
+          "renderedLength": 134
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/utils/float-regex.mjs",
+          "renderedLength": 132
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/frameloop/frame-data.mjs",
+          "renderedLength": 128
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/pipe.mjs",
+          "renderedLength": 125
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/is-object.mjs",
+          "renderedLength": 122
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/utils/mix/immediate.mjs",
+          "renderedLength": 121
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/auto.mjs",
+          "renderedLength": 117
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/is-zero-value-string.mjs",
+          "renderedLength": 116
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/utils/sanitize.mjs",
+          "renderedLength": 115
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/gestures/press/utils/state.mjs",
+          "renderedLength": 114
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/render/components/m/proxy.mjs",
+          "renderedLength": 111
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/dom/is-css-var.mjs",
+          "renderedLength": 109
+        },
+        {
+          "id": "node_modules/framer-motion/dist/es/utils/is-browser.mjs",
+          "renderedLength": 108
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/value/types/test.mjs",
+          "renderedLength": 107
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/projection/node/root.mjs",
+          "renderedLength": 106
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/projection/styles/scale-correction.mjs",
+          "renderedLength": 100
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/render/store.mjs",
+          "renderedLength": 99
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/noop.mjs",
+          "renderedLength": 98
+        },
+        {
+          "id": "node_modules/motion-utils/dist/es/global-config.mjs",
+          "renderedLength": 84
+        },
+        {
+          "id": "node_modules/motion-dom/dist/es/utils/supports/flags.mjs",
+          "renderedLength": 84
+        }
+      ]
+    },
+    {
+      "file": "assets/ProjectStudies-iCbr-dNx.js",
+      "projectMappedRaw": 14764,
+      "projectMappedGzip": 4297,
+      "modules": [
+        {
+          "id": "src/components/ui/ProjectStudies.tsx",
+          "renderedLength": 27299
+        },
+        {
+          "id": "src/styles/project-studies.css",
+          "renderedLength": 98
+        }
+      ]
+    }
+  ],
+  "projectCss": {
+    "minified": 23961,
+    "gzip": 5649
+  }
+}

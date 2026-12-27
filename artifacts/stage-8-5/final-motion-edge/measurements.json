@@ -1,0 +1,227 @@
+{
+  "before": {
+    "url": "#services",
+    "y": 3886,
+    "rects": {
+      "home": [
+        0,
+        -3822,
+        1425,
+        836
+      ],
+      "what-we-do": [
+        0,
+        -2373,
+        1425,
+        836
+      ],
+      "about": [
+        0,
+        -1328,
+        1425,
+        836
+      ],
+      "services": [
+        0,
+        64,
+        1425,
+        836
+      ],
+      "projects": [
+        0,
+        720,
+        1425,
+        836
+      ]
+    },
+    "max": 4542,
+    "header": [
+      0,
+      0,
+      1425,
+      64
+    ],
+    "theme": "rgb(232, 206, 181)",
+    "nav": "#services",
+    "active": [
+      "exhibition"
+    ],
+    "eligible": true,
+    "geometry": {
+      "source": [
+        915.7388305664062,
+        532.3943481445312,
+        144.95989990234375,
+        77.89898681640625
+      ],
+      "aperture": [
+        580.59375,
+        192.53125,
+        773.578125,
+        486
+      ],
+      "index": [
+        51.828125,
+        792.15625,
+        1321.34375,
+        56
+      ]
+    },
+    "overlay": false,
+    "overflow": false,
+    "inert": [
+      "services",
+      "projects"
+    ],
+    "duplicate": [],
+    "visible": false,
+    "animations": 34
+  },
+  "after": {
+    "url": "#services",
+    "y": 2508,
+    "rects": {
+      "home": [
+        0,
+        -2444,
+        1425,
+        836
+      ],
+      "what-we-do": [
+        0,
+        -1608,
+        1425,
+        836
+      ],
+      "about": [
+        0,
+        -772,
+        1425,
+        836
+      ],
+      "services": [
+        0,
+        64,
+        1425,
+        836
+      ],
+      "projects": [
+        0,
+        900,
+        1425,
+        836
+      ]
+    },
+    "max": 3344,
+    "header": [
+      0,
+      0,
+      1425,
+      64
+    ],
+    "theme": "rgb(232, 206, 181)",
+    "nav": "#services",
+    "active": [],
+    "eligible": false,
+    "geometry": {
+      "source": [
+        915.7388305664062,
+        532.3943481445312,
+        144.95989990234375,
+        77.89898681640625
+      ],
+      "aperture": [
+        580.59375,
+        1028.53125,
+        773.578125,
+        486
+      ],
+      "index": [
+        51.828125,
+        1628.15625,
+        1321.34375,
+        56
+      ]
+    },
+    "overlay": false,
+    "overflow": false,
+    "inert": [],
+    "duplicate": [],
+    "visible": true,
+    "animations": 0
+  },
+  "settled": {
+    "url": "#services",
+    "y": 2508,
+    "rects": {
+      "home": [
+        0,
+        -2444,
+        1425,
+        836
+      ],
+      "what-we-do": [
+        0,
+        -1608,
+        1425,
+        836
+      ],
+      "about": [
+        0,
+        -772,
+        1425,
+        836
+      ],
+      "services": [
+        0,
+        64,
+        1425,
+        836
+      ],
+      "projects": [
+        0,
+        900,
+        1425,
+        836
+      ]
+    },
+    "max": 3344,
+    "header": [
+      0,
+      0,
+      1425,
+      64
+    ],
+    "theme": "rgb(232, 206, 181)",
+    "nav": "#services",
+    "active": [],
+    "eligible": false,
+    "geometry": {
+      "source": [
+        915.7388305664062,
+        532.3943481445312,
+        144.95989990234375,
+        77.89898681640625
+      ],
+      "aperture": [
+        580.59375,
+        1028.53125,
+        773.578125,
+        486
+      ],
+      "index": [
+        51.828125,
+        1628.15625,
+        1321.34375,
+        56
+      ]
+    },
+    "overlay": false,
+    "overflow": false,
+    "inert": [],
+    "duplicate": [],
+    "visible": true,
+    "animations": 0
+  },
+  "preference": true
+}

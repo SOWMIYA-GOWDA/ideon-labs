@@ -1,0 +1,5479 @@
+{
+  "matrix": [
+    {
+      "width": 1440,
+      "height": 900,
+      "start": {
+        "y": 3706,
+        "window": [
+          1440,
+          900
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": false,
+        "services": [
+          0,
+          64,
+          1425,
+          836
+        ],
+        "projects": [
+          0,
+          900,
+          1425,
+          836
+        ],
+        "inner": [
+          0,
+          900,
+          1425,
+          836
+        ],
+        "aperture": [
+          580.59375,
+          1028.53125,
+          773.578125,
+          486
+        ],
+        "face": null,
+        "source": [
+          915.7388305664062,
+          532.3943481445312,
+          144.95989990234375,
+          77.89898681640625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "studio-booking",
+        "inert": false
+      },
+      "end": 4542,
+      "samples": [
+        {
+          "y": 3706,
+          "window": [
+            1440,
+            900
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": false,
+          "services": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "projects": [
+            0,
+            900,
+            1425,
+            836
+          ],
+          "inner": [
+            0,
+            900,
+            1425,
+            836
+          ],
+          "aperture": [
+            580.59375,
+            1028.53125,
+            773.578125,
+            486
+          ],
+          "face": null,
+          "source": [
+            915.7388305664062,
+            532.3943481445312,
+            144.95989990234375,
+            77.89898681640625
+          ],
+          "header": [
+            0,
+            0,
+            1425,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        },
+        {
+          "y": 3802,
+          "window": [
+            1440,
+            900
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "projects": [
+            0,
+            804,
+            1425,
+            836
+          ],
+          "inner": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "aperture": [
+            580.59375,
+            192.53125,
+            773.578125,
+            486
+          ],
+          "face": null,
+          "source": [
+            915.7388305664062,
+            532.3943481445312,
+            144.95989990234375,
+            77.89898681640625
+          ],
+          "header": [
+            0,
+            0,
+            1425,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 3898,
+          "window": [
+            1440,
+            900
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "projects": [
+            0,
+            708,
+            1425,
+            836
+          ],
+          "inner": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "aperture": [
+            580.59375,
+            192.53125,
+            773.578125,
+            486
+          ],
+          "face": null,
+          "source": [
+            915.7388305664062,
+            532.3943481445312,
+            144.95989990234375,
+            77.89898681640625
+          ],
+          "header": [
+            0,
+            0,
+            1425,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 3994,
+          "window": [
+            1440,
+            900
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "projects": [
+            0,
+            612,
+            1425,
+            836
+          ],
+          "inner": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "aperture": [
+            580.59375,
+            192.53125,
+            773.578125,
+            486
+          ],
+          "face": [
+            896.5479736328125,
+            512.9332885742188,
+            180.955322265625,
+            101.2674560546875
+          ],
+          "source": [
+            915.7388305664062,
+            532.3943481445312,
+            144.95989990234375,
+            77.89898681640625
+          ],
+          "header": [
+            0,
+            0,
+            1425,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 4090,
+          "window": [
+            1440,
+            900
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "projects": [
+            0,
+            516,
+            1425,
+            836
+          ],
+          "inner": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "aperture": [
+            580.59375,
+            192.53125,
+            773.578125,
+            486
+          ],
+          "face": [
+            833.8494262695312,
+            449.35211181640625,
+            298.55657958984375,
+            177.614501953125
+          ],
+          "source": [
+            915.7388305664062,
+            532.3943481445312,
+            144.95989990234375,
+            77.89898681640625
+          ],
+          "header": [
+            0,
+            0,
+            1425,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 4186,
+          "window": [
+            1440,
+            900
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "projects": [
+            0,
+            420,
+            1425,
+            836
+          ],
+          "inner": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "aperture": [
+            580.59375,
+            192.53125,
+            773.578125,
+            486
+          ],
+          "face": [
+            748.8139038085938,
+            363.1195068359375,
+            458.05426025390625,
+            281.16094970703125
+          ],
+          "source": [
+            915.7388305664062,
+            532.3943481445312,
+            144.95989990234375,
+            77.89898681640625
+          ],
+          "header": [
+            0,
+            0,
+            1425,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 4282,
+          "window": [
+            1440,
+            900
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "projects": [
+            0,
+            324,
+            1425,
+            836
+          ],
+          "inner": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "aperture": [
+            580.59375,
+            192.53125,
+            773.578125,
+            486
+          ],
+          "face": [
+            663.61669921875,
+            276.7229309082031,
+            617.8553466796875,
+            384.9042663574219
+          ],
+          "source": [
+            915.7388305664062,
+            532.3943481445312,
+            144.95989990234375,
+            77.89898681640625
+          ],
+          "header": [
+            0,
+            0,
+            1425,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 4378,
+          "window": [
+            1440,
+            900
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "projects": [
+            0,
+            228,
+            1425,
+            836
+          ],
+          "inner": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "aperture": [
+            580.59375,
+            192.53125,
+            773.578125,
+            486
+          ],
+          "face": [
+            600.4330444335938,
+            212.6498260498047,
+            736.3663940429688,
+            461.84197998046875
+          ],
+          "source": [
+            915.7388305664062,
+            532.3943481445312,
+            144.95989990234375,
+            77.89898681640625
+          ],
+          "header": [
+            0,
+            0,
+            1425,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 4474,
+          "window": [
+            1440,
+            900
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "projects": [
+            0,
+            132,
+            1425,
+            836
+          ],
+          "inner": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "aperture": [
+            580.59375,
+            192.53125,
+            773.578125,
+            486
+          ],
+          "face": [
+            580.59375,
+            192.53125,
+            773.578125,
+            486
+          ],
+          "source": [
+            915.7388305664062,
+            532.3943481445312,
+            144.95989990234375,
+            77.89898681640625
+          ],
+          "header": [
+            0,
+            0,
+            1425,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 4542,
+          "window": [
+            1440,
+            900
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": false,
+          "services": [
+            0,
+            -772,
+            1425,
+            836
+          ],
+          "projects": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "inner": [
+            0,
+            64,
+            1425,
+            836
+          ],
+          "aperture": [
+            580.59375,
+            192.53125,
+            773.578125,
+            486
+          ],
+          "face": null,
+          "source": [
+            915.7388305664062,
+            -303.60565185546875,
+            144.95989990234375,
+            77.89901733398438
+          ],
+          "header": [
+            0,
+            0,
+            1425,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 720,
+      "start": {
+        "y": 2942,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": false,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          726.5,
+          1425,
+          656
+        ],
+        "inner": [
+          0,
+          726.5,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          807.625,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "studio-booking",
+        "inert": false
+      },
+      "end": 3605,
+      "samples": [
+        {
+          "y": 2942,
+          "window": [
+            1440,
+            720
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": false,
+          "services": [
+            0,
+            64,
+            1425,
+            662.5
+          ],
+          "projects": [
+            0,
+            726.5,
+            1425,
+            656
+          ],
+          "inner": [
+            0,
+            726.5,
+            1425,
+            656
+          ],
+          "aperture": [
+            572.59375,
+            807.625,
+            789.578125,
+            422
+          ],
+          "face": null,
+          "source": [
+            917.698974609375,
+            443.971435546875,
+            140.122314453125,
+            75.2994384765625
+          ],
+          "header": [
+            0,
+            0,
+            1425,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        },
+        {
+          "y": 3038,
+          "window": [
+            1440,
+            720
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1425,
+            662.5
+          ],
+          "projects": [
+            0,
+            630.5,
+            1425,
+            656
+          ],
+          "inner": [
+            0,
+            64,
+            1425,
+            656
+          ],
+          "aperture": [
+            572.59375,
+            145.125,
+            789.578125,
+            422
+          ],
+          "face": null,
+          "source": [
+            917.698974609375,
+            443.971435546875,
+            140.122314453125,
+            75.2994384765625
+          ],
+          "header": [
+            0,
+            0,
+            1425,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 3134,
+          "window": [
+            1440,
+            720
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1425,
+            662.5
+          ],
+          "projects": [
+            0,
+            534.5,
+            1425,
+            656
+          ],
+          "inner": [
+            0,
+            64,
+            1425,
+            656
+          ],
+          "aperture": [
+            572.59375,
+            145.125,
+            789.578125,
+            422
+          ],
+          "face": [
+            914.013671875,
+            440.7801208496094,
+            147.0577392578125,
+            79.00180053710938
+          ],
+          "source": [
+            917.698974609375,
+            443.971435546875,
+            140.122314453125,
+            75.2994384765625
+          ],
+          "header": [
+            0,
+            0,
+            1425,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 3230,
+          "window": [
+            1440,
+            720
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1425,
+            662.5
+          ],
+          "projects": [
+            0,
+            438.5,
+            1425,
+            656
+          ],
+          "inner": [
+            0,
+            64,
+            1425,
+            656
+          ],
+          "aperture": [
+            572.59375,
+            145.125,
+            789.578125,
+            422
+          ],
+          "face": [
+            850.1412353515625,
+            385.4693298339844,
+            267.2596435546875,
+            143.16946411132812
+          ],
+          "source": [
+            917.698974609375,
+            443.971435546875,
+            140.122314453125,
+            75.2994384765625
+          ],
+          "header": [
+            0,
+            0,
+            1425,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 3326,
+          "window": [
+            1440,
+            720
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1425,
+            662.5
+          ],
+          "projects": [
+            0,
+            342.5,
+            1425,
+            656
+          ],
+          "inner": [
+            0,
+            64,
+            1425,
+            656
+          ],
+          "aperture": [
+            572.59375,
+            145.125,
+            789.578125,
+            422
+          ],
+          "face": [
+            741.813232421875,
+            291.661865234375,
+            471.1229248046875,
+            251.99822998046875
+          ],
+          "source": [
+            917.698974609375,
+            443.971435546875,
+            140.122314453125,
+            75.2994384765625
+          ],
+          "header": [
+            0,
+            0,
+            1425,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 3422,
+          "window": [
+            1440,
+            720
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1425,
+            662.5
+          ],
+          "projects": [
+            0,
+            246.5,
+            1425,
+            656
+          ],
+          "inner": [
+            0,
+            64,
+            1425,
+            656
+          ],
+          "aperture": [
+            572.59375,
+            145.125,
+            789.578125,
+            422
+          ],
+          "face": [
+            634.8084716796875,
+            199.0002899169922,
+            672.495849609375,
+            359.4976806640625
+          ],
+          "source": [
+            917.698974609375,
+            443.971435546875,
+            140.122314453125,
+            75.2994384765625
+          ],
+          "header": [
+            0,
+            0,
+            1425,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 3518,
+          "window": [
+            1440,
+            720
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1425,
+            662.5
+          ],
+          "projects": [
+            0,
+            150.5,
+            1425,
+            656
+          ],
+          "inner": [
+            0,
+            64,
+            1425,
+            656
+          ],
+          "aperture": [
+            572.59375,
+            145.125,
+            789.578125,
+            422
+          ],
+          "face": [
+            574.9059448242188,
+            147.12725830078125,
+            785.2267456054688,
+            419.6771240234375
+          ],
+          "source": [
+            917.698974609375,
+            443.971435546875,
+            140.122314453125,
+            75.2994384765625
+          ],
+          "header": [
+            0,
+            0,
+            1425,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 3605,
+          "window": [
+            1440,
+            720
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": false,
+          "services": [
+            0,
+            -599,
+            1425,
+            662.5
+          ],
+          "projects": [
+            0,
+            63.5,
+            1425,
+            656
+          ],
+          "inner": [
+            0,
+            63.5,
+            1425,
+            656
+          ],
+          "aperture": [
+            572.59375,
+            144.625,
+            789.578125,
+            422
+          ],
+          "face": null,
+          "source": [
+            917.698974609375,
+            -219.028564453125,
+            140.122314453125,
+            75.29940795898438
+          ],
+          "header": [
+            0,
+            0,
+            1425,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "height": 650,
+      "start": {
+        "y": 2645,
+        "window": [
+          1366,
+          650
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": false,
+        "services": [
+          0,
+          64,
+          1351,
+          586
+        ],
+        "projects": [
+          0,
+          650,
+          1351,
+          586
+        ],
+        "inner": [
+          0,
+          650,
+          1351,
+          586
+        ],
+        "aperture": [
+          543.453125,
+          706.125,
+          747.375,
+          400
+        ],
+        "face": null,
+        "source": [
+          909.7054443359375,
+          397.1580810546875,
+          124.26318359375,
+          66.77691650390625
+        ],
+        "header": [
+          0,
+          0,
+          1351,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "studio-booking",
+        "inert": false
+      },
+      "end": 3231,
+      "samples": [
+        {
+          "y": 2645,
+          "window": [
+            1366,
+            650
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": false,
+          "services": [
+            0,
+            64,
+            1351,
+            586
+          ],
+          "projects": [
+            0,
+            650,
+            1351,
+            586
+          ],
+          "inner": [
+            0,
+            650,
+            1351,
+            586
+          ],
+          "aperture": [
+            543.453125,
+            706.125,
+            747.375,
+            400
+          ],
+          "face": null,
+          "source": [
+            909.7054443359375,
+            397.1580810546875,
+            124.26318359375,
+            66.77691650390625
+          ],
+          "header": [
+            0,
+            0,
+            1351,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        },
+        {
+          "y": 2741,
+          "window": [
+            1366,
+            650
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1351,
+            586
+          ],
+          "projects": [
+            0,
+            554,
+            1351,
+            586
+          ],
+          "inner": [
+            0,
+            64,
+            1351,
+            586
+          ],
+          "aperture": [
+            543.453125,
+            120.125,
+            747.375,
+            400
+          ],
+          "face": null,
+          "source": [
+            909.7054443359375,
+            397.1580810546875,
+            124.26318359375,
+            66.77691650390625
+          ],
+          "header": [
+            0,
+            0,
+            1351,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 2837,
+          "window": [
+            1366,
+            650
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1351,
+            586
+          ],
+          "projects": [
+            0,
+            458,
+            1351,
+            586
+          ],
+          "inner": [
+            0,
+            64,
+            1351,
+            586
+          ],
+          "aperture": [
+            543.453125,
+            120.125,
+            747.375,
+            400
+          ],
+          "face": [
+            895.275634765625,
+            386.2433166503906,
+            148.8128662109375,
+            79.90545654296875
+          ],
+          "source": [
+            909.7054443359375,
+            397.1580810546875,
+            124.26318359375,
+            66.77691650390625
+          ],
+          "header": [
+            0,
+            0,
+            1351,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 2933,
+          "window": [
+            1366,
+            650
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1351,
+            586
+          ],
+          "projects": [
+            0,
+            362,
+            1351,
+            586
+          ],
+          "inner": [
+            0,
+            64,
+            1351,
+            586
+          ],
+          "aperture": [
+            543.453125,
+            120.125,
+            747.375,
+            400
+          ],
+          "face": [
+            795.6260375976562,
+            310.86846923828125,
+            318.34857177734375,
+            170.56845092773438
+          ],
+          "source": [
+            909.7054443359375,
+            397.1580810546875,
+            124.26318359375,
+            66.77691650390625
+          ],
+          "header": [
+            0,
+            0,
+            1351,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 3029,
+          "window": [
+            1366,
+            650
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1351,
+            586
+          ],
+          "projects": [
+            0,
+            266,
+            1351,
+            586
+          ],
+          "inner": [
+            0,
+            64,
+            1351,
+            586
+          ],
+          "aperture": [
+            543.453125,
+            120.125,
+            747.375,
+            400
+          ],
+          "face": [
+            660.098876953125,
+            208.3557586669922,
+            548.9234619140625,
+            293.87359619140625
+          ],
+          "source": [
+            909.7054443359375,
+            397.1580810546875,
+            124.26318359375,
+            66.77691650390625
+          ],
+          "header": [
+            0,
+            0,
+            1351,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 3125,
+          "window": [
+            1366,
+            650
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1351,
+            586
+          ],
+          "projects": [
+            0,
+            170,
+            1351,
+            586
+          ],
+          "inner": [
+            0,
+            64,
+            1351,
+            586
+          ],
+          "aperture": [
+            543.453125,
+            120.125,
+            747.375,
+            400
+          ],
+          "face": [
+            559.0567016601562,
+            131.9275360107422,
+            720.8283081054688,
+            385.80352783203125
+          ],
+          "source": [
+            909.7054443359375,
+            397.1580810546875,
+            124.26318359375,
+            66.77691650390625
+          ],
+          "header": [
+            0,
+            0,
+            1351,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 3221,
+          "window": [
+            1366,
+            650
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1351,
+            586
+          ],
+          "projects": [
+            0,
+            74,
+            1351,
+            586
+          ],
+          "inner": [
+            0,
+            64,
+            1351,
+            586
+          ],
+          "aperture": [
+            543.453125,
+            120.125,
+            747.375,
+            400
+          ],
+          "face": [
+            543.453125,
+            120.125,
+            747.375,
+            400
+          ],
+          "source": [
+            909.7054443359375,
+            397.1580810546875,
+            124.26318359375,
+            66.77691650390625
+          ],
+          "header": [
+            0,
+            0,
+            1351,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 3231,
+          "window": [
+            1366,
+            650
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": false,
+          "services": [
+            0,
+            -522,
+            1351,
+            586
+          ],
+          "projects": [
+            0,
+            64,
+            1351,
+            586
+          ],
+          "inner": [
+            0,
+            64,
+            1351,
+            586
+          ],
+          "aperture": [
+            543.453125,
+            120.125,
+            747.375,
+            400
+          ],
+          "face": null,
+          "source": [
+            909.7054443359375,
+            -188.8419189453125,
+            124.26318359375,
+            66.77691650390625
+          ],
+          "header": [
+            0,
+            0,
+            1351,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "height": 590,
+      "start": {
+        "y": 2424,
+        "window": [
+          1366,
+          590
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": false,
+        "pinned": false,
+        "services": [
+          0,
+          64.03125,
+          1351,
+          526.265625
+        ],
+        "projects": [
+          0,
+          590.296875,
+          1351,
+          580.796875
+        ],
+        "inner": [
+          0,
+          590.296875,
+          1351,
+          580.796875
+        ],
+        "aperture": [
+          543.453125,
+          643.828125,
+          747.375,
+          400
+        ],
+        "face": null,
+        "source": [
+          915.3001708984375,
+          361.1225891113281,
+          110.5107421875,
+          59.3865966796875
+        ],
+        "header": [
+          0,
+          0,
+          1351,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "studio-booking",
+        "inert": false
+      },
+      "end": 2950,
+      "samples": [
+        {
+          "y": 2424,
+          "window": [
+            1366,
+            590
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": false,
+          "pinned": false,
+          "services": [
+            0,
+            64.03125,
+            1351,
+            526.265625
+          ],
+          "projects": [
+            0,
+            590.296875,
+            1351,
+            580.796875
+          ],
+          "inner": [
+            0,
+            590.296875,
+            1351,
+            580.796875
+          ],
+          "aperture": [
+            543.453125,
+            643.828125,
+            747.375,
+            400
+          ],
+          "face": null,
+          "source": [
+            915.3001708984375,
+            361.1225891113281,
+            110.5107421875,
+            59.3865966796875
+          ],
+          "header": [
+            0,
+            0,
+            1351,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        },
+        {
+          "y": 2520,
+          "window": [
+            1366,
+            590
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": false,
+          "pinned": false,
+          "services": [
+            0,
+            -31.96875,
+            1351,
+            526.265625
+          ],
+          "projects": [
+            0,
+            494.296875,
+            1351,
+            580.796875
+          ],
+          "inner": [
+            0,
+            494.296875,
+            1351,
+            580.796875
+          ],
+          "aperture": [
+            543.453125,
+            547.828125,
+            747.375,
+            400
+          ],
+          "face": null,
+          "source": [
+            915.3001708984375,
+            265.1225891113281,
+            110.5107421875,
+            59.3865966796875
+          ],
+          "header": [
+            0,
+            0,
+            1351,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        },
+        {
+          "y": 2616,
+          "window": [
+            1366,
+            590
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": false,
+          "pinned": false,
+          "services": [
+            0,
+            -127.96875,
+            1351,
+            526.265625
+          ],
+          "projects": [
+            0,
+            398.296875,
+            1351,
+            580.796875
+          ],
+          "inner": [
+            0,
+            398.296875,
+            1351,
+            580.796875
+          ],
+          "aperture": [
+            543.453125,
+            451.828125,
+            747.375,
+            400
+          ],
+          "face": null,
+          "source": [
+            915.3001708984375,
+            169.12258911132812,
+            110.5107421875,
+            59.3865966796875
+          ],
+          "header": [
+            0,
+            0,
+            1351,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        },
+        {
+          "y": 2712,
+          "window": [
+            1366,
+            590
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": false,
+          "pinned": false,
+          "services": [
+            0,
+            -223.96875,
+            1351,
+            526.265625
+          ],
+          "projects": [
+            0,
+            302.296875,
+            1351,
+            580.796875
+          ],
+          "inner": [
+            0,
+            302.296875,
+            1351,
+            580.796875
+          ],
+          "aperture": [
+            543.453125,
+            355.828125,
+            747.375,
+            400
+          ],
+          "face": null,
+          "source": [
+            915.3001708984375,
+            73.12258911132812,
+            110.5107421875,
+            59.3865966796875
+          ],
+          "header": [
+            0,
+            0,
+            1351,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        },
+        {
+          "y": 2808,
+          "window": [
+            1366,
+            590
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": false,
+          "pinned": false,
+          "services": [
+            0,
+            -319.96875,
+            1351,
+            526.265625
+          ],
+          "projects": [
+            0,
+            206.296875,
+            1351,
+            580.796875
+          ],
+          "inner": [
+            0,
+            206.296875,
+            1351,
+            580.796875
+          ],
+          "aperture": [
+            543.453125,
+            259.828125,
+            747.375,
+            400
+          ],
+          "face": null,
+          "source": [
+            915.3001708984375,
+            -22.877410888671875,
+            110.5107421875,
+            59.3865966796875
+          ],
+          "header": [
+            0,
+            0,
+            1351,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        },
+        {
+          "y": 2904,
+          "window": [
+            1366,
+            590
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": false,
+          "pinned": false,
+          "services": [
+            0,
+            -415.96875,
+            1351,
+            526.265625
+          ],
+          "projects": [
+            0,
+            110.296875,
+            1351,
+            580.796875
+          ],
+          "inner": [
+            0,
+            110.296875,
+            1351,
+            580.796875
+          ],
+          "aperture": [
+            543.453125,
+            163.828125,
+            747.375,
+            400
+          ],
+          "face": null,
+          "source": [
+            915.3001708984375,
+            -118.87741088867188,
+            110.5107421875,
+            59.3865966796875
+          ],
+          "header": [
+            0,
+            0,
+            1351,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        },
+        {
+          "y": 2950,
+          "window": [
+            1366,
+            590
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": false,
+          "pinned": false,
+          "services": [
+            0,
+            -461.96875,
+            1351,
+            526.265625
+          ],
+          "projects": [
+            0,
+            64.296875,
+            1351,
+            580.796875
+          ],
+          "inner": [
+            0,
+            64.296875,
+            1351,
+            580.796875
+          ],
+          "aperture": [
+            543.453125,
+            117.828125,
+            747.375,
+            400
+          ],
+          "face": null,
+          "source": [
+            915.3001708984375,
+            -164.87741088867188,
+            110.5107421875,
+            59.3865966796875
+          ],
+          "header": [
+            0,
+            0,
+            1351,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 600,
+      "start": {
+        "y": 2470,
+        "window": [
+          1280,
+          600
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": false,
+        "pinned": false,
+        "services": [
+          0,
+          63.765625,
+          1265,
+          536.203125
+        ],
+        "projects": [
+          0,
+          599.96875,
+          1265,
+          580.796875
+        ],
+        "inner": [
+          0,
+          599.96875,
+          1265,
+          580.796875
+        ],
+        "aperture": [
+          509.609375,
+          653.5,
+          698.3125,
+          400
+        ],
+        "face": null,
+        "source": [
+          853.083984375,
+          366.986328125,
+          113.15460205078125,
+          60.807373046875
+        ],
+        "header": [
+          0,
+          0,
+          1265,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "studio-booking",
+        "inert": false
+      },
+      "end": 3006,
+      "samples": [
+        {
+          "y": 2470,
+          "window": [
+            1280,
+            600
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": false,
+          "pinned": false,
+          "services": [
+            0,
+            63.765625,
+            1265,
+            536.203125
+          ],
+          "projects": [
+            0,
+            599.96875,
+            1265,
+            580.796875
+          ],
+          "inner": [
+            0,
+            599.96875,
+            1265,
+            580.796875
+          ],
+          "aperture": [
+            509.609375,
+            653.5,
+            698.3125,
+            400
+          ],
+          "face": null,
+          "source": [
+            853.083984375,
+            366.986328125,
+            113.15460205078125,
+            60.807373046875
+          ],
+          "header": [
+            0,
+            0,
+            1265,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        },
+        {
+          "y": 2566,
+          "window": [
+            1280,
+            600
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": false,
+          "pinned": false,
+          "services": [
+            0,
+            -32.234375,
+            1265,
+            536.203125
+          ],
+          "projects": [
+            0,
+            503.96875,
+            1265,
+            580.796875
+          ],
+          "inner": [
+            0,
+            503.96875,
+            1265,
+            580.796875
+          ],
+          "aperture": [
+            509.609375,
+            557.5,
+            698.3125,
+            400
+          ],
+          "face": null,
+          "source": [
+            853.083984375,
+            270.986328125,
+            113.15460205078125,
+            60.807373046875
+          ],
+          "header": [
+            0,
+            0,
+            1265,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        },
+        {
+          "y": 2662,
+          "window": [
+            1280,
+            600
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": false,
+          "pinned": false,
+          "services": [
+            0,
+            -128.234375,
+            1265,
+            536.203125
+          ],
+          "projects": [
+            0,
+            407.96875,
+            1265,
+            580.796875
+          ],
+          "inner": [
+            0,
+            407.96875,
+            1265,
+            580.796875
+          ],
+          "aperture": [
+            509.609375,
+            461.5,
+            698.3125,
+            400
+          ],
+          "face": null,
+          "source": [
+            853.083984375,
+            174.986328125,
+            113.15460205078125,
+            60.807373046875
+          ],
+          "header": [
+            0,
+            0,
+            1265,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        },
+        {
+          "y": 2758,
+          "window": [
+            1280,
+            600
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": false,
+          "pinned": false,
+          "services": [
+            0,
+            -224.234375,
+            1265,
+            536.203125
+          ],
+          "projects": [
+            0,
+            311.96875,
+            1265,
+            580.796875
+          ],
+          "inner": [
+            0,
+            311.96875,
+            1265,
+            580.796875
+          ],
+          "aperture": [
+            509.609375,
+            365.5,
+            698.3125,
+            400
+          ],
+          "face": null,
+          "source": [
+            853.083984375,
+            78.986328125,
+            113.15460205078125,
+            60.807373046875
+          ],
+          "header": [
+            0,
+            0,
+            1265,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        },
+        {
+          "y": 2854,
+          "window": [
+            1280,
+            600
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": false,
+          "pinned": false,
+          "services": [
+            0,
+            -320.234375,
+            1265,
+            536.203125
+          ],
+          "projects": [
+            0,
+            215.96875,
+            1265,
+            580.796875
+          ],
+          "inner": [
+            0,
+            215.96875,
+            1265,
+            580.796875
+          ],
+          "aperture": [
+            509.609375,
+            269.5,
+            698.3125,
+            400
+          ],
+          "face": null,
+          "source": [
+            853.083984375,
+            -17.013671875,
+            113.15460205078125,
+            60.807373046875
+          ],
+          "header": [
+            0,
+            0,
+            1265,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        },
+        {
+          "y": 2950,
+          "window": [
+            1280,
+            600
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": false,
+          "pinned": false,
+          "services": [
+            0,
+            -416.234375,
+            1265,
+            536.203125
+          ],
+          "projects": [
+            0,
+            119.96875,
+            1265,
+            580.796875
+          ],
+          "inner": [
+            0,
+            119.96875,
+            1265,
+            580.796875
+          ],
+          "aperture": [
+            509.609375,
+            173.5,
+            698.3125,
+            400
+          ],
+          "face": null,
+          "source": [
+            853.083984375,
+            -113.013671875,
+            113.15460205078125,
+            60.807373046875
+          ],
+          "header": [
+            0,
+            0,
+            1265,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        },
+        {
+          "y": 3006,
+          "window": [
+            1280,
+            600
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": false,
+          "pinned": false,
+          "services": [
+            0,
+            -472.234375,
+            1265,
+            536.203125
+          ],
+          "projects": [
+            0,
+            63.96875,
+            1265,
+            580.796875
+          ],
+          "inner": [
+            0,
+            63.96875,
+            1265,
+            580.796875
+          ],
+          "aperture": [
+            509.609375,
+            117.5,
+            698.3125,
+            400
+          ],
+          "face": null,
+          "source": [
+            853.083984375,
+            -169.013671875,
+            113.15460205078125,
+            60.807373046875
+          ],
+          "header": [
+            0,
+            0,
+            1265,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 700,
+      "start": {
+        "y": 2879,
+        "window": [
+          1024,
+          700
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": false,
+        "services": [
+          0,
+          64.203125,
+          1009,
+          636
+        ],
+        "projects": [
+          0,
+          700.203125,
+          1009,
+          655.3125
+        ],
+        "inner": [
+          0,
+          700.203125,
+          1009,
+          655.3125
+        ],
+        "aperture": [
+          408.796875,
+          779.375,
+          552.34375,
+          422
+        ],
+        "face": null,
+        "source": [
+          679.3916625976562,
+          408.1259765625,
+          92.77178955078125,
+          49.853973388671875
+        ],
+        "header": [
+          0,
+          0,
+          1009,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "studio-booking",
+        "inert": false
+      },
+      "end": 3515,
+      "samples": [
+        {
+          "y": 2879,
+          "window": [
+            1024,
+            700
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": false,
+          "services": [
+            0,
+            64.203125,
+            1009,
+            636
+          ],
+          "projects": [
+            0,
+            700.203125,
+            1009,
+            655.3125
+          ],
+          "inner": [
+            0,
+            700.203125,
+            1009,
+            655.3125
+          ],
+          "aperture": [
+            408.796875,
+            779.375,
+            552.34375,
+            422
+          ],
+          "face": null,
+          "source": [
+            679.3916625976562,
+            408.1259765625,
+            92.77178955078125,
+            49.853973388671875
+          ],
+          "header": [
+            0,
+            0,
+            1009,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        },
+        {
+          "y": 2975,
+          "window": [
+            1024,
+            700
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1009,
+            636
+          ],
+          "projects": [
+            0,
+            604.203125,
+            1009,
+            655.3125
+          ],
+          "inner": [
+            0,
+            64,
+            1009,
+            655.3125
+          ],
+          "aperture": [
+            408.796875,
+            143.171875,
+            552.34375,
+            422
+          ],
+          "face": null,
+          "source": [
+            679.3916625976562,
+            407.9228515625,
+            92.77178955078125,
+            49.853973388671875
+          ],
+          "header": [
+            0,
+            0,
+            1009,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 3071,
+          "window": [
+            1024,
+            700
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1009,
+            636
+          ],
+          "projects": [
+            0,
+            508.203125,
+            1009,
+            655.3125
+          ],
+          "inner": [
+            0,
+            64,
+            1009,
+            655.3125
+          ],
+          "aperture": [
+            408.796875,
+            143.171875,
+            552.34375,
+            422
+          ],
+          "face": [
+            674.494140625,
+            403.13104248046875,
+            101.08966064453125,
+            56.58953857421875
+          ],
+          "source": [
+            679.3916625976562,
+            407.9228515625,
+            92.77178955078125,
+            49.853973388671875
+          ],
+          "header": [
+            0,
+            0,
+            1009,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 3167,
+          "window": [
+            1024,
+            700
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1009,
+            636
+          ],
+          "projects": [
+            0,
+            412.203125,
+            1009,
+            655.3125
+          ],
+          "inner": [
+            0,
+            64,
+            1009,
+            655.3125
+          ],
+          "aperture": [
+            408.796875,
+            143.171875,
+            552.34375,
+            422
+          ],
+          "face": [
+            616.789794921875,
+            346.67291259765625,
+            199.0933837890625,
+            135.94967651367188
+          ],
+          "source": [
+            679.3916625976562,
+            407.9228515625,
+            92.77178955078125,
+            49.853973388671875
+          ],
+          "header": [
+            0,
+            0,
+            1009,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 3263,
+          "window": [
+            1024,
+            700
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1009,
+            636
+          ],
+          "projects": [
+            0,
+            316.203125,
+            1009,
+            655.3125
+          ],
+          "inner": [
+            0,
+            64,
+            1009,
+            655.3125
+          ],
+          "aperture": [
+            408.796875,
+            143.171875,
+            552.34375,
+            422
+          ],
+          "face": [
+            526.173583984375,
+            258.013671875,
+            352.99383544921875,
+            260.5731201171875
+          ],
+          "source": [
+            679.3916625976562,
+            407.9228515625,
+            92.77178955078125,
+            49.853973388671875
+          ],
+          "header": [
+            0,
+            0,
+            1009,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 3359,
+          "window": [
+            1024,
+            700
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1009,
+            636
+          ],
+          "projects": [
+            0,
+            220.203125,
+            1009,
+            655.3125
+          ],
+          "inner": [
+            0,
+            64,
+            1009,
+            655.3125
+          ],
+          "aperture": [
+            408.796875,
+            143.171875,
+            552.34375,
+            422
+          ],
+          "face": [
+            443.30877685546875,
+            176.93846130371094,
+            493.7294921875,
+            374.5361328125
+          ],
+          "source": [
+            679.3916625976562,
+            407.9228515625,
+            92.77178955078125,
+            49.853973388671875
+          ],
+          "header": [
+            0,
+            0,
+            1009,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 3455,
+          "window": [
+            1024,
+            700
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": true,
+          "services": [
+            0,
+            64,
+            1009,
+            636
+          ],
+          "projects": [
+            0,
+            124.203125,
+            1009,
+            655.3125
+          ],
+          "inner": [
+            0,
+            64,
+            1009,
+            655.3125
+          ],
+          "aperture": [
+            408.796875,
+            143.171875,
+            552.34375,
+            422
+          ],
+          "face": [
+            408.796875,
+            143.171875,
+            552.34375,
+            422
+          ],
+          "source": [
+            679.3916625976562,
+            407.9228515625,
+            92.77178955078125,
+            49.853973388671875
+          ],
+          "header": [
+            0,
+            0,
+            1009,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": true
+        },
+        {
+          "y": 3515,
+          "window": [
+            1024,
+            700
+          ],
+          "fine": true,
+          "anyFine": true,
+          "reduced": false,
+          "eligible": true,
+          "pinned": false,
+          "services": [
+            0,
+            -571.796875,
+            1009,
+            636
+          ],
+          "projects": [
+            0,
+            64.203125,
+            1009,
+            655.3125
+          ],
+          "inner": [
+            0,
+            64.203125,
+            1009,
+            655.3125
+          ],
+          "aperture": [
+            408.796875,
+            143.375,
+            552.34375,
+            422
+          ],
+          "face": null,
+          "source": [
+            679.3916625976562,
+            -227.87403869628906,
+            92.77178955078125,
+            49.85398864746094
+          ],
+          "header": [
+            0,
+            0,
+            1009,
+            64
+          ],
+          "overflow": false,
+          "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+          "project": "studio-booking",
+          "inert": false
+        }
+      ]
+    }
+  ],
+  "fallbacks": [
+    {
+      "y": 3427,
+      "window": [
+        390,
+        844
+      ],
+      "fine": false,
+      "anyFine": false,
+      "reduced": false,
+      "eligible": false,
+      "pinned": false,
+      "services": [
+        0,
+        59.5625,
+        390,
+        999.796875
+      ],
+      "projects": [
+        0,
+        1059.359375,
+        390,
+        1614.15625
+      ],
+      "inner": [
+        0,
+        1059.359375,
+        390,
+        1614.15625
+      ],
+      "aperture": [
+        25,
+        1607.53125,
+        340,
+        775
+      ],
+      "face": null,
+      "source": [
+        169.100341796875,
+        826.1137084960938,
+        63.66416931152344,
+        34.2120361328125
+      ],
+      "header": [
+        0,
+        0,
+        390,
+        60
+      ],
+      "overflow": false,
+      "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+      "project": "studio-booking",
+      "inert": false
+    },
+    {
+      "y": 2508,
+      "window": [
+        1440,
+        900
+      ],
+      "fine": true,
+      "anyFine": true,
+      "reduced": true,
+      "eligible": false,
+      "pinned": false,
+      "services": [
+        0,
+        64,
+        1425,
+        836
+      ],
+      "projects": [
+        0,
+        900,
+        1425,
+        836
+      ],
+      "inner": [
+        0,
+        900,
+        1425,
+        836
+      ],
+      "aperture": [
+        580.59375,
+        1028.53125,
+        773.578125,
+        486
+      ],
+      "face": null,
+      "source": [
+        915.7388305664062,
+        532.3943481445312,
+        144.95989990234375,
+        77.89898681640625
+      ],
+      "header": [
+        0,
+        0,
+        1425,
+        64
+      ],
+      "overflow": false,
+      "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+      "project": "studio-booking",
+      "inert": false
+    }
+  ],
+  "journey": {
+    "forward": [
+      {
+        "y": 2942,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": false,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          726.5,
+          1425,
+          656
+        ],
+        "inner": [
+          0,
+          726.5,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          807.625,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "studio-booking",
+        "inert": false
+      },
+      {
+        "y": 3006,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          662.5,
+          1425,
+          656
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "studio-booking",
+        "inert": true
+      },
+      {
+        "y": 3070,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          598.5,
+          1425,
+          656
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "studio-booking",
+        "inert": true
+      },
+      {
+        "y": 3134,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          534.5,
+          1425,
+          656
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          914.013671875,
+          440.7801208496094,
+          147.0577392578125,
+          79.00180053710938
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "studio-booking",
+        "inert": true
+      },
+      {
+        "y": 3198,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          470.5,
+          1425,
+          656
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          878.6322631835938,
+          410.1413269042969,
+          213.64227294921875,
+          114.54672241210938
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "studio-booking",
+        "inert": true
+      },
+      {
+        "y": 3262,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          406.5,
+          1425,
+          656
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          816.7107543945312,
+          356.5199279785156,
+          330.17279052734375,
+          176.75448608398438
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "studio-booking",
+        "inert": true
+      },
+      {
+        "y": 3326,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          342.5,
+          1425,
+          656
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          741.813232421875,
+          291.661865234375,
+          471.1229248046875,
+          251.99822998046875
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "studio-booking",
+        "inert": true
+      },
+      {
+        "y": 3390,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          278.5,
+          1425,
+          656
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          667.5037841796875,
+          227.31307983398438,
+          610.96630859375,
+          326.6511535644531
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "studio-booking",
+        "inert": true
+      },
+      {
+        "y": 3454,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          214.5,
+          1425,
+          656
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          607.3466796875,
+          175.2195587158203,
+          724.1763916015625,
+          387.08642578125
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "studio-booking",
+        "inert": true
+      },
+      {
+        "y": 3518,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          150.5,
+          1425,
+          656
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          574.9059448242188,
+          147.12725830078125,
+          785.2267456054688,
+          419.6771240234375
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "studio-booking",
+        "inert": true
+      },
+      {
+        "y": 3582,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          86.5,
+          1425,
+          656
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "studio-booking",
+        "inert": true
+      },
+      {
+        "y": 3605,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": false,
+        "services": [
+          0,
+          -599,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          63.5,
+          1425,
+          656
+        ],
+        "inner": [
+          0,
+          63.5,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          144.625,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          -219.028564453125,
+          140.122314453125,
+          75.29940795898438
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "studio-booking",
+        "inert": false
+      }
+    ],
+    "reverse": [
+      {
+        "y": 4027,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": false,
+        "services": [
+          0,
+          -1021,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          -358.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          -358.5,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          -277.375,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          -641.028564453125,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": false
+      },
+      {
+        "y": 3963,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": false,
+        "services": [
+          0,
+          -957,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          -294.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          -294.5,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          -213.375,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          -577.028564453125,
+          140.122314453125,
+          75.29940795898438
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": false
+      },
+      {
+        "y": 3899,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": false,
+        "services": [
+          0,
+          -893,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          -230.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          -230.5,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          -149.375,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          -513.028564453125,
+          140.122314453125,
+          75.29940795898438
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": false
+      },
+      {
+        "y": 3835,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": false,
+        "services": [
+          0,
+          -829,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          -166.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          -166.5,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          -85.375,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          -449.028564453125,
+          140.122314453125,
+          75.29940795898438
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": false
+      },
+      {
+        "y": 3771,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": false,
+        "services": [
+          0,
+          -765,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          -102.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          -102.5,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          -21.375,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          -385.028564453125,
+          140.122314453125,
+          75.29940795898438
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": false
+      },
+      {
+        "y": 3707,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": false,
+        "services": [
+          0,
+          -701,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          -38.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          -38.5,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          42.625,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          -321.028564453125,
+          140.122314453125,
+          75.29940795898438
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": false
+      },
+      {
+        "y": 3643,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": false,
+        "services": [
+          0,
+          -637,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          25.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          25.5,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          106.625,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          -257.028564453125,
+          140.122314453125,
+          75.29940795898438
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": false
+      },
+      {
+        "y": 3579,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          89.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3515,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          153.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          575.6101684570312,
+          147.7371063232422,
+          783.9015502929688,
+          418.9696044921875
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3451,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          217.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          609.6531372070312,
+          177.2168426513672,
+          719.8358764648438,
+          384.769287109375
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3387,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          281.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          670.7766723632812,
+          230.147216796875,
+          604.8070678710938,
+          323.36322021484375
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3323,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          345.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          745.4166259765625,
+          294.7822570800781,
+          464.3416748046875,
+          248.37820434570312
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3259,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          409.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          820.0089111328125,
+          359.3760070800781,
+          323.9659423828125,
+          173.44107055664062
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3195,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          473.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          880.9893798828125,
+          412.1824951171875,
+          209.2064208984375,
+          112.1787109375
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3131,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          537.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          914.7938842773438,
+          441.4557800292969,
+          145.58941650390625,
+          78.21792602539062
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3067,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          601.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3003,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          665.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 2942,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": false,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          726.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          726.5,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          807.625,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": false
+      }
+    ],
+    "reentry": [
+      {
+        "y": 2942,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": false,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          726.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          726.5,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          807.625,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": false
+      },
+      {
+        "y": 3006,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          662.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3070,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          598.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3134,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          534.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          914.013671875,
+          440.7801208496094,
+          147.0577392578125,
+          79.00180053710938
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3198,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          470.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          878.6322631835938,
+          410.1413269042969,
+          213.64227294921875,
+          114.54672241210938
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3262,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          406.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          816.7107543945312,
+          356.5199279785156,
+          330.17279052734375,
+          176.75448608398438
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3326,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          342.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          741.813232421875,
+          291.661865234375,
+          471.1229248046875,
+          251.99822998046875
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3390,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          278.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          667.5037841796875,
+          227.31307983398438,
+          610.96630859375,
+          326.6511535644531
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3454,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          214.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          607.3466796875,
+          175.2195587158203,
+          724.1763916015625,
+          387.08642578125
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3518,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          150.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          574.9059448242188,
+          147.12725830078125,
+          785.2267456054688,
+          419.6771240234375
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3582,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": true,
+        "services": [
+          0,
+          64,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          86.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          64,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "face": [
+          572.59375,
+          145.125,
+          789.578125,
+          422
+        ],
+        "source": [
+          917.698974609375,
+          443.971435546875,
+          140.122314453125,
+          75.2994384765625
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": true
+      },
+      {
+        "y": 3605,
+        "window": [
+          1440,
+          720
+        ],
+        "fine": true,
+        "anyFine": true,
+        "reduced": false,
+        "eligible": true,
+        "pinned": false,
+        "services": [
+          0,
+          -599,
+          1425,
+          662.5
+        ],
+        "projects": [
+          0,
+          63.5,
+          1425,
+          1642.171875
+        ],
+        "inner": [
+          0,
+          63.5,
+          1425,
+          656
+        ],
+        "aperture": [
+          572.59375,
+          144.625,
+          789.578125,
+          422
+        ],
+        "face": null,
+        "source": [
+          917.698974609375,
+          -219.028564453125,
+          140.122314453125,
+          75.29940795898438
+        ],
+        "header": [
+          0,
+          0,
+          1425,
+          64
+        ],
+        "overflow": false,
+        "serviceText": "IDEATIONFind the right project idea for your interests, skills and academic goals.DEVELOPMENTBuild practical software solutions using suitable modern technologies.IMPLEMENTATIONTurn your concept into a functional, testable application.UNDERSTANDINGUnderstand your project's code, architecture and technical workflow.DOCUMENTATIONPrepare clear, structured project reports and technical documentation.PRESENTATIONPresent your project confidently with a strong technical understanding.",
+        "project": "field-notes",
+        "inert": false
+      }
+    ],
+    "servicePreserved": true,
+    "conflict": true,
+    "retained": true
+  },
+  "errors": []
+}

@@ -1,0 +1,581 @@
+{
+  "environment": {
+    "os": "10.0.26300",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "engine": "chrome"
+  },
+  "matrix": [],
+  "checks": [],
+  "errors": [],
+  "performance": [],
+  "stability": [],
+  "commitsDuringSweep": 10,
+  "loads": [
+    {
+      "cold": true,
+      "time": {
+        "lcp": 568,
+        "cls": 0.0004998049998290072
+      },
+      "DOMContentLoaded": 237.19999980926514,
+      "load": 239.79999995231628,
+      "commits": 4,
+      "fonts": [
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "loaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "loaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "loaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "loaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "loaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "cold": false,
+      "time": {
+        "lcp": 188,
+        "cls": 0
+      },
+      "DOMContentLoaded": 52.89999985694885,
+      "load": 53,
+      "commits": 4,
+      "fonts": [
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "loaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "loaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "unloaded"
+        },
+        {
+          "family": "Inter",
+          "status": "loaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "loaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "loaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "unloaded"
+        },
+        {
+          "family": "Manrope",
+          "status": "loaded"
+        }
+      ]
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "#home",
+      "links": [
+        [
+          "Home",
+          5.413731824462374
+        ],
+        [
+          "About",
+          18.00733902011451
+        ],
+        [
+          "Services",
+          18.00733902011451
+        ],
+        [
+          "Projects",
+          18.00733902011451
+        ],
+        [
+          "How It Works",
+          18.00733902011451
+        ],
+        [
+          "Contact",
+          18.00733902011451
+        ],
+        [
+          "Start Your Project",
+          5.413731824462374
+        ]
+      ],
+      "headingCount": 1,
+      "unlabeledControls": []
+    },
+    {
+      "id": "#what-we-do",
+      "links": [
+        [
+          "Home",
+          7.893506280519668
+        ],
+        [
+          "About",
+          7.893506280519668
+        ],
+        [
+          "Services",
+          7.893506280519668
+        ],
+        [
+          "Projects",
+          7.893506280519668
+        ],
+        [
+          "How It Works",
+          7.893506280519668
+        ],
+        [
+          "Contact",
+          7.893506280519668
+        ],
+        [
+          "Start Your Project",
+          8.285602999739293
+        ]
+      ],
+      "headingCount": 1,
+      "unlabeledControls": []
+    },
+    {
+      "id": "#about",
+      "links": [
+        [
+          "Home",
+          12.475299764660427
+        ],
+        [
+          "About",
+          7.893506280519668
+        ],
+        [
+          "Services",
+          12.475299764660427
+        ],
+        [
+          "Projects",
+          12.475299764660427
+        ],
+        [
+          "How It Works",
+          12.475299764660427
+        ],
+        [
+          "Contact",
+          12.475299764660427
+        ],
+        [
+          "Start Your Project",
+          8.474237467145167
+        ]
+      ],
+      "headingCount": 1,
+      "unlabeledControls": []
+    },
+    {
+      "id": "#services",
+      "links": [
+        [
+          "Home",
+          12.475299764660427
+        ],
+        [
+          "About",
+          12.475299764660427
+        ],
+        [
+          "Services",
+          6.162490180686502
+        ],
+        [
+          "Projects",
+          12.475299764660427
+        ],
+        [
+          "How It Works",
+          12.475299764660427
+        ],
+        [
+          "Contact",
+          12.475299764660427
+        ],
+        [
+          "Start Your Project",
+          8.285602999739293
+        ]
+      ],
+      "headingCount": 1,
+      "unlabeledControls": []
+    },
+    {
+      "id": "#projects",
+      "links": [
+        [
+          "Home",
+          16.77331372902933
+        ],
+        [
+          "About",
+          16.77331372902933
+        ],
+        [
+          "Services",
+          16.77331372902933
+        ],
+        [
+          "Projects",
+          8.285602999739293
+        ],
+        [
+          "How It Works",
+          16.77331372902933
+        ],
+        [
+          "Contact",
+          16.77331372902933
+        ],
+        [
+          "Start Your Project",
+          8.285602999739293
+        ]
+      ],
+      "headingCount": 1,
+      "unlabeledControls": []
+    }
+  ],
+  "mobileTarget": {
+    "count": 25,
+    "below24": 0,
+    "minHeight": 44
+  }
+}

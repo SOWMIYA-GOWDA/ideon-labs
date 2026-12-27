@@ -1,0 +1,18 @@
+width,height,input,strategy,Bay 06 size CSS px,Aperture size CSS px,Header CSS px,Services anchor error px,Projects anchor error px,Horizontal overflow,Projects interactive
+1920,1080,desktop,Cinematic,194 × 104,955 × 535,64,0,0,False,True
+1600,900,desktop,Cinematic,161 × 87,861 × 486,64,0,0,False,True
+1440,900,desktop,Cinematic,145 × 78,774 × 486,64,0,0,False,True
+1366,768,desktop,Cinematic,137 × 74,733 × 422,64,0,0,False,True
+1366,700,desktop,Cinematic,124 × 67,747 × 422,64,0,0,False,True
+1366,650,desktop,Cinematic,124 × 67,747 × 400,64,0,0,False,True
+1280,720,desktop,Cinematic,129 × 69,698 × 422,64,0,0,False,True
+1280,650,desktop,Cinematic,116 × 63,698 × 400,64,-0.34375,-0.34375,False,True
+1024,768,desktop,Cinematic,103 × 55,547 × 422,64,0,0,False,True
+768,1024,touch,Natural flow,120 × 65,691 × 520,60,-0.71875,0.078125,False,True
+430,932,touch,Natural flow,71 × 38,380 × 775,60,0.84375,-0.015625,False,True
+390,844,touch,Natural flow,64 × 34,340 × 775,60,-0.4375,0.359375,False,True
+360,800,touch,Natural flow,58 × 31,310 × 775,60,0.21875,0.265625,False,True
+320,800,touch,Natural flow,51 × 27,270 × 775,60,0.421875,0.296875,False,True
+844,390,touch,Natural flow,120 × 65,760 × 520,60,0,-0.09375,False,True
+1024,768,touch,Natural flow,104 × 56,556 × 476,64,0,0,False,True
+1440,720,desktop,Cinematic,140 × 75,790 × 422,64,0,-0.5,False,True

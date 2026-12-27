@@ -1,0 +1,429 @@
+{
+  "environment": {
+    "os": "10.0.26300",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "engine": "chrome"
+  },
+  "matrix": [],
+  "checks": [
+    {
+      "name": "#what-we-do header alignment",
+      "pass": true
+    },
+    {
+      "name": "#about header alignment",
+      "pass": true
+    },
+    {
+      "name": "#services header alignment",
+      "pass": true
+    },
+    {
+      "name": "#projects header alignment",
+      "pass": true
+    },
+    {
+      "name": "portal releases when reduced motion changes",
+      "pass": true
+    },
+    {
+      "name": "portal resize recovers to Projects",
+      "pass": true
+    },
+    {
+      "name": "fold releases when reduced motion changes",
+      "pass": true
+    },
+    {
+      "name": "fold resize recovers to Projects",
+      "pass": true
+    },
+    {
+      "name": "unfold releases when reduced motion changes",
+      "pass": true
+    },
+    {
+      "name": "unfold resize recovers to Projects",
+      "pass": true
+    },
+    {
+      "name": "exhibition releases when reduced motion changes",
+      "pass": true
+    },
+    {
+      "name": "exhibition resize recovers to Projects",
+      "pass": true
+    },
+    {
+      "name": "Hero pointer capture",
+      "pass": true
+    },
+    {
+      "name": "Domain orbit accepts pointer drag",
+      "pass": true
+    },
+    {
+      "name": "Service Engine accepts pointer drag",
+      "pass": true
+    },
+    {
+      "name": "Booking conflict after wheel handoff",
+      "pass": true
+    },
+    {
+      "name": "Selected project, offline state and notes survive return",
+      "pass": true
+    },
+    {
+      "name": "Project keyboard End moves roving focus only",
+      "pass": true
+    },
+    {
+      "name": "Native Enter activates focused project tab",
+      "pass": true
+    },
+    {
+      "name": "Actual About link settles at header",
+      "pass": true
+    },
+    {
+      "name": "Back returns to Projects",
+      "pass": true
+    },
+    {
+      "name": "Forward returns to About",
+      "pass": true
+    },
+    {
+      "name": "Reload restores About anchor",
+      "pass": true
+    },
+    {
+      "name": "125% root text on tablet leaves no horizontal overflow",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "performance": [],
+  "stability": [],
+  "demoActivation": {
+    "coldMs": 317.40000009536743,
+    "warm": {
+      "n": 10,
+      "p50": 12.699999809265137,
+      "p95": 14.899999856948853,
+      "max": 14.899999856948853
+    }
+  },
+  "anchors": {
+    "#what-we-do": {
+      "url": "#what-we-do",
+      "y": 1215,
+      "rects": {
+        "home": [
+          0,
+          -1151,
+          1425,
+          836
+        ],
+        "what-we-do": [
+          0,
+          64,
+          1425,
+          836
+        ],
+        "about": [
+          0,
+          1243,
+          1425,
+          836
+        ],
+        "services": [
+          0,
+          2555,
+          1425,
+          836
+        ],
+        "projects": [
+          0,
+          3391,
+          1425,
+          836
+        ]
+      },
+      "max": 4542,
+      "header": [
+        0,
+        0,
+        1425,
+        64
+      ],
+      "theme": "rgb(212, 158, 82)",
+      "active": [],
+      "eligible": true,
+      "geometry": {
+        "source": [
+          915.7388305664062,
+          3023.394287109375,
+          144.95989990234375,
+          77.899169921875
+        ],
+        "aperture": [
+          580.59375,
+          3519.53125,
+          773.578125,
+          486
+        ],
+        "index": [
+          51.828125,
+          4119.15625,
+          1321.34375,
+          56
+        ]
+      },
+      "overlay": false,
+      "overflow": false,
+      "inert": [],
+      "duplicate": [],
+      "visible": true,
+      "animations": 19
+    },
+    "#about": {
+      "url": "#about",
+      "y": 2394,
+      "rects": {
+        "home": [
+          0,
+          -2330,
+          1425,
+          836
+        ],
+        "what-we-do": [
+          0,
+          -881,
+          1425,
+          836
+        ],
+        "about": [
+          0,
+          64,
+          1425,
+          836
+        ],
+        "services": [
+          0,
+          1376,
+          1425,
+          836
+        ],
+        "projects": [
+          0,
+          2212,
+          1425,
+          836
+        ]
+      },
+      "max": 4542,
+      "header": [
+        0,
+        0,
+        1425,
+        64
+      ],
+      "theme": "rgb(23, 16, 13)",
+      "nav": "#about",
+      "active": [],
+      "eligible": true,
+      "geometry": {
+        "source": [
+          915.7388305664062,
+          1844.394287109375,
+          144.95989990234375,
+          77.8990478515625
+        ],
+        "aperture": [
+          580.59375,
+          2340.53125,
+          773.578125,
+          486
+        ],
+        "index": [
+          51.828125,
+          2940.15625,
+          1321.34375,
+          56
+        ]
+      },
+      "overlay": false,
+      "overflow": false,
+      "inert": [],
+      "duplicate": [],
+      "visible": true,
+      "animations": 19
+    },
+    "#services": {
+      "url": "#services",
+      "y": 3706,
+      "rects": {
+        "home": [
+          0,
+          -3642,
+          1425,
+          836
+        ],
+        "what-we-do": [
+          0,
+          -2193,
+          1425,
+          836
+        ],
+        "about": [
+          0,
+          -1148,
+          1425,
+          836
+        ],
+        "services": [
+          0,
+          64,
+          1425,
+          836
+        ],
+        "projects": [
+          0,
+          900,
+          1425,
+          836
+        ]
+      },
+      "max": 4542,
+      "header": [
+        0,
+        0,
+        1425,
+        64
+      ],
+      "theme": "rgb(232, 206, 181)",
+      "nav": "#services",
+      "active": [],
+      "eligible": true,
+      "geometry": {
+        "source": [
+          915.7388305664062,
+          532.3943481445312,
+          144.95989990234375,
+          77.89898681640625
+        ],
+        "aperture": [
+          580.59375,
+          1028.53125,
+          773.578125,
+          486
+        ],
+        "index": [
+          51.828125,
+          1628.15625,
+          1321.34375,
+          56
+        ]
+      },
+      "overlay": false,
+      "overflow": false,
+      "inert": [],
+      "duplicate": [],
+      "visible": true,
+      "animations": 28
+    },
+    "#projects": {
+      "url": "#projects",
+      "y": 4542,
+      "rects": {
+        "home": [
+          0,
+          -4478,
+          1425,
+          836
+        ],
+        "what-we-do": [
+          0,
+          -3029,
+          1425,
+          836
+        ],
+        "about": [
+          0,
+          -1984,
+          1425,
+          836
+        ],
+        "services": [
+          0,
+          -772,
+          1425,
+          836
+        ],
+        "projects": [
+          0,
+          64,
+          1425,
+          836
+        ]
+      },
+      "max": 4542,
+      "header": [
+        0,
+        0,
+        1425,
+        64
+      ],
+      "theme": "rgb(247, 241, 234)",
+      "nav": "#projects",
+      "active": [],
+      "eligible": true,
+      "geometry": {
+        "source": [
+          915.7388305664062,
+          -303.60565185546875,
+          144.95989990234375,
+          77.89901733398438
+        ],
+        "aperture": [
+          580.59375,
+          192.53125,
+          773.578125,
+          486
+        ],
+        "index": [
+          51.828125,
+          792.15625,
+          1321.34375,
+          56
+        ]
+      },
+      "overlay": false,
+      "overflow": false,
+      "inert": [],
+      "duplicate": [],
+      "visible": true,
+      "animations": 19
+    }
+  },
+  "phasePositions": [
+    {
+      "type": "portal",
+      "y": 90
+    },
+    {
+      "type": "fold",
+      "y": 1530
+    },
+    {
+      "type": "unfold",
+      "y": 2520
+    },
+    {
+      "type": "exhibition",
+      "y": 3780
+    }
+  ]
+}

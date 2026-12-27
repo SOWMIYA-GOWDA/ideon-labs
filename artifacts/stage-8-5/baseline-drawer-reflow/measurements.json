@@ -1,0 +1,11 @@
+{
+  "opened": {
+    "lock": "hidden",
+    "focus": true
+  },
+  "resized": {
+    "lock": "hidden",
+    "dialog": true,
+    "active": "<body style=\"overflow: hidden;\">\n    <div id=\"root\"><header class=\"sticky top-0 z-50 w-full border-b"
+  }
+}
