@@ -113,9 +113,13 @@ export function createExhibitionReveal(services: HTMLElement, projects: HTMLElem
     target = corners(rect.left, top, rect.right, top + rect.height);
     radius = getComputedStyle(aperture).borderTopLeftRadius;
     source = readSource();
-    const eligible = desktop.matches && Math.abs(inner.offsetHeight - contentHeight) <= 2
-      && Math.abs(services.offsetHeight - contentHeight) <= 2 && suitable(source)
-      && suitable(target) && rect.width >= 440 && rect.height >= 320;
+    // Decoration and footer spacing can make either section slightly taller
+    // than the viewport. Only the source face and the interactive destination
+    // must fit while pinned. Any remaining footer content stays in normal flow.
+    const indexRect = index.getBoundingClientRect();
+    const indexBottom = header + indexRect.bottom - innerRect.top;
+    const eligible = desktop.matches && suitable(source) && suitable(target)
+      && indexBottom <= bottomEdge + 1 && rect.width >= 440 && rect.height >= 320;
     slot.toggleAttribute("data-exhibition-eligible", eligible);
     if (!eligible) clear();
     else if (active) projects.style.setProperty("--exhibition-inner-size", `${innerHeight}px`);
@@ -206,10 +210,12 @@ export function createExhibitionReveal(services: HTMLElement, projects: HTMLElem
     const h = target[3][1] - target[0][1];
     const scale = Math.min((right - left - 2) / (w - 2), (bottom - top - 2) / (h - 2));
     const paperOpacity = phase(p, .40, .51);
+    const faceReveal = phase(p, .49, .61);
+    const contentReveal = phase(p, .56, .69);
     const wipe = phase(p, .90, 1);
     const transform = projection(quad, width, height);
     image.style.transform = transform;
-    image.style.opacity = String(1 - phase(p, .45, .59));
+    image.style.opacity = String(1 - faceReveal);
     material.style.transform = transform;
     material.style.opacity = String(paperOpacity);
     // Keep the paper layer's layout box fixed. Only its paint is clipped for
@@ -220,9 +226,10 @@ export function createExhibitionReveal(services: HTMLElement, projects: HTMLElem
     booking.style.width = `${w - 2}px`;
     booking.style.height = `${h - 2}px`;
     booking.style.transform = `translate(${left + 1}px, ${top + 1}px) scale(${scale})`;
-    booking.style.opacity = String(phase(p, .45, .64));
-    grid.style.opacity = String(phase(p, .51, .71));
-    summary.style.opacity = String(phase(p, .62, .77));
+    // Resolve the miniature before bringing the full-size type into focus.
+    booking.style.opacity = String(contentReveal);
+    grid.style.opacity = String(phase(p, .60, .73));
+    summary.style.opacity = String(phase(p, .66, .78));
     return true;
   }
 
