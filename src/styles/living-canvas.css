@@ -1,0 +1,10 @@
+.living-canvas {margin:0; color:#42281b; background:radial-gradient(ellipse at 38% 49%,#eed8c3,transparent 68%); border-block:1px solid #b99a7c;}
+.living-canvas figcaption,.living-canvas label {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem .75rem}
+.living-canvas figcaption span {font:italic clamp(1.8rem,3.5vw,4rem)/1 Georgia,serif;letter-spacing:-.055em}
+.living-canvas small,.living-canvas svg text {font:600 11px/1.4 var(--font-body);letter-spacing:.07em}
+.living-canvas svg {width:100%;display:block}
+.living-canvas label {font:600 .85rem/1.4 var(--font-body);border-top:1px solid #b99a7c66}
+.living-canvas input {flex:1;min-width:0;accent-color:#9e4a24;height:44px}
+.living-canvas output {font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){.living-canvas svg path{animation:canvas-draw 1.3s ease-out both}@keyframes canvas-draw{from{stroke-dasharray:900;stroke-dashoffset:900}to{stroke-dasharray:900;stroke-dashoffset:0}}}
+@media(max-width:767px){.living-canvas{display:grid}.living-canvas figcaption{padding:.4rem .5rem}.living-canvas figcaption span{font-size:1.6rem;white-space:nowrap}.living-canvas small{font-size:8px}.living-canvas label{grid-row:2;padding:0 .5rem}.living-canvas svg{max-height:28svh}}
