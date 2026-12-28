@@ -5,6 +5,7 @@ import { createExhibitionReveal } from "../components/ui/exhibitionReveal";
 import { createUnfold } from "../components/ui/unfoldScene";
 import { About } from "../sections/About";
 import { Hero } from "../sections/Hero";
+import { HowItWorks } from "../sections/HowItWorks";
 import { Projects } from "../sections/Projects";
 import { Services } from "../sections/Services";
 import { WhatWeDo } from "../sections/WhatWeDo";
@@ -42,6 +43,7 @@ export function Home() {
   const portalSlotRef = useRef<HTMLDivElement>(null);
   const foldSlotRef = useRef<HTMLDivElement>(null);
   const servicesSlotRef = useRef<HTMLDivElement>(null);
+  const journeyRef = useRef<HTMLElement>(null);
   const projectsRef = useRef<HTMLElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const foldOverlayRef = useRef<HTMLDivElement>(null);
@@ -56,6 +58,7 @@ export function Home() {
     const whatWeDo = portalSlot.querySelector<HTMLElement>("#what-we-do")!;
     const about = foldSlot.querySelector<HTMLElement>("#about")!;
     const services = servicesSlotRef.current!.querySelector<HTMLElement>("#services")!;
+    const journey = journeyRef.current!;
     const projects = projectsRef.current!;
     const unfold = createUnfold(about, services);
     const exhibition = createExhibitionReveal(services, projects);
@@ -109,7 +112,7 @@ export function Home() {
     let dnaTopRel = 0;
     let dnaWidth = 540;
     let dnaHeight = 410;
-    type SectionHref = "#home" | "#about" | "#services" | "#projects";
+    type SectionHref = "#home" | "#about" | "#services" | "#projects" | "#how-it-works";
     let lastSectionHref: "" | SectionHref = "";
 
     const emitSection = (href: SectionHref) => {
@@ -123,7 +126,10 @@ export function Home() {
       const triggerY = headerHeight + 24;
       const aboutRect = about.getBoundingClientRect();
       const whatWeDoRect = whatWeDo.getBoundingClientRect();
-      if (projects.getBoundingClientRect().top <= triggerY) {
+      if (journey.getBoundingClientRect().top <= triggerY) {
+        applyHeaderThemeVars(document.documentElement, resolveStaticHeaderTheme("howItWorks"));
+        emitSection("#how-it-works");
+      } else if (projects.getBoundingClientRect().top <= triggerY) {
         applyHeaderThemeVars(document.documentElement, resolveStaticHeaderTheme("projects"));
         emitSection("#projects");
       } else if (services.getBoundingClientRect().top <= triggerY) {
@@ -193,6 +199,7 @@ export function Home() {
       : hash === "#what-we-do" ? heroStart + heroDistance
       : hash === "#about" ? foldStart + foldDistance
       : hash === "#services" ? servicesY
+      : hash === "#how-it-works" ? journey.getBoundingClientRect().top + window.scrollY - portalTop
       : hash === "#projects" ? projectsY : undefined;
 
     const render = () => {
@@ -279,6 +286,9 @@ export function Home() {
         exhibitionBackground = palette.bg;
         if (header) header.style.backgroundColor = exhibitionBackground;
         emitSection(exhibitionP >= .76 ? "#projects" : "#services");
+      } else if (unfolded && scroll >= projectsY - 1 && journey.getBoundingClientRect().top <= portalTop + 24) {
+        applyHeaderThemeVars(document.documentElement, resolveStaticHeaderTheme("howItWorks"));
+        emitSection("#how-it-works");
       } else if (unfolded && scroll >= projectsY - 1) {
         applyHeaderThemeVars(document.documentElement, resolveStaticHeaderTheme("projects"));
         emitSection("#projects");
@@ -581,7 +591,7 @@ export function Home() {
     const scrollToTarget = (hash: string) => {
       if (media.matches) {
         if (hash === "#home") window.scrollTo({ top: 0, behavior: "instant" });
-        else if (hash === "#about" || hash === "#what-we-do" || hash === "#services" || hash === "#projects") {
+        else if (hash === "#about" || hash === "#what-we-do" || hash === "#services" || hash === "#projects" || hash === "#how-it-works") {
           document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
         }
         return;
@@ -598,7 +608,7 @@ export function Home() {
     const handleHashClick = (event: MouseEvent) => {
       const anchor = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
       const href = anchor?.getAttribute("href");
-      if (href === "#home" || href === "#what-we-do" || href === "#about" || href === "#services" || href === "#projects") {
+      if (href === "#home" || href === "#what-we-do" || href === "#about" || href === "#services" || href === "#projects" || href === "#how-it-works") {
         if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         if (window.location.hash !== href) window.history.pushState(null, "", href);
@@ -648,7 +658,7 @@ export function Home() {
         syncReducedMotionHeader();
       } else {
         measure();
-        if (window.location.hash === "#projects" || window.location.hash === "#services") {
+        if (window.location.hash === "#how-it-works" || window.location.hash === "#projects" || window.location.hash === "#services") {
           scrollToTarget(window.location.hash);
         } else if (window.location.hash === "#about" || window.location.hash === "#what-we-do") {
           const targetY = window.location.hash === "#about" ? foldStart + foldDistance : heroStart + heroDistance;
@@ -721,6 +731,7 @@ export function Home() {
         <Services />
       </div>
       <Projects sectionRef={projectsRef} />
+      <HowItWorks sectionRef={journeyRef} />
       <InnovationFold ref={foldOverlayRef} />
     </main>
   );

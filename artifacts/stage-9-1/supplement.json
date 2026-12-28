@@ -1,0 +1,166 @@
+{
+  "drawerOpen": "hidden",
+  "drawerReleased": "",
+  "drawerNav": {
+    "height": 1022.203125,
+    "top": 60.15625,
+    "header": 60,
+    "sheet": [
+      16,
+      489.609375,
+      343,
+      230.328125
+    ],
+    "overflow": -15,
+    "active": "01 Discover",
+    "nav": "#how-it-works",
+    "scroll": 6095
+  },
+  "upstream": {
+    "home": [
+      0,
+      -4407,
+      1905,
+      1016
+    ],
+    "what-we-do": [
+      0,
+      -2665,
+      1905,
+      1016
+    ],
+    "about": [
+      0,
+      -1409,
+      1905,
+      1016
+    ],
+    "services": [
+      0,
+      64,
+      1905,
+      1016
+    ],
+    "projects": [
+      0,
+      1080,
+      1905,
+      1016
+    ]
+  },
+  "serviceScroll": 4471,
+  "mid": [
+    "",
+    "services",
+    "projects",
+    ""
+  ],
+  "settled": [
+    ""
+  ],
+  "retests": [
+    {
+      "i": 1,
+      "changed": true,
+      "preserved": true,
+      "reset": true
+    },
+    {
+      "i": 4,
+      "changed": true,
+      "preserved": true,
+      "reset": true
+    }
+  ],
+  "largeOffenders": [
+    [
+      "DIV",
+      "flex items-center gap-3 max-[350px]:gap-2"
+    ],
+    [
+      "BUTTON",
+      "inline-flex h-11 w-11 items-center justify-center rounded-[4px] border"
+    ],
+    [
+      "DIV",
+      "hero-visual-transform"
+    ],
+    [
+      "DIV",
+      "atelier-visual atelier-offscreen"
+    ],
+    [
+      "DIV",
+      "orbit-stage"
+    ],
+    [
+      "DIV",
+      "orbit-viewport"
+    ],
+    [
+      "DIV",
+      "orbit-root"
+    ],
+    [
+      "DIV",
+      "sculpture-plane"
+    ],
+    [
+      "DIV",
+      "sculpture-plane"
+    ],
+    [
+      "DIV",
+      "sculpture-plane"
+    ],
+    [
+      "DIV",
+      "sculpture-plane"
+    ],
+    [
+      "DIV",
+      "sculpture-plane"
+    ],
+    [
+      "DIV",
+      "sculpture-plane"
+    ],
+    [
+      "DIV",
+      "atelier-mobile-labels"
+    ],
+    [
+      "SPAN",
+      ""
+    ]
+  ],
+  "largeJourneyWidth": 305,
+  "zoomApi": "function",
+  "zoomDpr": 2,
+  "zoomWidth": 720,
+  "zoom": {
+    "height": 909.953125,
+    "top": 60,
+    "header": 60,
+    "sheet": [
+      24,
+      358.4609375,
+      664.5,
+      363.796875
+    ],
+    "overflow": -8,
+    "active": "01 Discover",
+    "nav": "#how-it-works",
+    "scroll": 4993
+  },
+  "zoomGeometry": {
+    "sourceX": 25.9140625,
+    "sourceY": 5020.96875,
+    "sourceH": 14.03125,
+    "destX": 49.484039306640625,
+    "destY": 5681.138610839844,
+    "gap": 646.1386108398438,
+    "header": 60,
+    "usable": 390
+  }
+}

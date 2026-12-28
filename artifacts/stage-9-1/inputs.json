@@ -1,0 +1,252 @@
+{
+  "notesPreserved": true,
+  "services": [
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true"
+  ],
+  "domains": [
+    "true",
+    "true",
+    "true",
+    "true",
+    "true",
+    "true"
+  ],
+  "touch": {
+    "height": 1022.203125,
+    "top": 60.15625,
+    "header": 60,
+    "sheet": [
+      16,
+      489.609375,
+      343,
+      230.328125
+    ],
+    "overflow": -15,
+    "active": "04 Understand",
+    "nav": "#how-it-works",
+    "scroll": 6095
+  },
+  "touchGeometry": {
+    "sourceX": 14,
+    "sourceY": 6123.109375,
+    "sourceH": 14.046875,
+    "destX": 29.889509201049805,
+    "destY": 6796.6182861328125,
+    "gap": 659.4620361328125,
+    "header": 60,
+    "usable": 784
+  },
+  "font20": {
+    "height": 1405.765625,
+    "top": 63.15625,
+    "header": 60,
+    "sheet": [
+      20,
+      718.765625,
+      335,
+      243.59375
+    ],
+    "overflow": -15,
+    "active": "04 Understand",
+    "nav": "#how-it-works",
+    "scroll": 6785
+  },
+  "fontGeometry": {
+    "sourceX": 14,
+    "sourceY": 6812.609375,
+    "sourceH": 17.546875,
+    "destX": 34.62812423706055,
+    "destY": 7728.440612792969,
+    "gap": 898.2843627929688,
+    "header": 60,
+    "usable": 784
+  },
+  "fontStatus": "loaded",
+  "fonts": [
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "loaded"
+    ],
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "unloaded"
+    ],
+    [
+      "Inter",
+      "loaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "loaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "loaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "unloaded"
+    ],
+    [
+      "Manrope",
+      "loaded"
+    ]
+  ]
+}

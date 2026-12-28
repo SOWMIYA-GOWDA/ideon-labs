@@ -83,6 +83,19 @@
   outline-color: var(--header-accent);
 }
 
+/* Keep both header actions reachable when narrow layouts use larger type. */
+@media (max-width: 350px) {
+  header .header-cta-btn {
+    min-width: 0;
+    height: auto;
+    min-height: 37px;
+    padding-inline: .45rem;
+    white-space: normal;
+    line-height: 1.15;
+  }
+  header .header-cta-btn + button { flex-shrink: 0; }
+}
+
 @layer base {
   *,
   *::before,

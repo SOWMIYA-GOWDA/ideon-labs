@@ -1,0 +1,182 @@
+[
+  {
+    "fs": 16,
+    "i": 0,
+    "height": 1149.46875,
+    "top": 60.28125,
+    "header": 60,
+    "sheet": [
+      16,
+      600.671875,
+      273,
+      197.65625
+    ],
+    "overflow": -15,
+    "active": "01 Discover",
+    "nav": "#how-it-works",
+    "scroll": 6110,
+    "overflowPx": 0
+  },
+  {
+    "fs": 16,
+    "i": 1,
+    "height": 1149.46875,
+    "top": 60.28125,
+    "header": 60,
+    "sheet": [
+      16,
+      600.671875,
+      273,
+      197.65625
+    ],
+    "overflow": -15,
+    "active": "02 Define",
+    "nav": "#how-it-works",
+    "scroll": 6110,
+    "overflowPx": 0
+  },
+  {
+    "fs": 16,
+    "i": 2,
+    "height": 1149.46875,
+    "top": 60.28125,
+    "header": 60,
+    "sheet": [
+      16,
+      600.671875,
+      273,
+      197.65625
+    ],
+    "overflow": -15,
+    "active": "03 Develop",
+    "nav": "#how-it-works",
+    "scroll": 6110,
+    "overflowPx": 0
+  },
+  {
+    "fs": 16,
+    "i": 3,
+    "height": 1149.46875,
+    "top": 60.28125,
+    "header": 60,
+    "sheet": [
+      16,
+      600.671875,
+      273,
+      197.65625
+    ],
+    "overflow": -15,
+    "active": "04 Understand",
+    "nav": "#how-it-works",
+    "scroll": 6110,
+    "overflowPx": 0
+  },
+  {
+    "fs": 16,
+    "i": 4,
+    "height": 1149.46875,
+    "top": 60.28125,
+    "header": 60,
+    "sheet": [
+      16,
+      600.671875,
+      273,
+      197.65625
+    ],
+    "overflow": -15,
+    "active": "05 Deliver",
+    "nav": "#how-it-works",
+    "scroll": 6110,
+    "overflowPx": 0
+  },
+  {
+    "fs": 20,
+    "i": 0,
+    "height": 1633.71875,
+    "top": 59.71875,
+    "header": 60,
+    "sheet": [
+      20,
+      854.46875,
+      265,
+      235.875
+    ],
+    "overflow": -15,
+    "active": "01 Discover",
+    "nav": "#how-it-works",
+    "scroll": 7326,
+    "overflowPx": 0
+  },
+  {
+    "fs": 20,
+    "i": 1,
+    "height": 1633.71875,
+    "top": 59.71875,
+    "header": 60,
+    "sheet": [
+      20,
+      854.46875,
+      265,
+      235.875
+    ],
+    "overflow": -15,
+    "active": "02 Define",
+    "nav": "#how-it-works",
+    "scroll": 7326,
+    "overflowPx": 0
+  },
+  {
+    "fs": 20,
+    "i": 2,
+    "height": 1633.71875,
+    "top": 59.71875,
+    "header": 60,
+    "sheet": [
+      20,
+      854.46875,
+      265,
+      235.875
+    ],
+    "overflow": -15,
+    "active": "03 Develop",
+    "nav": "#how-it-works",
+    "scroll": 7326,
+    "overflowPx": 0
+  },
+  {
+    "fs": 20,
+    "i": 3,
+    "height": 1633.71875,
+    "top": 59.71875,
+    "header": 60,
+    "sheet": [
+      20,
+      854.46875,
+      265,
+      235.875
+    ],
+    "overflow": -15,
+    "active": "04 Understand",
+    "nav": "#how-it-works",
+    "scroll": 7326,
+    "overflowPx": 0
+  },
+  {
+    "fs": 20,
+    "i": 4,
+    "height": 1633.71875,
+    "top": 59.71875,
+    "header": 60,
+    "sheet": [
+      20,
+      854.46875,
+      265,
+      235.875
+    ],
+    "overflow": -15,
+    "active": "05 Deliver",
+    "nav": "#how-it-works",
+    "scroll": 7326,
+    "overflowPx": 0
+  }
+]
