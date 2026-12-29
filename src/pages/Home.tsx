@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
+import { heroProgress } from "../components/hero/heroProgress";
 import { InnovationFold } from "../components/ui/InnovationFold";
 import { phase } from "../components/ui/architecturalUnfold";
 import { createExhibitionReveal } from "../components/ui/exhibitionReveal";
@@ -73,7 +74,6 @@ export function Home() {
     const aboutDna = about.querySelector<HTMLElement>(".innovation-dna")!;
     const scene = stage.querySelector<HTMLElement>(".hero-visual-transform")!;
     const copy = stage.querySelector<HTMLElement>(".hero-copy")!;
-    const core = stage.querySelector<SVGCircleElement>("[data-innovation-core]")!;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const header = document.querySelector("header");
 
@@ -94,12 +94,9 @@ export function Home() {
     let height = 0;
     let portalTop = 64;
 
-    // Range 1: Hero Circular Portal
+    // Range 1: Hero Transition
     let heroStart = 0;
     let heroDistance = 1;
-    let coreX = 0;
-    let coreY = 0;
-    let radius = 16;
     let whatWeDoHeight = 0;
 
     // Range 2: Innovation Fold
@@ -142,15 +139,19 @@ export function Home() {
         );
         emitSection("#about");
       } else if (whatWeDoRect.top <= triggerY) {
+        document.documentElement.classList.remove("is-hero-header");
+        if (header) header.style.backgroundColor = "";
         applyHeaderThemeVars(
           document.documentElement,
           resolveStaticHeaderTheme("whatWeDo")
         );
         emitSection("#home");
       } else {
+        document.documentElement.classList.add("is-hero-header");
+        if (header) header.style.backgroundColor = "transparent";
         applyHeaderThemeVars(
           document.documentElement,
-          resolveStaticHeaderTheme("hero")
+          resolveStaticHeaderTheme("about")
         );
         emitSection("#home");
       }
@@ -163,6 +164,8 @@ export function Home() {
       whatWeDo.style.opacity = "";
       if (!preserveShared) {
         whatWeDo.style.clipPath = "";
+        whatWeDo.style.maskImage = "";
+        whatWeDo.style.webkitMaskImage = "";
         whatWeDo.inert = false;
         portalSlot.style.height = "";
       }
@@ -183,6 +186,8 @@ export function Home() {
       about.inert = false;
       if (!preserveShared) {
         whatWeDo.style.clipPath = "";
+        whatWeDo.style.maskImage = "";
+        whatWeDo.style.webkitMaskImage = "";
         whatWeDo.inert = false;
         portalSlot.style.height = "";
       }
@@ -223,9 +228,10 @@ export function Home() {
 
       // Compute mutually exclusive active states before mutating or cleaning up shared properties
       const p = clamp((scroll - heroStart) / heroDistance);
+      heroProgress.value = p;
       const heroReleased = scroll >= heroReleaseY - 0.5;
       const heroActive = scroll > heroStart && !heroReleased;
-      const portalActive = heroActive && p > 0.20;
+      const portalActive = heroActive && p > 0.905;
       const foldActive = heroReleased && scroll > foldStart && scroll < foldReleaseY - 0.5;
       const foldP = clamp((scroll - foldStart) / foldDistance);
       const unfoldActive = scroll > unfoldStart && scroll < servicesY - .5;
@@ -245,26 +251,36 @@ export function Home() {
       // Release the outgoing About before Fold can claim it on a large reverse jump.
       if (!unfoldActive) unfold.clear();
 
-      // Synchronize sticky header palette with the current scroll transition progress
+      // Synchronize floating header overlay seamlessly with Daylight Atrium -> #D49E52 bloom
       if (!heroReleased) {
-        const headerT = smooth((p - 0.20) / 0.72);
+        const headerT = smooth((p - 0.86) / 0.08);
+        const headerBgT = smooth((p - 0.895) / 0.045);
         const headerVars =
           headerT <= 0
-            ? resolveStaticHeaderTheme("hero")
+            ? resolveStaticHeaderTheme("about")
             : interpolateHeaderTheme(
-                HEADER_THEMES.hero,
+                HEADER_THEMES.about,
                 HEADER_THEMES.whatWeDo,
                 headerT
               );
+        document.documentElement.classList.toggle("is-hero-header", headerBgT < 0.04);
+        if (header) {
+          header.style.backgroundColor =
+            headerBgT <= 0.01 ? "transparent" : `rgba(212, 158, 82, ${headerBgT.toFixed(3)})`;
+        }
         applyHeaderThemeVars(document.documentElement, headerVars);
         emitSection("#home");
       } else if (scroll <= foldStart) {
+        document.documentElement.classList.remove("is-hero-header");
+        if (header) header.style.backgroundColor = "";
         applyHeaderThemeVars(
           document.documentElement,
           resolveStaticHeaderTheme("whatWeDo")
         );
         emitSection("#home");
       } else if (scroll < foldReleaseY - 0.5) {
+        document.documentElement.classList.remove("is-hero-header");
+        if (header) header.style.backgroundColor = "";
         const headerT = smooth((foldP - 0.12) / 0.70);
         const headerVars =
           headerT <= 0
@@ -309,51 +325,44 @@ export function Home() {
       stage.classList.toggle("is-pinned", heroActive);
       stage.classList.toggle("is-released", heroReleased);
 
-      const focus = smooth(p / 0.22);
-      const zoom = smooth((p - 0.16) / 0.56);
-      const tx = (width / 2 - coreX) * focus;
-      const ty = (height / 2 - coreY) * focus;
-      const scale = Math.pow(4.6, zoom);
-
-      scene.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-      scene.style.opacity = String(1 - smooth((p - 0.58) / 0.24));
-      scene.style.setProperty("--label-opacity", String(1 - smooth((p - 0.12) / 0.16)));
-      copy.style.opacity = String(1 - smooth(p / 0.20));
-      copy.inert = p >= 0.22;
+      // Soft feathered optical emergence directly over exact #D49E52 What We Do canvas color
+      scene.style.transform = "none";
+      scene.style.opacity = "1";
+      scene.inert = p >= 0.92;
+      scene.style.removeProperty("--label-opacity");
+      copy.style.opacity = "";
+      copy.inert = p >= 0.20;
 
       if (portalActive) {
-        const cx = coreX + tx;
-        const cy = coreY + ty;
-        const cyRel = cy - portalTop;
-        const viewportH = Math.max(1, height - portalTop);
-        const cover = Math.hypot(Math.max(cx, width - cx), Math.max(cyRel, viewportH - cyRel)) + 12;
-
-        const openT = smooth((p - 0.20) / 0.72);
-        const baseR = Math.max(radius * 1.35, radius * scale * 0.65);
-        const portalR = Math.min(cover, baseR + (cover - baseR) * Math.pow(openT, 1.35));
+        const openT = smooth((p - 0.905) / 0.085);
 
         if (!portalSlot.style.height && whatWeDoHeight > 0) {
           portalSlot.style.height = `calc(${whatWeDoHeight}px + var(--wwd-rest, 0px))`;
         }
         whatWeDo.classList.add("is-portal-pinned");
         whatWeDo.style.setProperty("--portal-top", `${portalTop}px`);
-        whatWeDo.style.clipPath = openT >= 0.995 ? "none" : `circle(${portalR}px at ${cx}px ${cyRel}px)`;
-        const innerScale = 1.07 - 0.07 * smooth((p - 0.22) / 0.68);
-        whatWeDo.style.transform = innerScale > 1.001 ? `scale(${innerScale})` : "";
-        whatWeDo.style.opacity = String(smooth((p - 0.19) / 0.09));
-        whatWeDo.setAttribute("data-visible", "");
-        whatWeDo.inert = p < 0.92;
 
-        const ringFade = smooth((p - 0.20) / 0.08) * (1 - smooth((p - 0.80) / 0.14));
-        if (ringFade > 0.01 && portalR < cover) {
-          ring.style.display = "block";
-          ring.style.opacity = String(ringFade);
-          ring.style.width = `${portalR * 2}px`;
-          ring.style.height = `${portalR * 2}px`;
-          ring.style.transform = `translate(${cx - portalR}px, ${cy - portalR}px)`;
+        if (openT >= 0.99) {
+          whatWeDo.style.clipPath = "none";
+          whatWeDo.style.maskImage = "none";
+          whatWeDo.style.webkitMaskImage = "none";
         } else {
-          ring.style.display = "none";
+          // Soft wide-feathered radial light dissolve (no hard circle cut or white outline)
+          const innerStop = (-20 + openT * 115).toFixed(1);
+          const outerStop = (18 + openT * 122).toFixed(1);
+          const maskGrad = `radial-gradient(circle at 50% 44%, #000 ${innerStop}%, rgba(0, 0, 0, 0.45) ${((Number(innerStop) + Number(outerStop)) * 0.5).toFixed(1)}%, transparent ${outerStop}%)`;
+          whatWeDo.style.clipPath = "none";
+          whatWeDo.style.maskImage = maskGrad;
+          whatWeDo.style.webkitMaskImage = maskGrad;
         }
+
+        const innerScale = 1.028 - 0.028 * openT;
+        whatWeDo.style.transform = innerScale > 1.0005 ? `scale(${innerScale.toFixed(4)})` : "";
+        whatWeDo.style.opacity = String(smooth((p - 0.905) / 0.055));
+        whatWeDo.setAttribute("data-visible", "");
+        whatWeDo.inert = p < 0.955;
+
+        if (ring.style.display !== "none") ring.style.display = "none";
       } else {
         clearPortal(foldActive);
       }
@@ -517,26 +526,20 @@ export function Home() {
       if (wasPortal) clearPortal();
 
       scene.style.transform = "none";
-      const sceneRect = scene.getBoundingClientRect();
-      const coreRect = core.getBoundingClientRect();
-      const stageRect = stage.getBoundingClientRect();
       const trackRect = track.getBoundingClientRect();
       const headerHeight = Math.round(header?.getBoundingClientRect().height ?? 64);
 
       width = window.innerWidth;
       height = window.innerHeight;
       portalTop = headerHeight;
-      heroDistance = Math.max(1, Math.round(height * (width < 768 ? 0.85 : 1.35)));
-      heroStart = Math.max(0, Math.round(trackRect.top + window.scrollY - portalTop));
+      // Fullscreen Hero sits behind the sticky header from y = 0 to 100dvh.
+      const heroOverflow = Math.max(0, stage.offsetHeight - height);
+      heroDistance = Math.max(stage.offsetHeight, Math.round(height * (width < 768 ? 2.4 : 3.2)));
+      heroStart = Math.max(0, Math.round(trackRect.top + window.scrollY)) + heroOverflow;
 
-      coreX = coreRect.left + coreRect.width / 2;
-      coreY = portalTop + coreRect.top - stageRect.top + coreRect.height / 2;
-      radius = Math.max(12, coreRect.width / 2);
-
-      scene.style.transformOrigin = `${coreRect.left + coreRect.width / 2 - sceneRect.left}px ${coreRect.top + coreRect.height / 2 - sceneRect.top}px`;
       track.style.setProperty("--stage-height", `${stage.offsetHeight}px`);
-      track.style.setProperty("--scroll-distance", `${heroDistance}px`);
-      track.style.setProperty("--pin-top", `${portalTop}px`);
+      track.style.setProperty("--scroll-distance", `${heroDistance + heroOverflow + portalTop}px`);
+      track.style.setProperty("--pin-top", `${-heroOverflow}px`);
       track.classList.add("is-ready");
 
       whatWeDoHeight = whatWeDo.offsetHeight;
@@ -637,6 +640,7 @@ export function Home() {
           ? (lastExhibitionProgress < .5 ? "#services" : "#projects")
           : window.location.hash;
         exhibition.reset();
+        heroProgress.value = 0;
         if (header) header.style.backgroundColor = "";
         exhibitionBackground = "";
         exhibitionDistance = 0;
@@ -645,6 +649,7 @@ export function Home() {
         stage.classList.remove("is-pinned", "is-released");
         scene.style.transform = "";
         scene.style.opacity = "";
+        scene.inert = false;
         scene.style.removeProperty("--label-opacity");
         copy.style.opacity = "";
         copy.inert = false;
@@ -697,6 +702,7 @@ export function Home() {
       stage.classList.remove("is-pinned", "is-released");
       scene.style.transform = "";
       scene.style.opacity = "";
+      scene.inert = false;
       scene.style.transformOrigin = "";
       scene.style.removeProperty("--label-opacity");
       copy.style.opacity = "";
@@ -709,6 +715,7 @@ export function Home() {
       unfold.reset();
       exhibition.reset();
       if (header) header.style.backgroundColor = "";
+      document.documentElement.classList.remove("is-hero-header");
       clearHeaderThemeVars(document.documentElement);
     };
   }, []);

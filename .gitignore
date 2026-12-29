@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local Hero verification dependencies and isolated baseline checkout.
+.hero-tools/
+artifacts/

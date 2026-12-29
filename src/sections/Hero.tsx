@@ -1,96 +1,56 @@
-import { m, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { Button } from "../components/ui/Button";
-import { HeroVisual } from "../components/ui/HeroVisual";
-
-const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
+import type { CSSProperties } from "react";
+import { HeroJourney } from "../components/hero/HeroJourney";
 
 /**
- * Primary editorial Hero section with split layout, sequenced motion, and abstract studio visual.
+ * Fullscreen scroll-driven cinematic storytelling Hero section:
+ * rocky canyon environment, 5-stage Evolution of an Idea centerpiece,
+ * Bodoni Moda & Space Grotesk editorial titles, and seamless What We Do transition.
  */
 export function Hero() {
-  const shouldReduceMotion = useReducedMotion();
-
-  const fadeUp = (delay: number, yOffset = 14) =>
-    shouldReduceMotion
-      ? {
-          initial: { opacity: 1, y: 0 },
-          animate: { opacity: 1, y: 0 },
-        }
-      : {
-          initial: { opacity: 0, y: yOffset },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.55, delay, ease: EASE_EDITORIAL },
-        };
-
   return (
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="hero-section relative bg-light"
+      className="hero-section hero-canyon relative"
     >
       <div className="hero-layout">
         <div className="hero-grid">
-          {/* Left Column: Editorial Content */}
-          <div className="hero-copy flex flex-col items-start">
-            <m.span
-              {...fadeUp(0, 8)}
-              className="caption text-primary"
-            >
-              IDEAS INTO REALITY
-            </m.span>
+          {/* Scene 01 (0–20%) — Left Editorial Framing */}
+          <div className="hero-copy story-scene story-scene-1" data-scene="1">
+            <span className="story-eyebrow">
+              IDEON LABS / FROM CONCEPT TO CREATION
+            </span>
 
-            <m.h1
-              id="hero-heading"
-              {...fadeUp(0.08, 16)}
-              className="heading-xl mt-4 text-text sm:mt-5"
-            >
-              <span className="block">Your Ideas.</span>
-              <span className="block">
-                Our <span className="text-primary">Innovation.</span>
+            <h1 id="hero-heading" className="story-headline">
+              <span className="story-line-mask">
+                <span className="story-line" style={{ "--line": 0 } as CSSProperties}>
+                  Great ideas.
+                </span>
               </span>
-              <span className="block">Real Projects.</span>
-            </m.h1>
+              <span className="story-line-mask">
+                <span className="story-line" style={{ "--line": 1 } as CSSProperties}>
+                  <em className="story-italic">Greater possibilities.</em>
+                </span>
+              </span>
+            </h1>
 
-            <m.p
-              {...fadeUp(0.16, 12)}
-              className="body-lg mt-6 max-w-xl text-text/80 sm:mt-7"
-            >
-              From choosing your project idea to building, documenting and
-              presenting it — we help students turn concepts into working
-              solutions.
-            </m.p>
+            <p className="story-support">
+              Turning your vision into real-world innovation.
+            </p>
 
-            {/* Primary & Secondary CTAs */}
-            <m.div
-              {...fadeUp(0.24, 10)}
-              className="mt-8 flex w-full flex-col gap-3.5 sm:mt-10 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
-            >
-              <Button
-                href="#contact"
-                variant="primary"
-                size="lg"
-                rightIcon={<ArrowUpRight size={18} />}
-                className="w-full font-heading font-semibold hover:border-accent hover:bg-accent hover:text-text sm:w-auto"
-              >
-                Start Your Project
-              </Button>
-
-              <Button
-                href="#services"
-                variant="outline"
-                size="lg"
-                className="w-full font-heading font-semibold sm:w-auto"
-              >
-                Explore Our Services
-              </Button>
-            </m.div>
+            <div className="story-actions">
+              <a href="#contact" className="story-cta">
+                <span>Start Your Project</span>
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
-          {/* Right Column: Abstract Creative Visual */}
-          <div className="hero-visual-anchor w-full">
+          {/* Fullscreen WebGL Canyon & Sequential Storytelling Scenes 02–05 */}
+          <div className="hero-visual-anchor">
             <div className="hero-visual-transform">
-              <HeroVisual />
+              <HeroJourney />
             </div>
           </div>
         </div>

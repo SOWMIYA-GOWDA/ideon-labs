@@ -1,0 +1,578 @@
+/* IDEON LABS — Exclusive Cinematic Hero Typography & Fullscreen Storytelling */
+
+@font-face {
+  font-family: "HeroBodoniModa";
+  src: url("/fonts/hero/bodoni-moda-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HeroBodoniModa";
+  src: url("/fonts/hero/bodoni-moda-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HeroBodoniModa";
+  src: url("/fonts/hero/bodoni-moda-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HeroBodoniModa";
+  src: url("/fonts/hero/bodoni-moda-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HeroBodoniModa";
+  src: url("/fonts/hero/bodoni-moda-latin-500-italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HeroBodoniModa";
+  src: url("/fonts/hero/bodoni-moda-latin-600-italic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HeroSpaceGrotesk";
+  src: url("/fonts/hero/space-grotesk-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HeroSpaceGrotesk";
+  src: url("/fonts/hero/space-grotesk-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HeroSpaceGrotesk";
+  src: url("/fonts/hero/space-grotesk-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Pull Hero under the transparent header so canvas occupies 100vw x 100dvh immediately */
+.hero-scroll-track:has(.hero-canyon) {
+  margin-top: calc(-1 * var(--header-height, 64px));
+  background: #090605;
+}
+
+.hero-scroll-track:has(.hero-canyon) .hero-sticky-stage {
+  background: #090605;
+}
+
+.hero-section.hero-canyon {
+  --hero-p: 0;
+  --s1-opacity: 1;
+  --s1-in: 1;
+  --s1-out: 0;
+  --s2-opacity: 0;
+  --s2-in: 0;
+  --s2-out: 0;
+  --s3-opacity: 0;
+  --s3-in: 0;
+  --s3-out: 0;
+  --s4-opacity: 0;
+  --s4-in: 0;
+  --s4-out: 0;
+  --s5-opacity: 0;
+  --s5-in: 0;
+  --s5-out: 0;
+  --s4-warm: 0;
+  --bg-warm: 0;
+  --bg1-op: 1;
+  --bg2-op: 0;
+  --bg3-op: 0;
+  --bg4-op: 0;
+  --bg5-op: 0;
+  --bg1-s: 1;
+  --bg2-s: 0.98;
+  --bg3-s: 0.98;
+  --bg4-s: 0.98;
+  --bg5-s: 0.99;
+  --bg-px: 0px;
+  --bg-py: 0px;
+
+  --hero-font-display: "HeroBodoniModa", Georgia, "Times New Roman", serif;
+  --hero-font-sans: "HeroSpaceGrotesk", var(--font-body), sans-serif;
+
+  --canyon-bg: #090605;
+  --canyon-dark: #17100d;
+  --canyon-terracotta: #9e4a24;
+  --canyon-gold: #d49e52;
+  --canyon-champagne: #f3d5a0;
+  --canyon-cream: #e8ceb5;
+  --canyon-ink: #f7f1ea;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  height: 100dvh;
+  padding-top: var(--header-height, 64px);
+  padding-bottom: clamp(28px, 4dvh, 48px);
+  background: var(--canyon-bg);
+  color: var(--canyon-ink);
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* Keep .hero-layout position: static so .hero-visual-anchor always fills 100% of .hero-canyon */
+.hero-canyon .hero-layout {
+  position: static;
+  width: 100%;
+  padding-inline: clamp(20px, 4.4vw, 80px);
+  pointer-events: none;
+}
+
+.hero-canyon .hero-grid {
+  display: block;
+}
+
+.hero-canyon .hero-visual-anchor {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-sticky-stage:not(.is-pinned) .hero-canyon .hero-visual-anchor {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.hero-canyon .hero-visual-transform {
+  position: absolute;
+  inset: 0;
+}
+
+/* Environment Layers */
+.canyon-environment,
+.studio-photo-stack,
+.studio-plate,
+.studio-fg-occlusion,
+.canyon-canvas,
+.canyon-fallback,
+.canyon-vignette,
+.studio-atrium-bloom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.canyon-environment {
+  background: #090605;
+  overflow: hidden;
+}
+
+.studio-photo-stack {
+  z-index: 0;
+  transform: translate3d(var(--bg-px, 0px), var(--bg-py, 0px), 0) scale(1.04);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.studio-plate {
+  display: block;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+.studio-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  filter: contrast(1.03) saturate(0.95);
+}
+
+.studio-plate-1 { opacity: var(--bg1-op, 1); transform: scale(var(--bg1-s, 1)); }
+.studio-plate-2 { opacity: var(--bg2-op, 0); transform: scale(var(--bg2-s, 0.98)); }
+.studio-plate-3 { opacity: var(--bg3-op, 0); transform: scale(var(--bg3-s, 0.98)); }
+.studio-plate-4 { opacity: var(--bg4-op, 0); transform: scale(var(--bg4-s, 0.98)); }
+.studio-plate-5 { opacity: var(--bg5-op, 0); transform: scale(var(--bg5-s, 0.99)); }
+
+/* Subtle atmospheric sunlight ray aligned with rear-right atrium glazing & Three.js key light */
+.studio-sunlight-beam {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: calc(1 - var(--s4-warm, 0));
+  background: radial-gradient(ellipse 48% 58% at 60% 34%, rgba(247, 241, 234, 0.08) 0%, rgba(243, 213, 160, 0.04) 44%, rgba(212, 158, 82, 0) 74%);
+}
+
+/* Soft foreground architectural glass-partition mullion depth */
+.studio-fg-occlusion {
+  z-index: 2;
+  opacity: calc((1 - var(--bg-warm, 0)) * 0.58);
+}
+
+.studio-fg-mullion {
+  position: absolute;
+  top: -4%;
+  bottom: -4%;
+  width: clamp(16px, 2.6vw, 42px);
+  background: linear-gradient(90deg, rgba(9, 6, 5, 0.94), rgba(23, 16, 13, 0.32) 82%, rgba(23, 16, 13, 0));
+  border-left: 1px solid rgba(232, 206, 181, 0.10);
+  will-change: transform;
+}
+
+.studio-fg-mullion.left {
+  left: -1%;
+  transform: translate3d(calc(var(--hero-p, 0) * -68px + var(--bg-px, 0px) * 1.4), 0, 0);
+}
+
+.studio-fg-mullion.right {
+  right: -1%;
+  background: linear-gradient(270deg, rgba(9, 6, 5, 0.94), rgba(23, 16, 13, 0.32) 82%, rgba(23, 16, 13, 0));
+  border-left: none;
+  border-right: 1px solid rgba(232, 206, 181, 0.10);
+  transform: translate3d(calc(var(--hero-p, 0) * 68px + var(--bg-px, 0px) * 1.4), 0, 0);
+}
+
+.canyon-canvas {
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.canyon-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.canyon-environment.is-rendered .canyon-canvas {
+  opacity: 1;
+}
+
+.canyon-environment.is-rendered .canyon-fallback {
+  opacity: 0;
+}
+
+/* Natural editorial contrast vignette keeping room photography vivid & typography legible */
+.canyon-vignette {
+  z-index: 4;
+  opacity: calc(1 - var(--s4-warm, 0));
+  background:
+    radial-gradient(circle at 50% 48%, rgba(9, 6, 5, 0.22) 0%, rgba(9, 6, 5, 0.05) 26%, rgba(9, 6, 5, 0) 50%),
+    linear-gradient(180deg, rgba(9, 6, 5, 0.64) 0%, rgba(9, 6, 5, 0.14) 14%, rgba(9, 6, 5, 0.0) 32%, rgba(9, 6, 5, 0.48) 100%),
+    linear-gradient(90deg, rgba(9, 6, 5, 0.72) 0%, rgba(9, 6, 5, 0.22) 34%, rgba(9, 6, 5, 0.02) 60%, rgba(9, 6, 5, 0.60) 100%);
+}
+
+/* Match #what-we-do's exact multi-stop background gradients so Stage 5 settles invisibly into What We Do */
+.studio-atrium-bloom {
+  z-index: 5;
+  background:
+    radial-gradient(circle at 72% 46%, rgba(247, 241, 234, 0.32) 0%, rgba(212, 158, 82, 0) 44%),
+    radial-gradient(circle at 12% 16%, rgba(232, 206, 181, 0.24) 0%, rgba(212, 158, 82, 0) 38%),
+    radial-gradient(circle at 92% 94%, rgba(158, 74, 36, 0.24) 0%, rgba(212, 158, 82, 0) 46%),
+    #d49e52;
+  opacity: var(--s4-warm, 0);
+}
+
+.canyon-portal-anchor {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  left: calc(50% - 16px);
+  top: calc(48% - 16px);
+}
+
+/* Non-WebGL / initial paint fallback behind crisp Scene 01 photo */
+.canyon-fallback {
+  z-index: 1;
+  overflow: hidden;
+  transition: opacity 500ms ease;
+}
+
+.canyon-fallback-spark {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: clamp(18px, 2.2vw, 32px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: 1.5px solid var(--canyon-champagne);
+  background: radial-gradient(circle, #f7f1ea 0%, #d49e52 55%, rgba(212, 158, 82, 0) 100%);
+  box-shadow: 0 0 64px rgba(243, 213, 160, 0.52);
+}
+
+/* ==========================================================================
+   Editorial Text-Only Storytelling (Bodoni Moda + Space Grotesk)
+   ========================================================================== */
+
+.story-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.story-scene {
+  --in: 1;
+  --out: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.story-eyebrow {
+  font-family: var(--hero-font-sans);
+  font-size: clamp(0.7rem, 0.78vw, 0.8125rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--canyon-gold);
+  margin-bottom: clamp(14px, 2dvh, 22px);
+  opacity: clamp(0, calc(var(--in) * (1 - var(--out))), 1);
+  transform: translateY(calc((1 - var(--in)) * 14px + var(--out) * -14px));
+}
+
+.story-headline {
+  font-family: var(--hero-font-display);
+  font-size: clamp(2.65rem, min(4.65vw, 8.4dvh), 5.65rem);
+  font-weight: 500;
+  line-height: 1.01;
+  letter-spacing: calc(-0.028em + (1 - var(--in)) * 0.028em);
+  color: var(--canyon-ink);
+  text-shadow: 0 12px 36px rgba(9, 6, 5, 0.62), 0 2px 10px rgba(9, 6, 5, 0.45);
+}
+
+.story-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.story-line {
+  --line-in: clamp(0, calc((var(--in) - var(--line, 0) * 0.22) / 0.78), 1);
+  display: block;
+  opacity: clamp(0, calc(var(--line-in) * (1 - var(--out))), 1);
+  transform: translateY(calc((1 - var(--line-in)) * 105% + var(--out) * -32%));
+}
+
+.story-italic {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--canyon-champagne);
+}
+
+.story-support {
+  margin-top: clamp(14px, 2dvh, 22px);
+  font-family: var(--hero-font-sans);
+  font-size: clamp(1rem, 1.25vw, 1.32rem);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--canyon-cream);
+  text-shadow: 0 8px 24px rgba(9, 6, 5, 0.55);
+  opacity: clamp(0, calc((var(--in) - 0.18) / 0.82 * (1 - var(--out))), 1);
+  transform: translateY(calc((1 - var(--in)) * 18px + var(--out) * -12px));
+}
+
+.story-brand-tag {
+  font-size: clamp(0.82rem, 1vw, 0.98rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--canyon-champagne);
+}
+
+.story-actions {
+  margin-top: clamp(24px, 3.2dvh, 36px);
+  opacity: clamp(0, calc(var(--in) * (1 - var(--out))), 1);
+  transform: translateY(calc((1 - var(--in)) * 16px + var(--out) * -12px));
+}
+
+.story-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding-inline: 24px;
+  border-radius: 4px;
+  background: var(--canyon-ink);
+  color: var(--canyon-bg);
+  border: 1px solid var(--canyon-ink);
+  font-family: var(--hero-font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+
+.story-cta:hover {
+  background: var(--canyon-champagne);
+  border-color: var(--canyon-champagne);
+  transform: translateY(-1px);
+}
+
+.story-cta:focus-visible {
+  outline: 2px solid var(--canyon-gold);
+  outline-offset: 3px;
+}
+
+/* Scene 01 (0–20%) — Left Editorial Framing */
+.hero-canyon .story-scene-1 {
+  --in: var(--s1-in, 1);
+  --out: var(--s1-out, 0);
+  position: relative;
+  z-index: 5;
+  align-items: flex-start;
+  width: min(100%, 740px);
+  opacity: var(--s1-opacity, 1);
+  pointer-events: auto;
+}
+
+.story-scene-1 .story-cta {
+  pointer-events: auto;
+}
+
+.hero-copy[inert] .story-cta {
+  pointer-events: none;
+}
+
+/* Scene 02 (20–40%) — Right Editorial Composition */
+.story-scene-2 {
+  --in: var(--s2-in, 0);
+  --out: var(--s2-out, 0);
+  position: absolute;
+  right: clamp(20px, 4.4vw, 80px);
+  top: 48%;
+  align-items: flex-end;
+  text-align: right;
+  max-width: min(86vw, 680px);
+  opacity: var(--s2-opacity, 0);
+  transform: translateY(-50%);
+}
+
+/* Scene 03 (40–60%) — Upper-Left Editorial Composition */
+.story-scene-3 {
+  --in: var(--s3-in, 0);
+  --out: var(--s3-out, 0);
+  position: absolute;
+  left: clamp(20px, 4.4vw, 80px);
+  top: calc(var(--header-height, 64px) + clamp(32px, 6.5dvh, 76px));
+  align-items: flex-start;
+  max-width: min(86vw, 680px);
+  opacity: var(--s3-opacity, 0);
+}
+
+/* Scene 04 (60–80%) — Lower-Left Editorial Composition */
+.story-scene-4 {
+  --in: var(--s4-in, 0);
+  --out: var(--s4-out, 0);
+  position: absolute;
+  left: clamp(20px, 4.4vw, 80px);
+  bottom: clamp(44px, 7dvh, 84px);
+  align-items: flex-start;
+  max-width: min(88vw, 720px);
+  opacity: var(--s4-opacity, 0);
+}
+
+/* Scene 05 (80–100%) — Centered Cinematic Climax */
+.story-scene-5 {
+  --in: var(--s5-in, 0);
+  --out: var(--s5-out, 0);
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-inline: clamp(20px, 4.4vw, 80px);
+  opacity: var(--s5-opacity, 0);
+}
+
+.story-scene-5 .story-headline {
+  font-size: clamp(3rem, min(6vw, 10.2dvh), 7.2rem);
+}
+
+/* Responsive Tablet & Mobile */
+@media (max-width: 900px) {
+  .story-headline {
+    font-size: clamp(2.55rem, 7.6vw, 4.4rem);
+  }
+  .story-scene-5 .story-headline {
+    font-size: clamp(2.75rem, 8.2vw, 4.8rem);
+  }
+  .story-scene-2 {
+    top: auto;
+    bottom: clamp(64px, 9dvh, 96px);
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .canyon-vignette {
+    background:
+      linear-gradient(180deg, rgba(9, 6, 5, 0.78) 0%, rgba(9, 6, 5, 0.62) 48%, rgba(9, 6, 5, 0.16) 72%, rgba(9, 6, 5, 0.54) 100%);
+  }
+  .hero-section.hero-canyon {
+    align-items: flex-start;
+    padding-top: calc(var(--header-height, 60px) + clamp(24px, 5dvh, 44px));
+    padding-bottom: 64px;
+  }
+  .hero-canyon .story-scene-1 {
+    width: 100%;
+  }
+  .story-headline {
+    font-size: clamp(2.35rem, 10.6vw, 3.35rem);
+  }
+  .story-scene-5 .story-headline {
+    font-size: clamp(2.55rem, 11.4vw, 3.6rem);
+  }
+  .story-scene-2 {
+    left: clamp(20px, 4.4vw, 80px);
+    right: clamp(20px, 4.4vw, 80px);
+    align-items: flex-end;
+  }
+  .story-scene-4 {
+    bottom: 68px;
+  }
+  .story-cta {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section.hero-canyon {
+    height: auto;
+    min-height: 100svh;
+  }
+  .canyon-canvas {
+    transition: none;
+  }
+}
