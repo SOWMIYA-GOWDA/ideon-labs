@@ -1,25 +1,28 @@
-import { ArrowUpRight, Menu, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Plus } from "lucide-react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Button } from "../ui/Button";
-import { Container } from "../ui/Container";
+import "../../styles/header.css";
 import { MobileMenu, type NavItem } from "./MobileMenu";
 
 const NAV_ITEMS: NavItem[] = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Contact", href: "#contact" },
+  { index: "01", label: "Home", href: "#home" },
+  { index: "02", label: "About", href: "#about" },
+  { index: "03", label: "Services", href: "#services" },
+  { index: "04", label: "Projects", href: "#projects" },
+  { index: "05", label: "How It Works", href: "#how-it-works" },
+  { index: "06", label: "Contact", href: "#contact" },
 ];
 
 /**
- * Sticky editorial site header with wordmark, desktop navigation, CTA, and mobile drawer.
+ * IDEON Morphing Dock header: three independent architectural components
+ * (wordmark, central morphing navigation dock with shared animated active surface,
+ * and split project action CTA) adapting seamlessly to every section theme.
  */
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const dockRef = useRef<HTMLElement>(null);
+  const surfaceRef = useRef<HTMLSpanElement>(null);
   const [activeHref, setActiveHref] = useState<string>(() =>
     typeof window !== "undefined" && window.location.hash
       ? window.location.hash
@@ -47,6 +50,46 @@ export function Header() {
     };
   }, []);
 
+  // Measure and morph the single shared active surface inside the dock.
+  const dockActiveHref = activeHref === "#what-we-do" ? "#home" : activeHref;
+
+  const syncSurface = useCallback(() => {
+    const dock = dockRef.current;
+    const surface = surfaceRef.current;
+    if (!dock || !surface) return;
+
+    const activeLink = dock.querySelector<HTMLAnchorElement>(
+      `a[href="${dockActiveHref}"]`
+    );
+    if (!activeLink || activeLink.offsetWidth === 0) {
+      surface.style.opacity = "0";
+      return;
+    }
+
+    surface.style.width = `${activeLink.offsetWidth}px`;
+    surface.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+    surface.style.opacity = "1";
+  }, [dockActiveHref]);
+
+  useLayoutEffect(() => {
+    syncSurface();
+  }, [syncSurface]);
+
+  useEffect(() => {
+    const dock = dockRef.current;
+    if (!dock) return;
+
+    const observer = new ResizeObserver(syncSurface);
+    observer.observe(dock);
+    window.addEventListener("resize", syncSurface);
+    document.fonts?.ready.then(syncSurface);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", syncSurface);
+    };
+  }, [syncSurface]);
+
   const handleCloseMenu = useCallback(() => {
     setIsMobileMenuOpen(false);
   }, []);
@@ -63,68 +106,61 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full border-b border-[var(--header-border)] bg-[var(--header-bg)] text-[var(--header-text)]">
-        <Container className="flex h-[59px] items-center justify-between gap-5 lg:h-[63px] lg:gap-6">
-          {/* Brand Wordmark */}
+      <header className="site-header">
+        <div className="site-header-inner">
+          {/* Component A — Official Brand Wordmark */}
           <Link
             to="/"
             onClick={handleLogoClick}
             aria-label="IDEON LABS Home"
-            className="group inline-flex shrink-0 flex-col rounded-[4px] py-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--header-accent)]"
+            className="site-logo"
           >
-            <span className="font-heading text-[1.45rem] font-extrabold leading-none tracking-[-0.03em] text-[var(--header-logo-primary)]">
-              ideon<span className="text-[var(--header-accent)]">.</span>
+            <span className="site-logo-primary">
+              ideon<span className="site-logo-dot">.</span>
             </span>
-            <span className="mt-0.5 font-body text-[0.5625rem] font-semibold uppercase tracking-[0.26em] text-[var(--header-logo-secondary)]">
-              LABS
-            </span>
+            <span className="site-logo-sub">LABS</span>
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Component B — Independent Morphing Navigation Dock */}
           <nav
+            ref={dockRef}
             aria-label="Primary navigation"
-            className="hidden items-center gap-6 lg:flex xl:gap-7"
+            className="site-dock"
           >
+            <span
+              ref={surfaceRef}
+              aria-hidden="true"
+              className="dock-active-surface"
+            />
             {NAV_ITEMS.map((item) => {
-              const isActive = activeHref === item.href;
+              const isActive = dockActiveHref === item.href;
               return (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => handleNavigate(item.href)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`group relative whitespace-nowrap py-2 font-body text-[13px] font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--header-accent)] ${
-                    isActive
-                      ? "text-[var(--header-accent)]"
-                      : "text-[var(--header-text)] hover:text-[var(--header-accent)]"
-                  }`}
+                  className="dock-link"
                 >
-                  {item.label}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-x-0 bottom-0.5 h-[1.5px] origin-left bg-[var(--header-accent)] transition-transform duration-200 ${
-                      isActive
-                        ? "scale-x-100"
-                        : "scale-x-0 group-hover:scale-x-100"
-                    }`}
-                  />
+                  <span className="dock-link-dot" aria-hidden="true" />
+                  <span>{item.label}</span>
                 </a>
               );
             })}
           </nav>
 
-          {/* Desktop CTA & Mobile Menu Toggle */}
-          <div className="flex items-center gap-3 max-[350px]:gap-2">
-            <Button
+          {/* Component C — Split Architectural CTA & Mobile Toggle */}
+          <div className="site-header-actions">
+            <a
               href="#contact"
-              variant="primary"
-              size="sm"
-              rightIcon={<ArrowUpRight size={14} />}
               onClick={() => handleNavigate("#contact")}
-              className="header-cta-btn hidden h-[37px] gap-1.5 whitespace-nowrap px-[18px] py-0 font-heading text-[13px] font-semibold max-[350px]:px-3 lg:inline-flex"
+              className="site-cta"
             >
-              Start Your Project
-            </Button>
+              <span className="site-cta-label">Start Your Project</span>
+              <span className="site-cta-arrow" aria-hidden="true">
+                <ArrowUpRight size={15} />
+              </span>
+            </a>
 
             <button
               ref={menuButtonRef}
@@ -137,12 +173,13 @@ export function Header() {
                   ? "Close navigation menu"
                   : "Open navigation menu"
               }
-              className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[var(--header-border)] text-[var(--header-text)] hover:border-[var(--header-accent)] hover:text-[var(--header-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--header-accent)] lg:hidden"
+              className="site-menu-toggle"
             >
-              {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              <span>{isMobileMenuOpen ? "Close" : "Menu"}</span>
+              <Plus size={14} aria-hidden="true" />
             </button>
           </div>
-        </Container>
+        </div>
       </header>
 
       <MobileMenu

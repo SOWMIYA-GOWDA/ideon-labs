@@ -2,9 +2,9 @@ import { AnimatePresence, m } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, type RefObject } from "react";
 import { Button } from "../ui/Button";
-import { Container } from "../ui/Container";
 
 export interface NavItem {
+  index: string;
   label: string;
   href: string;
 }
@@ -22,7 +22,7 @@ const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /**
- * Responsive mobile navigation drawer with focus management, focus trap, Escape dismissal, and scroll locking.
+ * Editorial mobile navigation index with focus management, focus trap, Escape dismissal, and scroll locking.
  */
 export function MobileMenu({
   isOpen,
@@ -132,7 +132,7 @@ export function MobileMenu({
             className="fixed inset-x-0 top-[60px] bottom-0 z-40 bg-dark/30 lg:hidden"
           />
 
-          {/* Slide-down Menu Panel */}
+          {/* Editorial Slide-down Navigation Index */}
           <m.div
             ref={panelRef}
             id="mobile-navigation"
@@ -143,31 +143,35 @@ export function MobileMenu({
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 top-[60px] z-50 max-h-[calc(100dvh-60px)] overflow-y-auto border-b border-[var(--header-border)] bg-[var(--header-bg)] text-[var(--header-text)] focus:outline-none lg:hidden"
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="mobile-nav-panel lg:hidden"
           >
-            <Container className="py-6">
+            <div className="mobile-nav-inner">
+              <div className="mobile-nav-meta" aria-hidden="true">
+                <span>IDEON LABS / EXPLORE</span>
+                <span>06</span>
+              </div>
+
               <nav aria-label="Mobile primary navigation">
-                <ul className="flex flex-col divide-y divide-[var(--header-border)]">
+                <ul className="mobile-nav-list">
                   {items.map((item) => {
                     const isActive = activeHref === item.href;
                     return (
-                      <li key={item.href}>
+                      <li key={item.href} className="mobile-nav-item">
                         <a
                           href={item.href}
                           onClick={() => handleLinkClick(item.href)}
                           aria-current={isActive ? "page" : undefined}
-                          className={`flex min-h-[44px] items-center justify-between rounded-[4px] py-3 font-body text-base font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--header-accent)] ${
-                            isActive
-                              ? "text-[var(--header-accent)]"
-                              : "text-[var(--header-text)] hover:text-[var(--header-accent)]"
-                          }`}
+                          className="mobile-nav-link"
                         >
-                          <span>{item.label}</span>
+                          <span className="mobile-nav-index" aria-hidden="true">
+                            {item.index}
+                          </span>
+                          <span className="mobile-nav-label">{item.label}</span>
                           {isActive && (
                             <span
                               aria-hidden="true"
-                              className="h-1.5 w-1.5 rounded-full bg-[var(--header-accent)]"
+                              className="mobile-nav-dot"
                             />
                           )}
                         </a>
@@ -177,7 +181,7 @@ export function MobileMenu({
                 </ul>
               </nav>
 
-              <div className="mt-6 border-t border-[var(--header-border)] pt-6">
+              <div className="mobile-nav-footer">
                 <Button
                   href="#contact"
                   variant="primary"
@@ -185,12 +189,15 @@ export function MobileMenu({
                   fullWidth
                   rightIcon={<ArrowUpRight size={17} />}
                   onClick={() => handleLinkClick("#contact")}
-                  className="header-cta-btn font-heading font-semibold"
+                  className="header-cta-btn"
                 >
                   Start Your Project
                 </Button>
+                <p className="mobile-nav-signature" aria-hidden="true">
+                  From Ideas to Implementation.
+                </p>
               </div>
-            </Container>
+            </div>
           </m.div>
         </>
       )}

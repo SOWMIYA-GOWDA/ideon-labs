@@ -7,9 +7,11 @@ export function WhatWeDo() {
   const sectionRef = useRef<HTMLElement>(null);
   const [selectedDomain, setSelectedDomain] = useState<DomainId>("ai");
   const [previewDomain, setPreviewDomain] = useState<DomainId | null>(null);
+  const [hasInteracted, setHasInteracted] = useState(false);
 
   // Single source of truth synchronizing nav state, left explanation, and showcase visual.
   const activeDomain: DomainId = previewDomain ?? selectedDomain;
+  const activeIndex = technologyDomains.findIndex((d) => d.id === activeDomain);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -72,7 +74,7 @@ export function WhatWeDo() {
             through technology, creativity and technical expertise.
           </p>
           <p className="capabilities-statement">
-            Six domains.{" "}
+            <strong className="statement-lead">Six domains.</strong>{" "}
             <span className="editorial-accent">One purpose.</span>
           </p>
 
@@ -107,6 +109,14 @@ export function WhatWeDo() {
                     </strong>
                     {after}
                   </p>
+                  <div className="detail-expertise-block">
+                    <span className="detail-expertise-label">Core Expertise</span>
+                    <ul className="detail-expertise" aria-label="Core capabilities">
+                      {domain.expertise.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               );
             })}
@@ -116,11 +126,13 @@ export function WhatWeDo() {
         {/* Dedicated Six-Domain Navigation (reordered between intro and showcase on mobile) */}
         <div
           className="capabilities-nav"
+          style={{ "--nav-active-index": activeIndex } as React.CSSProperties}
           role="group"
           aria-label="Select or preview a technology domain"
           onPointerLeave={() => setPreviewDomain(null)}
           onBlur={handleNavBlur}
         >
+          <span className="capabilities-nav-glide" aria-hidden="true" />
           {technologyDomains.map((domain, index) => {
             const isActive = activeDomain === domain.id;
             const isSelected = selectedDomain === domain.id;
@@ -152,20 +164,40 @@ export function WhatWeDo() {
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="domain-nav-name">{domain.name}</span>
+                <span className="domain-nav-pip" aria-hidden="true" />
               </button>
             );
           })}
         </div>
 
         {/* Large Active-Domain Visualization */}
-        <div className="capabilities-stage" id="capabilities-showcase">
+        <div
+          className="capabilities-stage"
+          id="capabilities-showcase"
+          data-interacted={hasInteracted ? "true" : "false"}
+          onPointerDown={() => {
+            if (!hasInteracted) setHasInteracted(true);
+          }}
+        >
+          <div className="stage-exhibition-meta" aria-hidden="true">
+            <span className="stage-exhibit-tag">
+              EXHIBIT // {String(activeIndex + 1).padStart(2, "0")}
+            </span>
+            <span className="stage-exhibit-count">
+              {String(activeIndex + 1).padStart(2, "0")} / 06
+            </span>
+          </div>
           <InnovationEcosystem activeDomain={activeDomain} />
+          <div className="stage-interact-hint" aria-hidden="true">
+            <span className="stage-hint-dot" />
+            <span>Drag to explore</span>
+          </div>
         </div>
       </div>
 
       {/* Bottom Brand Signature */}
       <div className="capabilities-footer">
-        <span>
+        <span className="capabilities-footer-tagline">
           From Ideas to{" "}
           <span className="editorial-accent">Implementation.</span>
         </span>

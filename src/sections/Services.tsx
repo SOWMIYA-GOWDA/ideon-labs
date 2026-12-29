@@ -41,7 +41,11 @@ export function Services() {
           <p className="services-label">YOUR VISION. OUR EXPERTISE.</p>
           <h2 id="services-heading">Every idea deserves<br />a <em>way forward.</em></h2>
           <p className="services-intro">
-            From choosing the right idea to presenting your final project, we're with you at every step.
+            From choosing the right idea to presenting your final project,{" "}
+            <strong className="services-intro-emphasis">
+              we&apos;re with you at every step
+            </strong>
+            .
           </p>
         </div>
         <div

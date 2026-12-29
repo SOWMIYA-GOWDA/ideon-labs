@@ -13,7 +13,10 @@ export function Projects({ sectionRef }: { sectionRef: RefObject<HTMLElement | n
   const project = projects[selectedIndex];
 
   useLayoutEffect(() => {
-    if (notesOpen) document.getElementById("case-note-title")?.focus();
+    if (notesOpen) {
+      document.getElementById("project-case-notes")?.scrollIntoView({ behavior: "instant", block: "start" });
+      document.getElementById("case-note-title")?.focus({ preventScroll: true });
+    }
   }, [notesOpen]);
 
   function closeNotes() {

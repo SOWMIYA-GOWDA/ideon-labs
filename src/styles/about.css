@@ -1,4 +1,4 @@
-/* IDEON LABS — Stage 6 Phase C.1: Compact Editorial About & Architectural Sculpture */
+/* IDEON LABS — Stage 10.2: Editorial About & Architectural Sculpture */
 
 .about-section {
   --about-bg: #17100d;
@@ -7,13 +7,18 @@
   --about-clay: #9e4a24;
   --about-ivory: #f7f1ea;
   --about-rule: rgba(232, 206, 181, 0.16);
-  --about-pad-x: clamp(20px, 3.6vw, 68px);
-  --about-pad-y: clamp(14px, 2dvh, 24px);
+  --about-pad-x: clamp(20px, 3.8vw, 68px);
+  --about-pad-y: clamp(10px, 1.4dvh, 20px);
+
+  /* Section-scoped typography system matching What We Do */
+  --about-font-display: "Bricolage Grotesque", var(--font-heading);
+  --about-font-body: "DM Sans", var(--font-body);
+  --about-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   position: relative;
   display: grid;
   grid-template-rows: auto 1fr auto auto;
-  gap: clamp(12px, 1.9dvh, 22px);
+  gap: clamp(8px, 1.3dvh, 18px);
   min-height: calc(100svh - var(--header-height, 64px));
   min-height: calc(100dvh - var(--header-height, 64px));
   padding: var(--about-pad-y) var(--about-pad-x);
@@ -25,7 +30,7 @@
 
 .about-gold-inline {
   color: var(--about-gold);
-  font-weight: 600;
+  font-weight: 650;
 }
 
 /* Top Section Metadata */
@@ -37,21 +42,27 @@
   gap: 6px 16px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--about-rule);
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
+  font-family: var(--about-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: rgba(232, 206, 181, 0.8);
+  color: rgba(232, 206, 181, 0.84);
 }
 
-/* Main Asymmetric Composition (~40% Typography / ~60% Visual Sculpture) */
+/* Main Asymmetric Composition */
 .about-main {
   display: grid;
-  grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
+  grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
   align-items: center;
-  gap: clamp(20px, 3vw, 56px);
+  gap: clamp(18px, 2vw, 32px);
   min-height: 0;
+}
+
+@media (min-width: 1100px) {
+  .about-main {
+    grid-template-columns: minmax(0, clamp(480px, 36vw, 630px)) minmax(0, 1fr);
+  }
 }
 
 .about-editorial {
@@ -62,20 +73,21 @@
 }
 
 .about-eyebrow {
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  font-family: var(--about-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--about-gold);
-  margin-bottom: clamp(10px, 1.4dvh, 16px);
+  margin-bottom: clamp(12px, 1.5dvh, 16px);
 }
 
 .about-headline {
-  font-family: var(--font-heading);
-  font-size: clamp(2.6rem, min(4.95vw, 8.2dvh), 5.2rem);
-  font-weight: 800;
-  line-height: 0.96;
+  font-family: var(--about-font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(2.65rem, min(5vw, 8.2dvh), 5.65rem);
+  font-weight: 700;
+  line-height: 0.99;
   letter-spacing: -0.04em;
   color: var(--about-cream);
 }
@@ -89,14 +101,16 @@
 }
 
 .about-description {
-  max-width: 40ch;
-  margin-top: clamp(14px, 2.2dvh, 24px);
-  padding-top: clamp(12px, 1.8dvh, 18px);
+  max-width: min(52ch, 600px);
+  margin-top: clamp(16px, 2.3dvh, 24px);
+  padding-top: clamp(14px, 1.9dvh, 18px);
   border-top: 1px solid var(--about-rule);
-  font-family: var(--font-body);
-  font-size: clamp(1rem, 1.15vw, 1.1875rem);
+  font-family: var(--about-font-body);
+  font-size: clamp(1.0625rem, 1.15vw, 1.25rem);
+  font-weight: 400;
   line-height: 1.56;
-  color: rgba(232, 206, 181, 0.9);
+  letter-spacing: -0.02em;
+  color: rgba(232, 206, 181, 0.94);
 }
 
 /* Dominant Sculpture Column */
@@ -105,12 +119,21 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  justify-self: center;
+  width: 100%;
+  max-width: 960px;
   min-width: 0;
+}
+
+@media (min-width: 1200px) {
+  .about-sculpture-col {
+    margin-left: -16px;
+  }
 }
 
 .innovation-dna {
   position: relative;
-  width: min(100%, 620px, calc((100dvh - var(--header-height, 64px) - 245px) * 1.319));
+  width: min(100%, 860px, calc((100dvh - var(--header-height, 64px) - 315px) * 1.319));
   min-width: min(100%, 280px);
   aspect-ratio: 620 / 470;
 }
@@ -140,21 +163,22 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 24px;
+  gap: 8px 28px;
   list-style: none;
   margin: 4px 0 0;
-  padding: 0;
+  padding: 8px 16px 0;
+  border-top: 1px solid var(--about-rule);
 }
 
 .dna-legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-family: var(--font-body);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: rgba(232, 206, 181, 0.86);
+  gap: 8px;
+  font-family: var(--about-font-body);
+  font-size: 0.84375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(232, 206, 181, 0.92);
 }
 
 .dna-swatch {
@@ -168,9 +192,9 @@
 .tone-cream .dna-swatch { background: var(--about-cream); }
 
 .dna-strand-index {
-  font-family: var(--font-heading);
-  font-size: 0.68rem;
-  font-weight: 800;
+  font-family: var(--about-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--about-gold);
   font-variant-numeric: tabular-nums;
 }
@@ -179,8 +203,8 @@
 .about-mv-grid {
   display: grid;
   grid-template-columns: 1fr 1px 1fr;
-  gap: clamp(18px, 3vw, 48px);
-  padding-top: clamp(12px, 1.8dvh, 20px);
+  gap: clamp(20px, 3vw, 48px);
+  padding-block: clamp(10px, 1.4dvh, 18px) clamp(2px, 0.4dvh, 6px);
   border-top: 1px solid var(--about-rule);
 }
 
@@ -192,33 +216,36 @@
 .about-mv-block {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 7px;
 }
 
 .about-mv-label {
-  font-family: var(--font-body);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-family: var(--about-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--about-gold);
 }
 
 .about-mv-block h3 {
-  font-family: var(--font-heading);
-  font-size: clamp(1.125rem, 1.45vw, 1.45rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-family: var(--about-font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(1.375rem, 1.55vw, 1.8125rem);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   color: var(--about-cream);
 }
 
 .about-mv-block p {
-  max-width: 48ch;
-  font-family: var(--font-body);
-  font-size: clamp(0.875rem, 0.96vw, 0.97rem);
-  line-height: 1.48;
-  color: rgba(232, 206, 181, 0.82);
+  max-width: 54ch;
+  font-family: var(--about-font-body);
+  font-size: clamp(0.96875rem, 0.98vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: rgba(232, 206, 181, 0.88);
 }
 
 /* Bottom Brand Signature & Core Philosophy */
@@ -228,14 +255,14 @@
   justify-content: space-between;
   align-items: center;
   gap: 6px 16px;
-  padding-top: 10px;
+  padding-top: 8px;
   border-top: 1px solid var(--about-rule);
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-family: var(--about-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: rgba(232, 206, 181, 0.78);
+  color: rgba(232, 206, 181, 0.82);
 }
 
 .about-signature-pillars {

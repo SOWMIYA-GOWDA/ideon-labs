@@ -17,6 +17,7 @@ export const technologyDomains = [
       highlight: "practical applications",
       after: ".",
     },
+    expertise: ["Neural Networks", "NLP", "Computer Vision"],
   },
   {
     id: "web",
@@ -30,6 +31,7 @@ export const technologyDomains = [
       after:
         " web applications that combine thoughtful design with modern development technologies.",
     },
+    expertise: ["Frontend", "Backend", "Full Stack"],
   },
   {
     id: "mobile",
@@ -43,6 +45,7 @@ export const technologyDomains = [
       after:
         " that bring ideas to life through intuitive interfaces and reliable application functionality.",
     },
+    expertise: ["Cross-Platform", "Native Apps", "Mobile UX"],
   },
   {
     id: "data",
@@ -56,6 +59,7 @@ export const technologyDomains = [
       after:
         " through analytical techniques, visualization and predictive modelling.",
     },
+    expertise: ["Analytics", "Visualization", "Predictive Models"],
   },
   {
     id: "software",
@@ -69,6 +73,7 @@ export const technologyDomains = [
       after:
         " through structured architecture, efficient workflows and modern development practices.",
     },
+    expertise: ["Architecture", "APIs", "Automation"],
   },
   {
     id: "academic",
@@ -82,6 +87,7 @@ export const technologyDomains = [
       after:
         " through technical guidance, implementation, documentation and demo preparation.",
     },
+    expertise: ["Research", "Prototyping", "Implementation"],
   },
 ] as const;
 

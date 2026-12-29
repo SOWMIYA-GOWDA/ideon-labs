@@ -80,6 +80,7 @@ export function createExhibitionReveal(services: HTMLElement, projects: HTMLElem
   let source: Quad;
   let surface: ReturnType<typeof createSurface> | undefined;
   let active = false;
+  let paused = false;
   let headerTop = 0;
   let rightEdge = 0;
   let bottomEdge = 0;
@@ -171,11 +172,17 @@ export function createExhibitionReveal(services: HTMLElement, projects: HTMLElem
         focusAnchor = document.querySelector<HTMLElement>('header a[aria-label="IDEON LABS Home"]');
         focusAnchor?.focus({ preventScroll: true });
       }
-      stage.dispatchEvent(new CustomEvent(lockEvent, { detail: "pause" }));
       const workspace = aperture.querySelector(".preview-content-layer");
       workspace?.getAnimations().forEach(animation => animation.cancel());
-      services.inert = projects.inert = true;
     }
+    // Keep Services interactive during the settled deadband and release Projects once settled.
+    const shouldPause = p >= .08;
+    if (shouldPause !== paused) {
+      paused = shouldPause;
+      stage.dispatchEvent(new CustomEvent(lockEvent, { detail: paused ? "pause" : "resume" }));
+    }
+    services.inert = shouldPause;
+    projects.inert = p < .92;
 
     services.style.backgroundColor = environment;
     const copyOpacity = String(1 - phase(p, .08, .42));
@@ -187,7 +194,7 @@ export function createExhibitionReveal(services: HTMLElement, projects: HTMLElem
     preview.style.opacity = String(phase(p, .75, .89));
     aperture.style.opacity = p >= .90 ? "1" : "0";
 
-    const detached = p >= .25;
+    const detached = p >= .25 && p < .92;
     screen.toggleAttribute("data-exhibition-detached", detached);
     if (!detached) {
       surface?.layer.remove();
@@ -236,6 +243,7 @@ export function createExhibitionReveal(services: HTMLElement, projects: HTMLElem
   function clear(destination?: HTMLElement) {
     if (!active) return;
     active = false;
+    paused = false;
     surface?.layer.remove();
     surface?.face.replaceChildren();
     slot.removeAttribute("data-exhibition-pinned");

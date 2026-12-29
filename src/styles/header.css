@@ -1,0 +1,425 @@
+/* IDEON LABS — Stage 10.5: IDEON Morphing Dock */
+
+.site-header {
+  --hdr-font-display: "Bricolage Grotesque", var(--font-heading);
+  --hdr-font-body: "DM Sans", var(--font-body);
+  --hdr-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background: var(--header-bg);
+  color: var(--header-text);
+  border-bottom: 1px solid var(--header-border);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+/* Remove continuous strip rule on desktop so the three objects float independently */
+@media (min-width: 1024px) {
+  .site-header {
+    border-bottom-color: transparent;
+  }
+}
+
+.site-header-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: 59px;
+  padding-inline: clamp(20px, 3.8vw, 68px);
+}
+
+@media (min-width: 1024px) {
+  .site-header-inner {
+    height: 63px;
+    gap: 24px;
+  }
+}
+
+/* Component A — Brand Identity */
+.site-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-self: start;
+  flex-shrink: 0;
+  padding-block: 2px;
+  border-radius: 3px;
+  text-decoration: none;
+}
+
+.site-logo:focus-visible {
+  outline: 2px solid var(--header-accent);
+  outline-offset: 4px;
+}
+
+.site-logo-primary {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: var(--header-logo-primary);
+}
+
+.site-logo-dot {
+  color: var(--header-accent);
+}
+
+.site-logo-sub {
+  margin-top: 2px;
+  font-family: var(--hdr-font-mono);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--header-logo-secondary);
+}
+
+/* Component B — Independent Morphing Navigation Dock */
+.site-dock {
+  position: relative;
+  display: none;
+  align-items: center;
+  justify-self: center;
+  height: 44px;
+  padding: 4px;
+  border-radius: 7px;
+  border: 1px solid var(--header-border);
+  background: color-mix(in srgb, var(--header-text) 5.5%, var(--header-bg));
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+@media (min-width: 1024px) {
+  .site-dock {
+    display: inline-flex;
+  }
+}
+
+/* Single shared morphing active surface travelling smoothly through the dock */
+.dock-active-surface {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  z-index: 0;
+  height: calc(100% - 8px);
+  width: 0;
+  border-radius: 4px;
+  background: var(--header-cta-bg);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: left center;
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    opacity 180ms ease;
+}
+
+.dock-link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding-inline: clamp(12px, 1.1vw, 18px);
+  border-radius: 4px;
+  white-space: nowrap;
+  font-family: var(--hdr-font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.012em;
+  color: var(--header-text);
+  text-decoration: none;
+  transition: color 220ms ease, background-color 180ms ease;
+}
+
+.dock-link:hover:not([aria-current="page"]) {
+  background: color-mix(in srgb, var(--header-text) 7%, transparent);
+}
+
+.dock-link:focus-visible {
+  outline: 2px solid var(--header-accent);
+  outline-offset: 2px;
+}
+
+.dock-link[aria-current="page"] {
+  color: var(--header-cta-text);
+  font-weight: 600;
+}
+
+.dock-link-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dock-link[aria-current="page"] .dock-link-dot {
+  opacity: 0.9;
+  transform: scale(1);
+}
+
+/* Component C — Independent Split Architectural Action CTA */
+.site-header-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 10px;
+}
+
+.site-cta {
+  display: none;
+  align-items: stretch;
+  height: 44px;
+  border-radius: 7px;
+  border: 1px solid var(--header-cta-border);
+  background: var(--header-cta-bg);
+  color: var(--header-cta-text);
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+@media (min-width: 1024px) {
+  .site-cta {
+    display: inline-flex;
+  }
+}
+
+.site-cta:hover {
+  background: var(--header-cta-hover-bg);
+  border-color: var(--header-cta-hover-bg);
+  color: var(--header-cta-hover-text);
+}
+
+.site-cta:focus-visible {
+  outline: 2px solid var(--header-accent);
+  outline-offset: 3px;
+}
+
+.site-cta-label {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 16px;
+  white-space: nowrap;
+  font-family: var(--hdr-font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.site-cta-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  border-left: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+}
+
+.site-cta-arrow svg {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-cta:hover .site-cta-arrow svg,
+.site-cta:focus-visible .site-cta-arrow svg {
+  transform: translate(2.5px, -2.5px);
+}
+
+/* Mobile Technical Menu Toggle */
+.site-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--header-border);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--header-text) 5%, var(--header-bg));
+  color: var(--header-text);
+  font-family: var(--hdr-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.site-menu-toggle:hover {
+  border-color: var(--header-accent);
+  color: var(--header-accent);
+}
+
+.site-menu-toggle:focus-visible {
+  outline: 2px solid var(--header-accent);
+  outline-offset: 2px;
+}
+
+.site-menu-toggle svg {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-menu-toggle[aria-expanded="true"] svg {
+  transform: rotate(45deg);
+}
+
+@media (min-width: 1024px) {
+  .site-menu-toggle {
+    display: none;
+  }
+}
+
+/* Mobile Editorial Portal */
+.mobile-nav-panel {
+  --hdr-font-display: "Bricolage Grotesque", var(--font-heading);
+  --hdr-font-body: "DM Sans", var(--font-body);
+  --hdr-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  position: fixed;
+  inset-inline: 0;
+  top: 60px;
+  z-index: 50;
+  max-height: calc(100dvh - 60px);
+  overflow-y: auto;
+  border-bottom: 1px solid var(--header-border);
+  background: var(--header-bg);
+  color: var(--header-text);
+}
+
+.mobile-nav-inner {
+  width: 100%;
+  padding: 20px clamp(20px, 5vw, 32px) 28px;
+}
+
+.mobile-nav-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--header-border);
+  font-family: var(--hdr-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.mobile-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mobile-nav-item {
+  border-bottom: 1px solid var(--header-border);
+}
+
+.mobile-nav-link {
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 54px;
+  padding-block: 14px;
+  text-decoration: none;
+  color: var(--header-text);
+  transition: color 180ms ease;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link[aria-current="page"] {
+  color: var(--header-accent);
+}
+
+.mobile-nav-link:focus-visible {
+  outline: 2px solid var(--header-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.mobile-nav-index {
+  font-family: var(--hdr-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.65;
+}
+
+.mobile-nav-link[aria-current="page"] .mobile-nav-index {
+  opacity: 1;
+  color: var(--header-accent);
+}
+
+.mobile-nav-label {
+  font-family: var(--hdr-font-display);
+  font-size: clamp(1.5rem, 6.6vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.mobile-nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--header-accent);
+  align-self: center;
+}
+
+.mobile-nav-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.mobile-nav-footer .header-cta-btn {
+  border-radius: 6px;
+  font-family: var(--hdr-font-body);
+  font-weight: 600;
+}
+
+.mobile-nav-signature {
+  font-family: var(--hdr-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  opacity: 0.7;
+}
+
+@media (max-width: 350px) {
+  .site-header-inner {
+    gap: 8px;
+    padding-inline: 14px;
+  }
+  .site-menu-toggle {
+    padding-inline: 9px;
+    gap: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header *,
+  .mobile-nav-panel,
+  .mobile-nav-panel * {
+    transition: none !important;
+  }
+}
